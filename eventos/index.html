@@ -85,9 +85,22 @@
   .runs{margin-top:40px}
   .runs .note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
   .more{display:block;margin:20px auto 0;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+  /* ---------- skeletons (shown in the HTML itself, until the agenda loads) ---------- */
+  .sk{display:block;background:linear-gradient(90deg,#20202a 0%,#2e2e3b 40%,#20202a 80%);background-size:300% 100%;animation:sk 1.4s ease-in-out infinite;border-radius:8px}
+  @keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.sk{animation:none;background:#262631}}
+  .sk-chip{flex:0 0 auto;height:31px;border-radius:999px}
+  .sk-line{height:12px;margin-bottom:8px}
+  .sk-day{height:13px;width:190px;margin-bottom:12px}
+  .ev.sk-card{pointer-events:none}
+  .ev.sk-card:hover{transform:none;border-color:var(--line)}
+  .sk-card .img{background:none}
+  .sk-card .img .sk{position:absolute;inset:0;border-radius:0}
+  .meta .sk-line{width:84px;height:11px;margin:0 0 6px auto}
+  .meta .sk-line + .sk-line{width:112px}
   footer{margin-top:40px;color:var(--muted-2);font-size:12px;line-height:1.6}
   @media (max-width:520px){
-    h1{font-size:28px} .meta{text-align:left}
+    h1{font-size:28px} .meta{text-align:left} .meta .sk-line{margin-left:0}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
     .ev .body{padding:10px 10px 12px}
     .ev h3{font-size:14px}
@@ -103,23 +116,23 @@
       <span class="brand"><span class="dot">📍</span>Tudo o que acontece no Porto</span>
       <h1>Agenda Porto</h1>
     </div>
-    <div class="meta" id="meta"></div>
+    <div class="meta" id="meta" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line"></span></div>
   </header>
 
   <div class="filters">
     <input class="search" id="q" type="search" placeholder="Procurar artista, sala, evento…" autocomplete="off" />
-    <div class="row" id="dates" role="group" aria-label="Data"><span class="row-label">Quando</span></div>
+    <div class="row" id="dates" role="group" aria-label="Data"><span class="row-label">Quando</span><span class="sk sk-chip" style="width:52px"></span><span class="sk sk-chip" style="width:56px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:108px"></span><span class="sk sk-chip" style="width:64px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:132px"></span></div>
     <div class="range" id="range" hidden>
       <label>De <input type="date" id="from" /></label>
       <label>até <input type="date" id="to" /></label>
     </div>
-    <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span></div>
-    <div class="row" id="zones" role="group" aria-label="Zona"><span class="row-label">Onde</span></div>
-    <div class="row" id="extras" role="group" aria-label="Mais filtros"><span class="row-label">Só</span></div>
+    <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
+    <div class="row" id="zones" role="group" aria-label="Zona"><span class="row-label">Onde</span><span class="sk sk-chip" style="width:62px"></span><span class="sk sk-chip" style="width:110px"></span><span class="sk sk-chip" style="width:124px"></span></div>
+    <div class="row" id="extras" role="group" aria-label="Mais filtros"><span class="row-label">Só</span><span class="sk sk-chip" style="width:82px"></span><span class="sk sk-chip" style="width:122px"></span></div>
   </div>
 
-  <div class="summary"><span id="count"></span><button class="linkbtn" id="reset" hidden>Limpar filtros</button></div>
-  <main id="list"></main>
+  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden>Limpar filtros</button></div>
+  <main id="list" aria-busy="true"><section class="day"><span class="sk sk-day"></span><div class="grid"><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:74%;height:16px"></span><span class="sk sk-line" style="width:52%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:32%"></span><span class="sk sk-line" style="width:71%;height:16px"></span><span class="sk sk-line" style="width:42%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:35%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:43%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:88%;height:16px"></span><span class="sk sk-line" style="width:41%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:36%"></span><span class="sk sk-line" style="width:86%;height:16px"></span><span class="sk sk-line" style="width:46%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:22%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:47%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:23%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article></div></section></main>
   <button class="more" id="more" hidden>Mostrar mais</button>
 
   <footer id="sources"></footer>
@@ -325,9 +338,15 @@ async function boot() {
   try {
     S.data = await loadAgenda();
   } catch (err) {
+    document.querySelectorAll(".filters .sk, #meta .sk, #count .sk").forEach(el => el.remove());
     $("list").innerHTML = `<div class="empty">Não foi possível carregar a agenda.</div>`;
+    $("list").removeAttribute("aria-busy");
     return;
   }
+  document.querySelectorAll(".filters .sk").forEach(el => el.remove());
+  $("list").removeAttribute("aria-busy");
+  $("meta").removeAttribute("aria-hidden");
+  $("count").textContent = "";
   const gen = new Date(S.data.generated_at);
   $("meta").innerHTML = `${S.data.events.length} eventos<br/>atualizado ${esc(gen.toLocaleDateString("pt-PT", {day:"numeric", month:"short"}))}, ${esc(gen.toLocaleTimeString("pt-PT", {hour:"2-digit", minute:"2-digit"}))}`;
 
