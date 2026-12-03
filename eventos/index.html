@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Agenda Porto</title>
+<meta name="description" content="Todos os eventos do Porto num só sítio: concertos, teatro, comédia, cinema, exposições e mais." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>" />
+<meta name="theme-color" content="#0e0e12" />
+<style>
+  :root{
+    --bg:#0e0e12; --surface:#16161d; --surface-2:#1e1e27;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+    --text:#f5f3ef; --muted:#9c99a6; --muted-2:#6f6c79;
+    --accent:#ff5638; --accent-2:#ffc24b; --accent-soft:rgba(255,86,56,.14);
+    --radius:16px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:radial-gradient(120% 60% at 50% -10%, rgba(255,86,56,.16), transparent 55%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .app{max-width:var(--maxw);margin:0 auto;padding:0 16px 80px}
+
+  header{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;margin-bottom:12px}
+  .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:14px}
+  
+  h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  .meta{color:var(--muted);font-size:13px;text-align:right}
+
+  /* ---------- filters ---------- */
+  .filters{position:sticky;top:0;z-index:5;margin:0 -16px;padding:12px 16px 10px;background:rgba(14,14,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .search{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:10px 14px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}
+  .row::-webkit-scrollbar{display:none}
+  .row-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:700;align-self:center;flex:0 0 auto;min-width:68px}
+  .chip{flex:0 0 auto;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{border-color:rgba(255,255,255,.28)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{font-weight:500;opacity:.6;font-size:12px}
+  .chip[aria-pressed="true"] .n{opacity:.85}
+  .chip.zero{opacity:.4}
+  .range{display:flex;gap:8px;align-items:center;padding-top:8px;font-size:13px;color:var(--muted)}
+  .range input{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:13px;padding:5px 8px;color-scheme:dark}
+  .summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;font-size:13px;color:var(--muted)}
+  .linkbtn{background:none;border:0;color:var(--accent-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+
+  /* ---------- list ---------- */
+  .day{margin-top:22px}
+  .day h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .day h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .ev{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,transform .15s}
+  .ev:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .ev .img{position:relative;aspect-ratio:4/3;background:linear-gradient(140deg,#2a1d22,#1e1e27) center/cover no-repeat;display:grid;place-items:center;font-size:44px}
+  .ev .img .tag{position:absolute;left:10px;top:10px;background:rgba(14,14,18,.78);color:var(--text);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 8px;font-size:11px}
+  .ev .body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+  .ev .links{margin-top:auto}
+  .ev .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px;min-height:18px}
+  .ev .time{color:var(--text);font-weight:700}
+  .tag{background:var(--accent-soft);color:#ff8f78;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px}
+  .run{color:var(--accent-2);font-weight:600}
+  .ev h3{font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:3px;overflow-wrap:anywhere}
+  .ev .where{font-size:13px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}
+  .ev .links{display:flex;gap:6px;flex-wrap:wrap}
+  .ev .links a{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line-strong);border-radius:8px;padding:4px 9px;display:inline-flex;gap:6px}
+  .ev .links a:hover{border-color:var(--accent)}
+  /* the whole card opens the ticket page; the per-source buttons stay clickable on top */
+  .ev h3 a{color:inherit;text-decoration:none}
+  .ev h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+  .ev h3 a:focus-visible{outline:none}
+  .ev:has(h3 a:focus-visible){border-color:var(--accent)}
+  .ev .links a{position:relative;z-index:1}
+  .ev:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .ev .links a .p{color:var(--muted);font-weight:500}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .runs{margin-top:40px}
+  .runs .note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+  .more{display:block;margin:20px auto 0;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+  footer{margin-top:40px;color:var(--muted-2);font-size:12px;line-height:1.6}
+  @media (max-width:520px){
+    h1{font-size:28px} .meta{text-align:left}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .ev .body{padding:10px 10px 12px}
+    .ev h3{font-size:14px}
+    .ev .where{font-size:12px}
+    .ev .img .tag{left:6px;top:6px;font-size:10px;padding:2px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <span class="brand"><span class="dot">📍</span>Tudo o que acontece no Porto</span>
+      <h1>Agenda Porto</h1>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="filters">
+    <input class="search" id="q" type="search" placeholder="Procurar artista, sala, evento…" autocomplete="off" />
+    <div class="row" id="dates" role="group" aria-label="Data"><span class="row-label">Quando</span></div>
+    <div class="range" id="range" hidden>
+      <label>De <input type="date" id="from" /></label>
+      <label>até <input type="date" id="to" /></label>
+    </div>
+    <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span></div>
+    <div class="row" id="zones" role="group" aria-label="Zona"><span class="row-label">Onde</span></div>
+    <div class="row" id="extras" role="group" aria-label="Mais filtros"><span class="row-label">Só</span></div>
+  </div>
+
+  <div class="summary"><span id="count"></span><button class="linkbtn" id="reset" hidden>Limpar filtros</button></div>
+  <main id="list"></main>
+  <button class="more" id="more" hidden>Mostrar mais</button>
+
+  <footer id="sources"></footer>
+</div>
+
+<script>
+const ICONS = {musica:"🎵",teatro:"🎭",cinema:"🎬",comedia:"🎤",danca:"💃",festas:"🪩",comida:"🍷",mercados:"🛍️",exposicoes:"🖼️",desporto:"🏃",workshops:"💬",outros:"✨"};
+const DATES = [
+  {id:"tudo", label:"Tudo"}, {id:"hoje", label:"Hoje"}, {id:"amanha", label:"Amanhã"}, {id:"fds", label:"Fim de semana"},
+  {id:"7d", label:"7 dias"}, {id:"30d", label:"30 dias"}, {id:"datas", label:"📅 Escolher datas"},
+];
+const PAGE = 60;
+// The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed().
+// The anon key is public by design: it can only call that read-only function.
+const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxxd3hxcm50eGx6eXRpemphcHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjg3NDQsImV4cCI6MjEwMTMwNDc0NH0.orqrk_8hksacqzGk5woBmt3C0gDy_Ya6yl-1E6REKtc";
+async function loadAgenda() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
+      method: "POST", body: "{}",
+      headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    if (d && d.events && d.events.length) return d;
+    throw new Error("empty feed");
+  } catch (err) {  // Supabase down or paused: fall back to the last local build
+    console.warn("agenda_feed failed, using data/events.json:", err);
+    const r = await fetch("https://ruicarest.github.io/agenda-porto/data/events.json", {cache: "no-cache"});
+    return r.json();
+  }
+}
+const DEFAULT_ZONE = "metro"; // Porto + Matosinhos, Gaia, Maia…
+const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, free:false, family:false, cats:new Set(), q:"", from:"", to:"", shown:PAGE};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmtDay = s => {
+  const d = new Date(s + "T12:00"), today = iso(new Date()), tomorrow = iso(addDays(new Date(), 1));
+  const base = d.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long"});
+  return s === today ? `Hoje · ${base}` : s === tomorrow ? `Amanhã · ${base}` : base;
+};
+const fmtShort = s => new Date(s + "T12:00").toLocaleDateString("pt-PT", {day:"numeric", month:"short"});
+
+/** [from, to] as YYYY-MM-DD strings (inclusive) for the active date filter. */
+function window_() {
+  const t = new Date(); t.setHours(12);
+  switch (S.date) {
+    case "hoje": return [iso(t), iso(t)];
+    case "amanha": return [iso(addDays(t,1)), iso(addDays(t,1))];
+    case "fds": { // Fri–Sun; if we are already in the weekend, from today
+      const dow = t.getDay(); // 0 Sun … 6 Sat
+      const start = dow === 0 || dow >= 5 ? t : addDays(t, 5 - dow);
+      const end = addDays(t, dow === 0 ? 0 : 7 - dow);
+      return [iso(start), iso(end)];
+    }
+    case "7d": return [iso(t), iso(addDays(t,6))];
+    case "30d": return [iso(t), iso(addDays(t,29))];
+    case "datas": return [S.from || iso(t), S.to || S.from || "9999-12-31"];
+    default: return [iso(t), "9999-12-31"];
+  }
+}
+
+const ZONES = [
+  {id:"porto", label:"Porto", zones:["porto"]},
+  {id:"metro", label:"Grande Porto", zones:["porto","metro"]},
+  {id:"distrito", label:"Todo o distrito", zones:["porto","metro","distrito"]},
+];
+
+/** A dated session matches only on its own day; a run (exhibition, season) when it overlaps the window. */
+function matches(ev, [from, to], withCats) {
+  if (!ZONES.find(z => z.id === S.zone).zones.includes(ev.zone || "porto")) return false;
+  if (S.free && !ev.free) return false;
+  if (S.family && !ev.family) return false;
+  const last = ev.end_date || ev.start_date;
+  if (last < from || ev.start_date > to) return false;
+  if (withCats && S.cats.size && !S.cats.has(ev.category)) return false;
+  if (S.q) {
+    const hay = norm(`${ev.title} ${ev.venue} ${ev.city}`);
+    if (!norm(S.q).split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function render() {
+  const win = window_();
+  // For a short window (today, tomorrow, a weekend) only exhibitions are safe to list as "on":
+  // other runs (weekly classes, seasons with unknown days) may not happen on those days at all.
+  const short = (new Date(win[1]) - new Date(win[0])) / 864e5 < 3;
+  const base = S.data.events.filter(e => matches(e, win, false) && (!e.end_date || !short || e.category === "exposicoes"));
+  const list = base.filter(e => !S.cats.size || S.cats.has(e.category));
+
+  // category chips with live counts for the current date/search
+  const counts = {};
+  base.forEach(e => counts[e.category] = (counts[e.category] || 0) + 1);
+  document.querySelectorAll("#cats .chip").forEach(b => {
+    const id = b.dataset.id, n = id === "*" ? base.length : (counts[id] || 0);
+    b.querySelector(".n").textContent = n;
+    b.classList.toggle("zero", n === 0 && id !== "*");
+    b.setAttribute("aria-pressed", id === "*" ? String(!S.cats.size) : String(S.cats.has(id)));
+  });
+  document.querySelectorAll("#dates .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.date)));
+  document.querySelectorAll("#zones .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.zone)));
+  document.querySelectorAll("#extras .chip").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.id])));
+  $("range").hidden = S.date !== "datas";
+
+
+  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && !S.free && !S.family;
+
+  // Dated sessions are grouped by their own day. Runs (exhibitions, seasons without a known
+  // session calendar) never pretend to be "today": they go to their own section at the end.
+  const sessions = list.filter(e => !e.end_date);
+  const runs = list.filter(e => e.end_date);
+  $("count").textContent = `${sessions.length} ${sessions.length === 1 ? "evento" : "eventos"}`
+    + (runs.length ? ` · ${runs.length} ${runs.length === 1 ? "exposição ou temporada" : "exposições e temporadas"} a decorrer` : "");
+  const groups = new Map();
+  sessions.slice(0, S.shown).forEach(e => {
+    if (!groups.has(e.start_date)) groups.set(e.start_date, []);
+    groups.get(e.start_date).push(e);
+  });
+  const catLabel = Object.fromEntries(S.data.categories.map(c => [c.id, c.label]));
+  // the card opens the ticket page: the first link that has a price (a ticket seller), else the first link
+  const mainUrl = e => (e.links.find(l => l.url && l.price != null && l.price !== "") || e.links.find(l => l.url) || {}).url;
+  const card = e => `
+        <article class="ev">
+          <div class="img" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : ICONS[e.category] || "✨"}
+            <span class="tag">${ICONS[e.category] || ""} ${esc(catLabel[e.category] || e.category)}</span>
+          </div>
+          <div class="body">
+            <div class="top">
+              ${e.end_date ? `<span class="run">Até ${esc(fmtShort(e.end_date))}</span>`
+                : e.times && e.times.length ? `<span class="time">${esc(e.times.join(" · "))}</span>`
+                : e.has_time ? `<span class="time">${esc(e.start.slice(11,16))}</span>` : `<span>Hora a confirmar</span>`}
+            </div>
+            <h3>${mainUrl(e) ? `<a href="${esc(mainUrl(e))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</h3>
+            <div class="where">${esc(e.venue)}${e.city && e.city !== "Porto" && !norm(e.venue).includes(norm(e.city)) ? ` · ${esc(e.city)}` : ""}</div>
+            <div class="links">${e.links.filter(l => l.url).map(l => `
+              <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}${showPrice(l.price) ? `<span class="p">${esc(fmtPrice(l.price))}</span>` : ""}</a>`).join("")}
+            </div>
+          </div>
+        </article>`;
+  const runsShown = sessions.length <= S.shown;
+  $("list").innerHTML = list.length ? [...groups.entries()].sort(([a],[b]) => a < b ? -1 : 1).map(([day, evs]) => `
+    <section class="day"><h2>${esc(fmtDay(day))}</h2><div class="grid">${evs.sort(byTime).map(card).join("")}</div></section>`).join("")
+    + (runs.length && runsShown ? `
+    <section class="day runs"><h2>${short ? "Exposições abertas" : "Exposições e temporadas a decorrer"}</h2>
+      <p class="note">${short ? "Exposições patentes nestes dias. Confirma o horário de abertura na fonte." : "Decorrem em vários dias deste período, sem sessão a uma hora certa. Confirma dias e horários na fonte."}</p>
+      <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(card).join("")}</div></section>` : "")
+    : `<div class="empty">Nada encontrado com estes filtros.<br/>Experimenta outras datas, categorias ou zona.</div>`;
+  $("more").hidden = sessions.length <= S.shown;
+  saveUrl();
+}
+
+/** Within a day: by start time, events without a known time last. */
+function byTime(a, b) {
+  const t = e => (e.times && e.times[0]) || (e.has_time ? e.start.slice(11, 16) : "99:99");
+  return t(a) < t(b) ? -1 : t(a) > t(b) ? 1 : a.title.localeCompare(b.title, "pt");
+}
+
+function showPrice(p) {
+  if (p == null || p === "") return false;
+  const n = Number(String(p).replace(",", "."));
+  return isFinite(n) ? n > 0 : true; // free text like "10€ – 20€" or "Grátis" is shown as is
+}
+function fmtPrice(p) {
+  const n = Number(String(p).replace(",", "."));
+  return isFinite(n) ? `${n.toLocaleString("pt-PT", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2})} €` : String(p);
+}
+
+function saveUrl() {
+  const p = new URLSearchParams();
+  if (S.date !== "tudo") p.set("quando", S.date);
+  if (S.date === "datas") { if (S.from) p.set("de", S.from); if (S.to) p.set("ate", S.to); }
+  if (S.cats.size) p.set("cat", [...S.cats].join(","));
+  if (S.zone !== DEFAULT_ZONE) p.set("zona", S.zone);
+  if (S.free) p.set("gratis", "1");
+  if (S.family) p.set("familias", "1");
+  if (S.q) p.set("q", S.q);
+  history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+}
+
+function loadUrl() {
+  const p = new URLSearchParams(location.search);
+  if (DATES.some(d => d.id === p.get("quando"))) S.date = p.get("quando");
+  S.from = p.get("de") || ""; S.to = p.get("ate") || "";
+  (p.get("cat") || "").split(",").filter(Boolean).forEach(c => S.cats.add(c));
+  if (ZONES.some(z => z.id === p.get("zona"))) S.zone = p.get("zona");
+  S.free = p.get("gratis") === "1"; S.family = p.get("familias") === "1";
+  S.q = p.get("q") || "";
+}
+
+function chip(id, label, icon, withCount) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.dataset.id = id;
+  b.innerHTML = `${icon ? `<span>${icon}</span>` : ""}${esc(label)}${withCount ? ` <span class="n"></span>` : ""}`;
+  return b;
+}
+
+async function boot() {
+  loadUrl();
+  try {
+    S.data = await loadAgenda();
+  } catch (err) {
+    $("list").innerHTML = `<div class="empty">Não foi possível carregar a agenda.</div>`;
+    return;
+  }
+  const gen = new Date(S.data.generated_at);
+  $("meta").innerHTML = `${S.data.events.length} eventos<br/>atualizado ${esc(gen.toLocaleDateString("pt-PT", {day:"numeric", month:"short"}))}, ${esc(gen.toLocaleTimeString("pt-PT", {hour:"2-digit", minute:"2-digit"}))}`;
+
+  const dates = $("dates");
+  DATES.forEach(d => dates.append(chip(d.id, d.label)));
+  dates.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    S.date = b.dataset.id; S.shown = PAGE; render();
+  });
+
+  const cats = $("cats");
+  cats.append(chip("*", "Tudo", "", true));
+  const total = {};
+  S.data.events.forEach(e => total[e.category] = (total[e.category] || 0) + 1);
+  S.data.categories.filter(c => total[c.id] && c.id !== "outros")
+    .sort((a, b) => total[b.id] - total[a.id])
+    .concat(total.outros ? S.data.categories.filter(c => c.id === "outros") : [])
+    .forEach(c => cats.append(chip(c.id, c.label, ICONS[c.id], true)));
+  cats.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const id = b.dataset.id;
+    if (id === "*") S.cats.clear(); else S.cats.has(id) ? S.cats.delete(id) : S.cats.add(id);
+    S.shown = PAGE; render();
+  });
+
+  $("q").value = S.q;
+  $("q").addEventListener("input", e => { S.q = e.target.value.trim(); S.shown = PAGE; render(); });
+  $("from").value = S.from; $("to").value = S.to;
+  $("from").addEventListener("change", e => { S.from = e.target.value; if (S.to && S.to < S.from) { S.to = S.from; $("to").value = S.to; } render(); });
+  $("to").addEventListener("change", e => { S.to = e.target.value; render(); });
+  const zones = $("zones");
+  ZONES.forEach(z => zones.append(chip(z.id, z.label)));
+  zones.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    S.zone = b.dataset.id; S.shown = PAGE; render();
+  });
+  const extras = $("extras");
+  extras.append(chip("free", "Grátis", "🎟️"), chip("family", "Para famílias", "👨‍👩‍👧"));
+  extras.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    S[b.dataset.id] = !S[b.dataset.id]; S.shown = PAGE; render();
+  });
+  $("more").addEventListener("click", () => { S.shown += PAGE; render(); });
+  $("reset").addEventListener("click", () => {
+    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.free = S.family = false; S.cats.clear(); S.q = ""; S.from = S.to = ""; $("q").value = ""; S.shown = PAGE; render();
+  });
+
+  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
+  $("sources").innerHTML = `Fontes: ${ok.join(" · ")}.<br/>Os bilhetes e as informações são das fontes originais; confirma sempre lá.`;
+  render();
+  // on narrow screens, bring the active chips (e.g. from a shared link) into view
+  ["dates", "cats", "zones"].forEach(id => {
+    const row = $(id), on = row.querySelector(`.chip[aria-pressed="true"]:not([data-id="tudo"]):not([data-id="*"]):not([data-id="${DEFAULT_ZONE}"])`);
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 80;
+  });
+}
+boot();
+</script>
+</body>
+</html>
