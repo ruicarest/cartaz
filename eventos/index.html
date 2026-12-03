@@ -422,7 +422,7 @@ async function boot() {
   $("list").removeAttribute("aria-busy");
   $("count").textContent = "";
   const gen = new Date(S.data.generated_at);
-  $("updated").textContent = `Atualizado a ${gen.toLocaleDateString("pt-PT", {day:"numeric", month:"long"})}, ${gen.toLocaleTimeString("pt-PT", {hour:"2-digit", minute:"2-digit"})}`;
+  $("updated").textContent = `atualizado ${gen.getDate()}/${gen.getMonth() + 1}`;
 
   const dates = $("dates");
   DATES.forEach(d => dates.append(chip(d.id, d.label)));
