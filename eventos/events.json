@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T17:58:53+00:00",
+ "generated_at": "2026-12-03T20:42:43+00:00",
  "region": "Porto",
  "categories": [
   {
@@ -81,7 +81,7 @@
   },
   "Fever": {
    "raw": 65,
-   "fetched_at": "2026-12-03T14:43:38",
+   "fetched_at": "2026-12-03T20:42:43",
    "kept": 61
   },
   "Ticketline": {
@@ -150,9 +150,14 @@
    "kept": 6
   },
   "MATO": {
-   "raw": 35,
-   "fetched_at": "2026-12-03T17:00:31",
-   "kept": 35
+   "raw": 42,
+   "fetched_at": "2026-12-03T20:35:41",
+   "kept": 42
+  },
+  "Xceed": {
+   "raw": 7,
+   "fetched_at": "2026-12-03T20:35:41",
+   "kept": 7
   },
   "Agenda Porto (CMP)": {
    "raw": 627,
@@ -4506,6 +4511,30 @@
    "id": "2026-12-03-igreja-do-carmo-casa-escondida"
   },
   {
+   "title": "IMPRESSIVE MONET & BRILLIANT KLIMT",
+   "category": "exposicoes",
+   "start": "2026-12-03T00:00",
+   "start_date": "2026-12-03",
+   "end_date": "2027-01-10",
+   "has_time": false,
+   "times": [],
+   "venue": "ALFÂNDEGA DO PORTO",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "alfandega-do",
+   "free": false,
+   "family": false,
+   "image": "https://info.ticketline.pt/images/Espectaculos/110404/cartaz.jpg?rev=20261130142650",
+   "links": [
+    {
+     "source": "Ticketline",
+     "url": "https://www.ticketline.pt/evento/impressive-monet-brilliant-klimt-110404",
+     "price": 11.81
+    }
+   ],
+   "id": "2026-12-03-impressive-monet-brilliant-klimt"
+  },
+  {
    "title": "MNRA",
    "category": "festas",
    "start": "2026-12-03T00:00",
@@ -4672,6 +4701,30 @@
     }
    ],
    "id": "2026-12-03-palacio-da-bolsa-acende-se-neste-natal-com-uma-iluminacao-especial"
+  },
+  {
+   "title": "Porto Legends – Experiência imersiva e no metaverso",
+   "category": "exposicoes",
+   "start": "2026-12-03T00:00",
+   "start_date": "2026-12-03",
+   "end_date": "2027-03-14",
+   "has_time": false,
+   "times": [],
+   "venue": "Alfândega do Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "alfandega-do",
+   "free": false,
+   "family": true,
+   "image": "https://agendaculturalporto.org/wp-content/uploads/2021/08/Porto-Legends-–-Experiencia-imersiva-e-no-metaverso.webp",
+   "links": [
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/porto-legends-the-underground-experience/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-03-porto-legends-experiencia-imersiva-e-no-metaverso"
   },
   {
    "title": "Porto Nightlife Pub Crawl | 4 Bars, 7 Drinks, Games & VIP Club Entry",
@@ -5044,54 +5097,6 @@
    "id": "2026-12-03-coro-da-liga-portuguesa-contra-o-cancro"
   },
   {
-   "title": "3D Fun Art Museum Porto",
-   "category": "exposicoes",
-   "start": "2026-12-03T15:00",
-   "start_date": "2026-12-03",
-   "end_date": "2027-08-31",
-   "has_time": false,
-   "times": [],
-   "venue": "3D Fun Art Museum Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "3d-fun-art-museum",
-   "free": false,
-   "family": false,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/cdaed1fe-8324-11f0-9152-3657c5730911",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/176984",
-     "price": 13
-    }
-   ],
-   "id": "2026-12-03-3d-fun-art-museum-porto"
-  },
-  {
-   "title": "Porto: Passeio a pé guiado + entrada rápida na Livraria Lello",
-   "category": "musica",
-   "start": "2026-12-03T15:00",
-   "start_date": "2026-12-03",
-   "end_date": "2026-12-24",
-   "has_time": false,
-   "times": [],
-   "venue": "Passeios a pé pelo Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "passeios-a-pe-pelo",
-   "free": false,
-   "family": false,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/73d6f386-bd9e-11f1-8165-02d9ed635ce8.jpeg",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/787409",
-     "price": 65
-    }
-   ],
-   "id": "2026-12-03-porto-passeio-a-pe-guiado-entrada-rapida-na-livraria-lello"
-  },
-  {
    "title": "Travessia: Arte, Saúde e Bem-estar",
    "category": "workshops",
    "start": "2026-12-03T15:00",
@@ -5230,35 +5235,6 @@
    "id": "2026-12-03-diferentemente"
   },
   {
-   "title": "Impressive Monet & Brilliant Klimt: a pintura ganha vida",
-   "category": "exposicoes",
-   "start": "2026-12-03T16:00",
-   "start_date": "2026-12-03",
-   "end_date": "2027-02-28",
-   "has_time": false,
-   "times": [],
-   "venue": "Alfândega do Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "alfandega-do",
-   "free": false,
-   "family": false,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/a13de794-e2f5-11ea-bf03-06551cb39bc6.jpg",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/91024",
-     "price": 10
-    },
-    {
-     "source": "Ticketline",
-     "url": "https://www.ticketline.pt/evento/impressive-monet-brilliant-klimt-110404",
-     "price": 11.81
-    }
-   ],
-   "id": "2026-12-03-impressive-monet-brilliant-klimt-a-pintura-ganha-vida"
-  },
-  {
    "title": "A Língua Descalça — O Pai Natal Não Existe",
    "category": "outros",
    "start": "2026-12-03T17:00",
@@ -5309,35 +5285,6 @@
     }
    ],
    "id": "2026-12-03-o-pai-natal-nao-existe-podcast-ao-vivo-debate-crenca-poesia-e-memoria"
-  },
-  {
-   "title": "Porto Legends – Experiência imersiva e metaverso. Uma viagem fantástica pela história do Porto",
-   "category": "exposicoes",
-   "start": "2026-12-03T17:00",
-   "start_date": "2026-12-03",
-   "end_date": "2027-02-28",
-   "has_time": false,
-   "times": [],
-   "venue": "Alfândega do Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "alfandega-do",
-   "free": false,
-   "family": true,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/3a270bf3-10e2-4c65-9829-5de940593244.jpeg",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/82147",
-     "price": 15
-    },
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/porto-legends-the-underground-experience/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-03-porto-legends-experiencia-imersiva-e-metaverso-uma-viagem-fantastica"
   },
   {
    "title": "VP| Astérix e o Reino da Núbia",
@@ -5529,30 +5476,6 @@
    "id": "2026-12-03-perdidos-no-infinito"
   },
   {
-   "title": "Spiritus by Ocubo na Igreja dos Clérigos",
-   "category": "musica",
-   "start": "2026-12-03T17:30",
-   "start_date": "2026-12-03",
-   "end_date": "2027-06-18",
-   "has_time": false,
-   "times": [],
-   "venue": "Igreja dos Clérigos",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "igreja-dos-clerigos",
-   "free": false,
-   "family": false,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/6700144e-bf01-11ec-a574-822d2a2049c1.jpg",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/113206",
-     "price": 12
-    }
-   ],
-   "id": "2026-12-03-spiritus-by-ocubo-na-igreja-dos-clerigos"
-  },
-  {
    "title": "Fado Tradicional no Porto",
    "category": "musica",
    "start": "2026-12-03T18:00",
@@ -5577,30 +5500,6 @@
     }
    ],
    "id": "2026-12-03-fado-tradicional-no-porto"
-  },
-  {
-   "title": "Fado na Casa da Guitarra",
-   "category": "musica",
-   "start": "2026-12-03T18:00",
-   "start_date": "2026-12-03",
-   "end_date": "2026-12-30",
-   "has_time": false,
-   "times": [],
-   "venue": "Casa da Guitarra",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "casa-da-guitarra",
-   "free": false,
-   "family": false,
-   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/756f5c3e-ad3f-11f1-9167-c27561b78d59.jpeg",
-   "links": [
-    {
-     "source": "Fever",
-     "url": "https://feverup.com/m/116993",
-     "price": 20
-    }
-   ],
-   "id": "2026-12-03-fado-na-casa-da-guitarra"
   },
   {
    "title": "The Loneliest Man in Town",
@@ -6642,6 +6541,32 @@
    "id": "2026-12-03-neither-neither-dj-set"
   },
   {
+   "title": "MNRA: Chapter IV",
+   "category": "festas",
+   "start": "2026-12-03T23:59",
+   "start_date": "2026-12-03",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:59"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/cf89ca385553be8e9f4ecd5df8a6993d652580ab76eadf7ee963568e771f9125-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/mnra-mannara-reuven-stpunk-03-dec-2026",
+     "price": null
+    }
+   ],
+   "id": "2026-12-03-mnra-chapter-iv"
+  },
+  {
    "title": "Mannara + Reu.ven + St.Punk!",
    "category": "festas",
    "start": "2026-12-03T23:59",
@@ -6961,30 +6886,6 @@
    "id": "2026-12-04-gaia-vila-natal-2026-pista-de-gelo-carrosseis-e-mercados-em-dois-reci"
   },
   {
-   "title": "Impressive Monet & Brilliant Klimt",
-   "category": "exposicoes",
-   "start": "2026-12-04T00:00",
-   "start_date": "2026-12-04",
-   "end_date": "2027-08-16",
-   "has_time": false,
-   "times": [],
-   "venue": "Alfândega do Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "alfandega-do",
-   "free": false,
-   "family": true,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2021/05/f993eb18adee79231fafc8d76b48cee05e3c29ed8f72fca6a1e0d88c8eb6acfe.webp",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/impressive-monet-brilliant-klimt/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-04-impressive-monet-brilliant-klimt"
-  },
-  {
    "title": "Jiggy All Night Long — Era Uma Vez no Porto",
    "category": "festas",
    "start": "2026-12-04T00:00",
@@ -7249,30 +7150,6 @@
    "id": "2026-12-04-semana-internacional-de-turismo-e-hospitalidade"
   },
   {
-   "title": "Tech Luxury",
-   "category": "festas",
-   "start": "2026-12-04T00:00",
-   "start_date": "2026-12-04",
-   "end_date": "2026-12-05",
-   "has_time": false,
-   "times": [],
-   "venue": "Era uma vez no Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "era-uma-vez-no",
-   "free": false,
-   "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/9-2.png",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/tech-luxury/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-04-tech-luxury"
-  },
-  {
    "title": "Vila da Estrela",
    "category": "musica",
    "start": "2026-12-04T00:00",
@@ -7421,6 +7298,30 @@
     }
    ],
    "id": "2026-12-04-porto-patrimonio-de-criancas"
+  },
+  {
+   "title": "3D Fun Art Museum Porto",
+   "category": "exposicoes",
+   "start": "2026-12-04T10:00",
+   "start_date": "2026-12-04",
+   "end_date": "2027-08-31",
+   "has_time": false,
+   "times": [],
+   "venue": "3D Fun Art Museum Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "3d-fun-art-museum",
+   "free": false,
+   "family": false,
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/cdaed1fe-8324-11f0-9152-3657c5730911",
+   "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/176984",
+     "price": 13
+    }
+   ],
+   "id": "2026-12-04-3d-fun-art-museum-porto"
   },
   {
    "title": "Atividade Prática PC",
@@ -7783,6 +7684,35 @@
    "id": "2026-12-04-aprender-a-brincar-constroi-e-pinta-o-teu-brinquedo"
   },
   {
+   "title": "Impressive Monet & Brilliant Klimt: a pintura ganha vida",
+   "category": "exposicoes",
+   "start": "2026-12-04T11:00",
+   "start_date": "2026-12-04",
+   "end_date": "2027-02-28",
+   "has_time": false,
+   "times": [],
+   "venue": "Alfândega do Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "alfandega-do",
+   "free": false,
+   "family": true,
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/a13de794-e2f5-11ea-bf03-06551cb39bc6.jpg",
+   "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/91024",
+     "price": 10
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/impressive-monet-brilliant-klimt/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-04-impressive-monet-brilliant-klimt-a-pintura-ganha-vida"
+  },
+  {
    "title": "Praça da Fantasia 2026 leva pista de gelo, carrosséis e comboio de Natal à Rotunda da Boavista",
    "category": "mercados",
    "start": "2026-12-04T11:00",
@@ -7911,6 +7841,30 @@
     }
    ],
    "id": "2026-12-04-visitas-guiadas-tnsj-2026"
+  },
+  {
+   "title": "Porto Legends – Experiência imersiva e metaverso. Uma viagem fantástica pela história do Porto",
+   "category": "exposicoes",
+   "start": "2026-12-04T13:00",
+   "start_date": "2026-12-04",
+   "end_date": "2027-02-28",
+   "has_time": false,
+   "times": [],
+   "venue": "Alfândega do Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "alfandega-do",
+   "free": false,
+   "family": false,
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/3a270bf3-10e2-4c65-9829-5de940593244.jpeg",
+   "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/82147",
+     "price": 15
+    }
+   ],
+   "id": "2026-12-04-porto-legends-experiencia-imersiva-e-metaverso-uma-viagem-fantastica"
   },
   {
    "title": "BEYOND WORDS",
@@ -8408,6 +8362,30 @@
     }
    ],
    "id": "2026-12-04-desenhar-depois-de-crescer"
+  },
+  {
+   "title": "Fado na Casa da Guitarra",
+   "category": "musica",
+   "start": "2026-12-04T18:00",
+   "start_date": "2026-12-04",
+   "end_date": "2026-12-30",
+   "has_time": false,
+   "times": [],
+   "venue": "Casa da Guitarra",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "casa-da-guitarra",
+   "free": false,
+   "family": false,
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/756f5c3e-ad3f-11f1-9167-c27561b78d59.jpeg",
+   "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/116993",
+     "price": 20
+    }
+   ],
+   "id": "2026-12-04-fado-na-casa-da-guitarra"
   },
   {
    "title": "Postais em Linogravura",
@@ -8919,11 +8897,11 @@
    "id": "2026-12-04-apparently-raving"
   },
   {
-   "title": "Magic Mike Christmas leva jantar, espetáculo e ambiente natalício ao Porto em várias noites",
-   "category": "comida",
+   "title": "Magic Mike Christmas Porto",
+   "category": "musica",
    "start": "2026-12-04T20:00",
    "start_date": "2026-12-04",
-   "end_date": null,
+   "end_date": "2026-12-26",
    "has_time": true,
    "times": [
     "20:00"
@@ -8934,15 +8912,20 @@
    "venue_id": "magic-moments-restaurante-dance-club",
    "free": false,
    "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/e3ab1288-b588-11f0-8019-2e1843feb8e9.avif",
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/e3ab1288-b588-11f0-8019-2e1843feb8e9.png",
    "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/258096",
+     "price": 55
+    },
     {
      "source": "Agenda Cultural Porto",
      "url": "https://agendaculturalporto.org/eventos/magic-mike-christmas-leva-jantar-espetaculo-e-ambiente-natalicio-ao-porto-em-varias-noites/",
      "price": null
     }
    ],
-   "id": "2026-12-04-magic-mike-christmas-leva-jantar-espetaculo-e-ambiente-natalicio-ao-p"
+   "id": "2026-12-04-magic-mike-christmas-porto"
   },
   {
    "title": "Santa Drag",
@@ -10030,6 +10013,37 @@
    "id": "2026-12-04-kebraku-x-embrasa"
   },
   {
+   "title": "Tech Luxury presents Jiggy",
+   "category": "festas",
+   "start": "2026-12-04T23:59",
+   "start_date": "2026-12-04",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:59"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/faed43a46b00bb3c285c55fcb94d951aa9a5b5496223215080b8d7de5ea1b71f-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/tech-luxury-presents-jiggy-04-dec-2026",
+     "price": null
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/tech-luxury/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-04-tech-luxury-presents-jiggy"
+  },
+  {
    "title": "Teletech - Porto",
    "category": "musica",
    "start": "2026-12-04T23:59",
@@ -10060,7 +10074,9 @@
    "start_date": "2026-12-04",
    "end_date": null,
    "has_time": true,
-   "times": [],
+   "times": [
+    "23:59"
+   ],
    "venue": "Gare Porto",
    "city": "Porto",
    "zone": "porto",
@@ -10073,6 +10089,11 @@
      "source": "Bandsintown",
      "url": "https://www.bandsintown.com/e/1040870503-turno-at-gare-porto?came_from=209",
      "price": null
+    },
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/wipeout-open-air-presents-turno-gare-porto/251839",
+     "price": 15.0
     },
     {
      "source": "Agenda Cultural Porto",
@@ -10563,30 +10584,6 @@
     }
    ],
    "id": "2026-12-05-mini-porto-belo"
-  },
-  {
-   "title": "Multiverse Events presents GOA FREAKS III",
-   "category": "festas",
-   "start": "2026-12-05T00:00",
-   "start_date": "2026-12-05",
-   "end_date": "2026-12-06",
-   "has_time": false,
-   "times": [],
-   "venue": "Era uma vez no Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "era-uma-vez-no",
-   "free": false,
-   "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/10-2.png",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/multiverse-events-presents-goa-freaks-iii/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-05-multiverse-events-presents-goa-freaks-iii"
   },
   {
    "title": "Natal na Biblioteca",
@@ -16533,6 +16530,37 @@
    "id": "2026-12-05-the-doors-tribute"
   },
   {
+   "title": "Goa Freaks III",
+   "category": "festas",
+   "start": "2026-12-05T23:59",
+   "start_date": "2026-12-05",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:59"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/2c57e46ef4bcd37a322526a08c07c30de4b11567c18c28affd6c678c338bba85-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/goa-freaks-iii-05-dec-2026",
+     "price": null
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/multiverse-events-presents-goa-freaks-iii/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-05-goa-freaks-iii"
+  },
+  {
    "title": "Goadato + Nepturg + Goaacen + Ben Ard",
    "category": "festas",
    "start": "2026-12-05T23:59",
@@ -16898,30 +16926,6 @@
     }
    ],
    "id": "2026-12-06-o-tesouro-do-natal-um-musical"
-  },
-  {
-   "title": "PRESTIGE INVICTUS",
-   "category": "festas",
-   "start": "2026-12-06T00:00",
-   "start_date": "2026-12-06",
-   "end_date": "2026-12-07",
-   "has_time": false,
-   "times": [],
-   "venue": "Era uma vez no Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "era-uma-vez-no",
-   "free": false,
-   "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/11-2.png",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/prestige-invictus-3/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-06-prestige-invictus"
   },
   {
    "title": "Passo a Passo com Germano Silva – Especial Natal",
@@ -19639,6 +19643,37 @@
    "id": "2026-12-06-nelasta-nelflow"
   },
   {
+   "title": "Prestige Invictus",
+   "category": "festas",
+   "start": "2026-12-06T23:59",
+   "start_date": "2026-12-06",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:59"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": null,
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/ece89ccd2f859eea87074de230b5924fa51fd9ae44f94677cff843716c990803-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/prestige-invictus-06-dec-2026",
+     "price": null
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/prestige-invictus-3/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-06-prestige-invictus"
+  },
+  {
    "title": "Tiny + Neiva + Bonus_Bass",
    "category": "festas",
    "start": "2026-12-06T23:59",
@@ -19711,30 +19746,6 @@
     }
    ],
    "id": "2026-12-07-monday-morning-coffee"
-  },
-  {
-   "title": "OFIR SONIC FUSION",
-   "category": "festas",
-   "start": "2026-12-07T00:00",
-   "start_date": "2026-12-07",
-   "end_date": "2026-12-08",
-   "has_time": false,
-   "times": [],
-   "venue": "Era uma vez no Porto",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "era-uma-vez-no",
-   "free": false,
-   "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/12-1.png",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/ofir-sonic-fusion-4/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-07-ofir-sonic-fusion"
   },
   {
    "title": "Semana Internacional de Turismo e Hospitalidade",
@@ -20987,6 +20998,37 @@
     }
    ],
    "id": "2026-12-07-david-alvez-jupi-tr-nismo-ricky-cross"
+  },
+  {
+   "title": "Ofir Sonic Fusion",
+   "category": "festas",
+   "start": "2026-12-07T23:59",
+   "start_date": "2026-12-07",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:59"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/858f9dfef4b56809d70adac9fee4621832fbf6ace7e650e704a4422e26400dbc-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/ofir-sonic-fusion-07-dec-2026",
+     "price": null
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/ofir-sonic-fusion-4/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-07-ofir-sonic-fusion"
   },
   {
    "title": "Aqui Vive o Natal",
@@ -25887,6 +25929,30 @@
     }
    ],
    "id": "2026-12-11-winter-season-2026-concurso-de-saltos-internacional-no-quintas-equest"
+  },
+  {
+   "title": "X-MAS GATHERING: Counterpoint",
+   "category": "festas",
+   "start": "2026-12-11T00:00",
+   "start_date": "2026-12-11",
+   "end_date": null,
+   "has_time": false,
+   "times": [],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/febe1cd30cc780bbb05df00b7b37709e0ea00656447431c2b8e5c4cdcfd98acb-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/x-mas-gathering-counterpoint-11-dec-2026",
+     "price": null
+    }
+   ],
+   "id": "2026-12-11-x-mas-gathering-counterpoint"
   },
   {
    "title": "À Moda do Porto",
@@ -40403,6 +40469,32 @@
    "id": "2026-12-18-cat-soup"
   },
   {
+   "title": "KAOS XMAS EDITION",
+   "category": "festas",
+   "start": "2026-12-18T23:00",
+   "start_date": "2026-12-18",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "23:00"
+   ],
+   "venue": "SALA ESTUDIO PERPETUO",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "sala-estudio-perpetuo",
+   "free": false,
+   "family": false,
+   "image": "https://images.xceed.me/events/banners/kaos-xmas-edition-porto-xceed-square-bd95.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+   "links": [
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/kaos-xmas-edition/252861",
+     "price": 10.0
+    }
+   ],
+   "id": "2026-12-18-kaos-xmas-edition"
+  },
+  {
    "title": "Club Mosh",
    "category": "festas",
    "start": "2026-12-18T23:59",
@@ -40497,30 +40589,6 @@
     }
    ],
    "id": "2026-12-19-aqui-vive-o-natal"
-  },
-  {
-   "title": "CLUBE SOM DE CRISTAL",
-   "category": "musica",
-   "start": "2026-12-19T00:00",
-   "start_date": "2026-12-19",
-   "end_date": "2026-12-20",
-   "has_time": false,
-   "times": [],
-   "venue": "Sala Estúdio Perpétuo",
-   "city": "Porto",
-   "zone": "porto",
-   "venue_id": "sala-estudio-perpetuo",
-   "free": false,
-   "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/11/IMG_3217.jpeg",
-   "links": [
-    {
-     "source": "Agenda Cultural Porto",
-     "url": "https://agendaculturalporto.org/eventos/clube-som-de-cristal/",
-     "price": null
-    }
-   ],
-   "id": "2026-12-19-clube-som-de-cristal"
   },
   {
    "title": "Espetáculo de Natal 2026 — Hillsong Portugal Porto",
@@ -43433,6 +43501,63 @@
     }
    ],
    "id": "2026-12-19-um-especial-de-natal"
+  },
+  {
+   "title": "CLUB SOM DE CRISTAL",
+   "category": "festas",
+   "start": "2026-12-19T22:00",
+   "start_date": "2026-12-19",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "22:00"
+   ],
+   "venue": "SALA ESTUDIO PERPETUO",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "sala-estudio-perpetuo",
+   "free": false,
+   "family": false,
+   "image": "https://images.xceed.me/events/banners/club-som-de-cristal-porto-xceed-square-d5e7.png?w=1920&h=1080&ar=16:9&fm=auto",
+   "links": [
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/club-som-de-cristal/254269",
+     "price": 20.0
+    },
+    {
+     "source": "Agenda Cultural Porto",
+     "url": "https://agendaculturalporto.org/eventos/clube-som-de-cristal/",
+     "price": null
+    }
+   ],
+   "id": "2026-12-19-club-som-de-cristal"
+  },
+  {
+   "title": "ROCK BR ÚLTIMO DO ANO",
+   "category": "musica",
+   "start": "2026-12-19T22:00",
+   "start_date": "2026-12-19",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "22:00"
+   ],
+   "venue": "Academico Bar",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "academico-bar",
+   "free": false,
+   "family": false,
+   "image": "https://images.xceed.me/events/banners/rock-br-ultimo-do-ano-porto-xceed-square-fdc3.jpg?w=1920&h=1080&ar=16:9&fm=auto",
+   "links": [
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/rock-br-ultimo-do-ano/252292",
+     "price": 7.5
+    }
+   ],
+   "id": "2026-12-19-rock-br-ultimo-do-ano"
   },
   {
    "title": "XMASROCKFEST",
@@ -47853,6 +47978,32 @@
     }
    ],
    "id": "2026-12-25-circo-coliseu-porto-ageas-2026"
+  },
+  {
+   "title": "Open Deck's Christmas Night",
+   "category": "festas",
+   "start": "2026-12-25T22:00",
+   "start_date": "2026-12-25",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "22:00"
+   ],
+   "venue": "Era uma vez no Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "era-uma-vez-no",
+   "free": false,
+   "family": false,
+   "image": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/79a7a2c632a3454294bb5cd7ffe9ee06556684e29137b7df7f8c3f898d8d676c-original.webp",
+   "links": [
+    {
+     "source": "MATO",
+     "url": "https://ma.to/event/open-decks-christmas-night-2026-12-25",
+     "price": null
+    }
+   ],
+   "id": "2026-12-25-open-deck-s-christmas-night"
   },
   {
    "title": "Charanga Sem Dó",
@@ -52818,6 +52969,32 @@
    "id": "2026-12-31-passagem-de-ano-no-rabelo-rooftop-jantar-de-gala-e-vista-para-o-douro"
   },
   {
+   "title": "Celebrate the Magic Mike Show – Welcome 2027 Porto",
+   "category": "teatro",
+   "start": "2026-12-31T20:00",
+   "start_date": "2026-12-31",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "20:00"
+   ],
+   "venue": "Magic Moments Restaurante & Dance Club Porto",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "magic-moments-restaurante-dance-club",
+   "free": false,
+   "family": false,
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/b418747f-33df-414c-ade7-5003dfb99ae8.jpeg",
+   "links": [
+    {
+     "source": "Fever",
+     "url": "https://feverup.com/m/274301",
+     "price": 95
+    }
+   ],
+   "id": "2026-12-31-celebrate-the-magic-mike-show-welcome-2027-porto"
+  },
+  {
    "title": "Cruzeiro de Réveillon Douro Red 2026/27 – Vila Nova de Gaia",
    "category": "festas",
    "start": "2026-12-31T20:00",
@@ -53005,7 +53182,7 @@
    "id": "2026-12-31-pda-com-bruna-costa-no-castlerock"
   },
   {
-   "title": "Réveillon Celebrate: samba, pagode e funk na Sala Estúdio Perpétuo",
+   "title": "REVEILLON CELEBRATE",
    "category": "festas",
    "start": "2026-12-31T21:00",
    "start_date": "2026-12-31",
@@ -53014,21 +53191,26 @@
    "times": [
     "21:00"
    ],
-   "venue": "Sala Estúdio Perpétuo",
+   "venue": "SALA ESTUDIO PERPETUO",
    "city": "Porto",
    "zone": "porto",
    "venue_id": "sala-estudio-perpetuo",
    "free": false,
    "family": false,
-   "image": "https://agendaculturalporto.org/wp-content/uploads/2026/12/Reveillon-Celebrate-samba-pagode-e-funk-na-Sala-Estudio-Perpetuo.avif",
+   "image": "https://images.xceed.me/events/banners/reveillon-celebrate-porto-xceed-square-9b85.jpg?w=1920&h=1080&ar=16:9&fm=auto",
    "links": [
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/reveillon-celebrate/252300",
+     "price": 10.0
+    },
     {
      "source": "Agenda Cultural Porto",
      "url": "https://agendaculturalporto.org/eventos/reveillon-celebrate-samba-pagode-e-funk-na-sala-estudio-perpetuo/",
      "price": null
     }
    ],
-   "id": "2026-12-31-reveillon-celebrate-samba-pagode-e-funk-na-sala-estudio-perpetuo"
+   "id": "2026-12-31-reveillon-celebrate"
   },
   {
    "title": "Fim d’Ano Póvoa de Varzim",
@@ -53278,6 +53460,11 @@
      "source": "DICE",
      "url": "https://dice.fm/event/6aeb6152d624ec00014eaafd",
      "price": 27.5
+    },
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/throwback-porto-new-years-eve-2026-back-to-80s-90s-00s/251190",
+     "price": 28.0
     }
    ],
    "id": "2026-12-31-throwback-porto-new-year-s-eve-2026-back-to-80s-90s-00s"
@@ -53429,6 +53616,32 @@
     }
    ],
    "id": "2027-01-01-visita-ao-museu-da-misericordia-do-porto-2026"
+  },
+  {
+   "title": "NEW QUEER’s EVE by Aurora - Porto",
+   "category": "festas",
+   "start": "2027-01-01T00:30",
+   "start_date": "2027-01-01",
+   "end_date": null,
+   "has_time": true,
+   "times": [
+    "00:30"
+   ],
+   "venue": "Move Club",
+   "city": "Porto",
+   "zone": "porto",
+   "venue_id": "move-club",
+   "free": false,
+   "family": false,
+   "image": "https://images.xceed.me/events/banners/new-queers-eve-by-aurora-porto-porto-xceed-70e2.png?w=1920&h=1080&ar=16:9&fm=auto",
+   "links": [
+    {
+     "source": "Xceed",
+     "url": "https://xceed.me/en/porto/event/new-queers-eve-by-aurora-porto/254883",
+     "price": 8.0
+    }
+   ],
+   "id": "2027-01-01-new-queer-s-eve-by-aurora-porto"
   },
   {
    "title": "Os Quatro e Meia – concerto gratuito de Ano Novo nos Aliados",

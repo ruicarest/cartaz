@@ -1,5 +1,5 @@
 #!/bin/bash
-# Daily refresh: fetch every source and rebuild ../eventos/events.json. Run by launchd (see README).
+# Daily refresh: fetch every source and sync it to Supabase. Run by launchd (see README).
 set -u
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p data

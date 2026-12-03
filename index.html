@@ -455,6 +455,7 @@
 <script src="/l10n/pt.js"></script>
 <script src="/l10n/en.js"></script>
 <script src="/l10n/l10n.js"></script>
+<script src="/captcha.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -681,7 +682,7 @@
         }
         captureEmail(t("email.subReminder")).then(function(email){
           if(!email) return;
-          sb.rpc("remind_event", {p_event:id, p_email:email}).then(function(res){
+          livezCaptcha().then(function(tok){ return sb.rpc("remind_event", {p_event:id, p_email:email, p_token:tok}); }).then(function(res){
             if(res.error){ console.error(res.error); toast(t("toast.reminderFailed")); return; }
             reminders[id]=true; LS.set("reminders",reminders); btn.classList.add("on");
             toast(t("toast.reminderSet"));
@@ -714,7 +715,7 @@
     if(!ARTIST){ toast(t("toast.loading")); return; }
     captureEmail(t("email.subFollow", {name: ARTIST.name})).then(function(email){
       if(!email) return;
-      sb.rpc("follow_artist", {p_artist:ARTIST.id, p_email:email}).then(function(res){
+      livezCaptcha().then(function(tok){ return sb.rpc("follow_artist", {p_artist:ARTIST.id, p_email:email, p_token:tok}); }).then(function(res){
         if(res.error){ console.error(res.error); toast(t("toast.followFailed")); return; }
         LS.set("following", true); paintFollow();
         refreshFollowerCount();
@@ -784,7 +785,7 @@
     e.preventDefault();
     var body=document.getElementById("suggestText").value.trim(); if(!body) return;
     var email=document.getElementById("suggestEmail").value.trim()||null;
-    sb.rpc("suggest_feature",{p_body:body,p_email:email,p_handle:HANDLE}).then(function(res){
+    livezCaptcha().then(function(tok){ return sb.rpc("suggest_feature",{p_body:body,p_email:email,p_handle:HANDLE,p_token:tok}); }).then(function(res){
       if(res.error){ console.error(res.error); toast(t("toast.sendFailed")); return; }
       document.getElementById("suggestText").value=""; document.getElementById("suggestEmail").value="";
       closeSuggest(); toast(t("toast.suggestionSent"));

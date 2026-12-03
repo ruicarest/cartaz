@@ -4,23 +4,23 @@ Every event in Porto in one place: concerts, theatre, comedy, cinema, exhibition
 
 This folder is the ingest; the page itself is `../eventos/` (served at https://livez.art/eventos/).
 
-- `ingest.py` collects events from every source, normalizes them, assigns categories and areas, merges duplicates, syncs them to Supabase and writes `../eventos/events.json`. It uses only the Python standard library.
+- `ingest.py` collects events from every source, normalizes them, assigns categories and areas, merges duplicates, syncs them to Supabase and writes a local copy to `data/events.json` (not committed or published). It uses only the Python standard library.
 - `sources/` holds one adapter per site; `common.py` documents the raw event format every adapter returns.
-- `../eventos/index.html` is the static page. It reads the agenda from Supabase (`public.agenda_feed()`), and falls back to `events.json` next to it if Supabase is unreachable. Its copy is in `../eventos/l10n/`.
+- `../eventos/index.html` is the static page. It reads the agenda from Supabase through `public.agenda_feed(p_token)`, which only answers a page that passed Cloudflare Turnstile (`../captcha.js`) and limits calls per IP. There is deliberately no public copy of the data. Its copy is in `../eventos/l10n/`.
 - `data/` (not committed) holds the fetch cache `raw.json` and the refresh log.
 - `supabase/schema.sql` holds the database: schema `agenda` in the Livez Supabase project (see below).
 
 ## Run
 
 ```bash
-python3 ingest.py            # fetch every source (~4–5 min), cache raw data, sync, build ../eventos/events.json
+python3 ingest.py            # fetch every source (~4–5 min), cache raw data, sync, build data/events.json
 python3 ingest.py --cached   # rebuild from data/raw.json without fetching (to tune categories/dedup)
 (cd .. && python3 -m http.server 8779)  # then open http://localhost:8779/eventos/
 ```
 
 ## Where it is published
 
-**https://livez.art/eventos/**, by GitHub Pages like the rest of this repo: pushing a change to `../eventos/` publishes it. Data changes need no push, because the page reads Supabase when it loads; `events.json` is only the fallback, as fresh as its last commit. This folder (and `supabase/`) is left out of the site by `../_config.yml`.
+**https://livez.art/eventos/**, by GitHub Pages like the rest of this repo: pushing a change to `../eventos/` publishes it. Data changes need no push, because the page reads Supabase when it loads. This folder (and `supabase/`) is left out of the site by `../_config.yml`.
 
 Until December 2026 this lived in its own repo, `ruicarest/agenda-porto`; its history was brought here with `git subtree`.
 
@@ -35,7 +35,7 @@ launchctl kickstart gui/$(id -u)/local.agenda-porto.refresh                     
 launchctl bootout gui/$(id -u)/local.agenda-porto.refresh                                   # uninstall
 ```
 
-Sometimes a source breaks or comes back empty. When that happens it keeps its events from the last good fetch, and `events.json` marks it `stale` with that fetch's `fetched_at`. Its events then age out as their dates pass. Files are written atomically, so the page never reads a half-written file.
+Sometimes a source breaks or comes back empty. When that happens it keeps its events from the last good fetch, and the sources report marks it `stale` with that fetch's `fetched_at`. Its events then age out as their dates pass. Files are written atomically, so the page never reads a half-written file.
 
 ## Sources
 
@@ -71,7 +71,7 @@ The agenda-porto.pt adapter skips venues that are read directly, to avoid duplic
 
 The data lives in the Livez Supabase project (ref `lqwxqrntxlzytizjapzh`), in its own schema `agenda`: `events`, `event_links`, `venues`, `sources`, `categories`, `sync_runs`. The schema is **not** exposed through the API. Access goes through two functions:
 
-- `public.agenda_feed()` (anon): the current agenda as one JSON document, the same shape as `events.json`.
+- `public.agenda_feed(p_token)` (anon, with a Turnstile token; 120 calls an hour per IP): the current agenda as one JSON document, the same shape as `data/events.json`. The token-less `agenda_feed()` is internal.
 - `public.agenda_sync(payload)` (service_role only): each ingest run writes everything in one transaction. Upcoming events that no source lists any more get `removed_at` instead of being deleted.
 
 The ingest reads the service key from `~/.config/agenda-porto/supabase.env` (`SUPABASE_URL=…`, `SUPABASE_SERVICE_KEY=…`, chmod 600, never in the repo). Without that file it only writes `events.json`. `--no-sync` skips the write. To apply the schema, run `supabase/schema.sql` against the project; it is safe to run again.

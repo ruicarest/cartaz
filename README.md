@@ -18,5 +18,5 @@ Just open `index.html` in a browser. No build step.
 
 - `index.html` — the prototype (inline CSS + JS, mock data).
 - `og.html` / `og.png` — the Open Graph share card and its rendered image.
-- `eventos/` — the Porto events agenda at https://livez.art/eventos/ (page, its `l10n/` copy and the fallback `events.json`).
+- `eventos/` — the Porto events agenda at https://livez.art/eventos/ (page and its `l10n/` copy). Its data comes from Supabase, Turnstile-gated (`captcha.js`).
 - `agenda/` — the agenda's ingest (Python, stdlib only) that collects every event in Porto into Supabase; see `agenda/README.md`. Left out of the site by `_config.yml`, like `supabase/`.

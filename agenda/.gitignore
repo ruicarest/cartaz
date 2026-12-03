@@ -4,3 +4,4 @@ data/raw.json
 data/refresh.log
 *.tmp
 supabase/.temp/
+data/events.json

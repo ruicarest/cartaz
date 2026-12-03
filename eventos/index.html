@@ -253,13 +253,13 @@
       <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
       <button class="apply" type="submit" id="login-submit">Entrar</button>
       <div class="msg" id="login-msg" role="status"></div>
-      <div id="cf-turnstile"></div>
     </form>
     <p class="toggle"><span id="toggle-txt">Ainda não tens conta?</span> <button class="linkbtn" id="toggle-mode" type="button">Criar conta</button></p>
     <p class="fine" data-i18n-html="login.fine">Protegido por Cloudflare Turnstile. Ao continuar aceitas a <a href="https://livez.art/privacy.html">política de privacidade</a>.</p>
   </div>
 </div>
 
+<script src="/captcha.js"></script>
 <script src="l10n/pt.js"></script>
 <script src="l10n/en.js"></script>
 <script>
@@ -325,24 +325,20 @@ function evPrice(ev) {
 function priceText(i) {
   return i === ANY_PRICE ? t("price.any") : i === 0 ? t("price.free") : t("price.upTo", {n: PRICE_STEPS[i]});
 }
-// The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed().
-// The anon key is public by design: it can only call that read-only function.
+// The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed(p_token):
+// the database only answers a page that passed Cloudflare Turnstile (/captcha.js), and limits calls per IP.
+// There is deliberately no public copy of the data (no events.json): the agenda isn't meant to be easy to copy.
 const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
 const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxxd3hxcm50eGx6eXRpemphcHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjg3NDQsImV4cCI6MjEwMTMwNDc0NH0.orqrk_8hksacqzGk5woBmt3C0gDy_Ya6yl-1E6REKtc";
 async function loadAgenda() {
-  try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
-      method: "POST", body: "{}",
-      headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const d = await r.json();
-    if (d && d.events && d.events.length) return d;
-    throw new Error("empty feed");
-  } catch (err) {  // Supabase down or paused: fall back to the last local build
-    console.warn("agenda_feed failed, using events.json:", err);
-    const r = await fetch("events.json", {cache: "no-cache"});
-    return r.json();
-  }
+  const token = await window.livezCaptcha();
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
+    method: "POST", body: JSON.stringify({p_token: token}),
+    headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
+  if (!r.ok) throw new Error(`agenda_feed: HTTP ${r.status}`);
+  const d = await r.json();
+  if (!d || !d.events) throw new Error("agenda_feed: empty");
+  return d;
 }
 // No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
 // and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
@@ -667,7 +663,6 @@ boot();
   if (!window.supabase) { $("fav-toggle").hidden = $("login-btn").hidden = true; return; }
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
   const PENDING = "agenda.pendingFav";  // a heart tapped before signing in, saved once signed in
-  const TS_SITEKEY = "0x4AAAAAAET5lT_TjGOdeYjA";  // Livez's Cloudflare Turnstile (Supabase requires a captcha for email sign-in)
   let user = null, mode = "signin", started = false;
 
   const store = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} };
@@ -717,7 +712,6 @@ boot();
     $("login-sub").textContent = t(reasonKey);
     $("login-msg").textContent = ""; $("login-msg").className = "msg";
     $("login").hidden = false; document.body.style.overflow = "hidden";
-    loadTurnstile();
     $("google-btn").focus();
   }
   function closeLogin(cancelled) {
@@ -737,33 +731,8 @@ boot();
   }
   const say = (text, kind) => { $("login-msg").textContent = text; $("login-msg").className = "msg " + (kind || ""); };
 
-  // Turnstile, loaded only when the dialog opens
-  let tsLoading = null, tsWidget = null, tsResolve = null;
-  function loadTurnstile() {
-    if (tsLoading) return tsLoading;
-    tsLoading = new Promise(res => {
-      const sc = document.createElement("script");
-      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      sc.async = true; sc.onload = () => res(); sc.onerror = () => res();
-      document.head.appendChild(sc);
-    });
-    return tsLoading;
-  }
-  async function captchaToken() {
-    await loadTurnstile();
-    if (!window.turnstile) return null;
-    if (tsWidget === null) tsWidget = window.turnstile.render("#cf-turnstile", {
-      sitekey: TS_SITEKEY, size: "invisible", execution: "execute",
-      callback: t => { const r = tsResolve; tsResolve = null; if (r) r(t); },
-      "error-callback": () => { const r = tsResolve; tsResolve = null; if (r) r(null); },
-    });
-    return new Promise(resolve => {
-      let done = false;
-      tsResolve = t => { if (!done) { done = true; resolve(t); } };
-      setTimeout(() => { if (!done) { done = true; tsResolve = null; resolve(null); } }, 12000);
-      try { window.turnstile.reset(tsWidget); window.turnstile.execute(tsWidget); } catch { tsResolve(null); }
-    });
-  }
+  // Turnstile (Supabase requires a captcha for email sign-in): the page's shared widget, /captcha.js
+  const captchaToken = () => window.livezCaptcha();
 
   $("login-form").addEventListener("submit", async ev => {
     ev.preventDefault();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agenda Porto — collect Porto events from several sources into one normalized feed.
 
-Stdlib only. Usage:  python3 ingest.py   (writes ../eventos/events.json)
+Stdlib only. Usage:  python3 ingest.py   (writes data/events.json, not committed)
 
 Each adapter returns raw dicts in a common shape; then we categorize, dedupe and write.
 Adding a source = adding an adapter + one line in SOURCES.
@@ -27,9 +27,9 @@ from pathlib import Path
 from sources.common import NOW, clean, fetch, from_jsonld, jsonld_events, parse_dt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-# The published copy sits next to the page (livez.art/eventos/events.json), which reads it if Supabase is
-# unreachable. The fetch cache and the log stay here, in data/ (not committed).
-OUT = HERE.parent / "eventos" / "events.json"
+# A local copy of what gets synced, for inspection only. It is NOT published or committed: the page reads
+# Supabase (Turnstile-gated) and the agenda isn't meant to be easy to copy. data/ also holds the fetch cache and log.
+OUT = HERE / "data" / "events.json"
 HORIZON_DAYS = 120  # ignore events starting further out than this
 
 # ------------------------------------------------------------------------ adapters
@@ -544,7 +544,7 @@ def write_atomic(path: Path, text: str) -> None:
 
 
 def main() -> int:
-    """python3 ingest.py              fetch every source, then build ../eventos/events.json (and sync to Supabase)
+    """python3 ingest.py              fetch every source, then build data/events.json (and sync to Supabase)
        python3 ingest.py --cached     rebuild from the last fetch (data/raw.json), no network
        python3 ingest.py --only=A,B   refetch only sources A and B, reuse the last fetch for the rest
        --no-sync                      don't write to Supabase"""
