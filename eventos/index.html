@@ -73,6 +73,9 @@
   .fine a{color:var(--muted)}
   .livez-foot{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
   .livez-foot p{margin-top:4px}
+  .lang{margin-top:14px!important}
+  .lang button{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;padding:2px 4px}
+  .lang button[aria-pressed="true"]{color:var(--text);font-weight:700}
   .livez-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .lz-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)!important;border:0!important}
   .lz-brand img{width:22px;height:22px;border-radius:6px}
@@ -184,84 +187,123 @@
   <header>
     <h1 class="title"><span class="dot" aria-hidden="true">📍</span>Agenda Porto</h1>
     <div class="account">
-      <button class="pill" id="fav-toggle" type="button" aria-pressed="false" title="Os teus favoritos">
+      <button class="pill" id="fav-toggle" type="button" aria-pressed="false" title="Os teus favoritos" data-i18n-attr="title=fav.toggleTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
-        <span class="lbl-hide">Favoritos</span><span class="n" id="fav-count" hidden></span>
+        <span class="lbl-hide" data-i18n="fav.toggle">Favoritos</span><span class="n" id="fav-count" hidden></span>
       </button>
-      <button class="pill" id="login-btn" type="button">Entrar</button>
+      <button class="pill" id="login-btn" type="button" data-i18n="account.login">Entrar</button>
       <div class="me" id="me" hidden>
-        <button class="avatar-btn" id="me-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="A tua conta"></button>
-        <div class="menu" id="me-menu" hidden><span id="me-email"></span><button class="linkbtn" id="logout" type="button">Terminar sessão</button></div>
+        <button class="avatar-btn" id="me-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="A tua conta" data-i18n-attr="aria-label=account.menu"></button>
+        <div class="menu" id="me-menu" hidden><span id="me-email"></span><button class="linkbtn" id="logout" type="button" data-i18n="account.logout">Terminar sessão</button></div>
       </div>
     </div>
   </header>
 
   <div class="filters">
     <div class="searchbar">
-      <input class="search" id="q" type="search" placeholder="Procurar artista, sala, evento…" autocomplete="off" />
-      <button class="filter-btn" id="open-filters" type="button" aria-label="Filtros" aria-expanded="false" aria-controls="filter-panel">
+      <input class="search" id="q" type="search" placeholder="Procurar artista, sala, evento…" autocomplete="off" data-i18n-attr="placeholder=search.placeholder;aria-label=search.placeholder" />
+      <button class="filter-btn" id="open-filters" type="button" aria-label="Filtros" aria-expanded="false" aria-controls="filter-panel" data-i18n-attr="aria-label=filters.title">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
         <span class="badge" id="filter-badge" hidden></span>
       </button>
     </div>
-    <div class="panel" id="filter-panel" aria-label="Filtros">
-      <div class="panel-head"><strong>Filtros</strong><button class="panel-close" id="close-filters" type="button" aria-label="Fechar">✕</button></div>
+    <div class="panel" id="filter-panel" aria-label="Filtros" data-i18n-attr="aria-label=filters.title">
+      <div class="panel-head"><strong data-i18n="filters.title">Filtros</strong><button class="panel-close" id="close-filters" type="button" aria-label="Fechar" data-i18n-attr="aria-label=filters.close">✕</button></div>
       <div class="panel-body">
-        <div class="row" id="dates" role="group" aria-label="Data"><span class="row-label">Quando</span><span class="sk sk-chip" style="width:52px"></span><span class="sk sk-chip" style="width:56px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:108px"></span><span class="sk sk-chip" style="width:64px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:132px"></span></div>
+        <div class="row" id="dates" role="group" aria-label="Data" data-i18n-attr="aria-label=filters.dateGroup"><span class="row-label" data-i18n="filters.when">Quando</span><span class="sk sk-chip" style="width:52px"></span><span class="sk sk-chip" style="width:56px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:108px"></span><span class="sk sk-chip" style="width:64px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:132px"></span></div>
         <div class="range" id="range" hidden>
-          <label>De <input type="date" id="from" /></label>
-          <label>até <input type="date" id="to" /></label>
+          <label><span data-i18n="filters.from">De</span> <input type="date" id="from" /></label>
+          <label><span data-i18n="filters.to">até</span> <input type="date" id="to" /></label>
         </div>
-        <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
-        <div class="row price-row" id="price-row" role="group" aria-label="Preço"><span class="row-label">Preço</span>
-          <input type="range" id="price" min="0" max="11" step="1" value="11" aria-label="Preço máximo" aria-valuetext="Qualquer preço" />
+        <div class="row" id="cats" role="group" aria-label="Categoria" data-i18n-attr="aria-label=filters.catGroup"><span class="row-label" data-i18n="filters.what">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
+        <div class="row price-row" id="price-row" role="group" aria-label="Preço" data-i18n-attr="aria-label=filters.price"><span class="row-label" data-i18n="filters.price">Preço</span>
+          <input type="range" id="price" min="0" max="11" step="1" value="11" aria-label="Preço máximo" aria-valuetext="Qualquer preço" data-i18n-attr="aria-label=price.max" />
           <span class="price-label" id="price-label">Qualquer preço</span>
         </div>
       </div>
-      <div class="panel-foot"><button class="linkbtn" id="clear-filters" type="button">Limpar</button><button class="apply" id="apply-filters" type="button">Aplicar</button></div>
+      <div class="panel-foot"><button class="linkbtn" id="clear-filters" type="button" data-i18n="filters.clear">Limpar</button><button class="apply" id="apply-filters" type="button" data-i18n="filters.apply">Aplicar</button></div>
     </div>
     <div class="backdrop" id="backdrop" hidden></div>
   </div>
 
-  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden>Limpar filtros</button></div>
+  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden data-i18n="filters.reset">Limpar filtros</button></div>
   <main id="list" aria-busy="true"><section class="day"><span class="sk sk-day"></span><div class="grid"><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:74%;height:16px"></span><span class="sk sk-line" style="width:52%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:32%"></span><span class="sk sk-line" style="width:71%;height:16px"></span><span class="sk sk-line" style="width:42%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:35%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:43%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:88%;height:16px"></span><span class="sk sk-line" style="width:41%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:36%"></span><span class="sk sk-line" style="width:86%;height:16px"></span><span class="sk sk-line" style="width:46%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:22%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:47%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:23%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article></div></section></main>
-  <button class="more" id="more" hidden>Mostrar mais</button>
+  <button class="more" id="more" hidden data-i18n="more">Mostrar mais</button>
 
   <footer id="updated"></footer>
   <footer class="livez-foot">
     <a class="lz-brand" href="https://livez.art/?artistas"><img src="https://livez.art/logo-dark.png" alt="" />Livez</a>
-    <p>Your next show, always up to date.</p>
-    <p><a href="https://livez.art/studio">Create my Livez →</a> · <a href="https://livez.art/privacy.html">Privacy</a></p>
+    <p data-i18n="livez.tagline">Your next show, always up to date.</p>
+    <p><a href="https://livez.art/studio" data-i18n="livez.create">Create my Livez →</a> · <a href="https://livez.art/privacy.html" data-i18n="livez.privacy">Privacy</a></p>
+    <p class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label=footer.language"><button type="button" data-lang="pt" lang="pt">Português</button> · <button type="button" data-lang="en" lang="en">English</button></p>
   </footer>
 </div>
 
 <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
   <div class="modal-card">
-    <button class="panel-close modal-x" id="login-close" type="button" aria-label="Fechar">✕</button>
+    <button class="panel-close modal-x" id="login-close" type="button" aria-label="Fechar" data-i18n-attr="aria-label=login.close">✕</button>
     <h2 id="login-title">Entrar no Livez</h2>
     <p class="sub" id="login-sub">Guarda eventos nos favoritos e encontra-os em qualquer dispositivo.</p>
-    <button class="google" id="google-btn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span>Continuar com Google</span></button>
-    <div class="divider">ou com email</div>
+    <button class="google" id="google-btn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span data-i18n="login.google">Continuar com Google</span></button>
+    <div class="divider" data-i18n="login.orEmail">ou com email</div>
     <form id="login-form">
-      <label for="login-email">Email</label>
-      <input id="login-email" type="email" autocomplete="email" placeholder="tu@email.com" required />
-      <label for="login-pass">Palavra-passe</label>
+      <label for="login-email" data-i18n="login.email">Email</label>
+      <input id="login-email" type="email" autocomplete="email" placeholder="tu@email.com" required data-i18n-attr="placeholder=login.emailPlaceholder" />
+      <label for="login-pass" data-i18n="login.password">Palavra-passe</label>
       <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
       <button class="apply" type="submit" id="login-submit">Entrar</button>
       <div class="msg" id="login-msg" role="status"></div>
       <div id="cf-turnstile"></div>
     </form>
     <p class="toggle"><span id="toggle-txt">Ainda não tens conta?</span> <button class="linkbtn" id="toggle-mode" type="button">Criar conta</button></p>
-    <p class="fine">Protegido por Cloudflare Turnstile. Ao continuar aceitas a <a href="https://livez.art/privacy.html">política de privacidade</a>.</p>
+    <p class="fine" data-i18n-html="login.fine">Protegido por Cloudflare Turnstile. Ao continuar aceitas a <a href="https://livez.art/privacy.html">política de privacidade</a>.</p>
   </div>
 </div>
 
+<script src="l10n/pt.js"></script>
+<script src="l10n/en.js"></script>
 <script>
+// ---------------------------------------------------------------- l10n (Portuguese and English)
+// Copy lives in l10n/<lang>.js. Static text is marked with data-i18n (text), data-i18n-html (markup)
+// or data-i18n-attr="attr=key;attr=key". Language: ?lang= > the visitor's choice > the browser's language.
+const LANGS = ["pt", "en"];
+const LANG_KEY = "livez.lang";
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; }
+  try { const s = localStorage.getItem(LANG_KEY); if (LANGS.includes(s)) return s; } catch {}
+  return (navigator.languages || [navigator.language || ""]).some(l => /^pt\b/i.test(l)) ? "pt" : "en";
+})();
+const LOCALE = () => LANG === "pt" ? "pt-PT" : "en-GB";
+function t(key, vars = {}) {
+  let v = (window.L10N?.[LANG] || {})[key] ?? (window.L10N?.pt || {})[key];
+  if (v == null) return vars.fallback ?? key;
+  if (typeof v === "object") v = vars.n === 1 ? v.one : v.other;
+  return v.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+}
+function applyL10n(root = document) {
+  document.documentElement.lang = LOCALE();
+  document.title = t("meta.title");
+  document.querySelector('meta[name="description"]').content = t("meta.description");
+  root.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  root.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  root.querySelectorAll("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(pair => {
+    const [attr, key] = pair.split("="); el.setAttribute(attr, t(key));
+  }));
+  document.querySelectorAll(".lang [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+}
+function setLang(lang) {
+  if (!LANGS.includes(lang) || lang === LANG) return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  applyL10n();
+  document.dispatchEvent(new CustomEvent("langchange"));
+}
+applyL10n();
+document.querySelector(".lang").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+
 const ICONS = {musica:"🎵",teatro:"🎭",cinema:"🎬",comedia:"🎤",danca:"💃",festas:"🪩",comida:"🍷",mercados:"🛍️",exposicoes:"🖼️",desporto:"🏃",workshops:"💬",outros:"✨"};
-const DATES = [
-  {id:"tudo", label:"Tudo"}, {id:"hoje", label:"Hoje"}, {id:"amanha", label:"Amanhã"}, {id:"fds", label:"Fim de semana"},
-  {id:"7d", label:"7 dias"}, {id:"30d", label:"30 dias"}, {id:"datas", label:"Escolher datas"},
-];
+const DATES = ["tudo", "hoje", "amanha", "fds", "7d", "30d", "datas"].map(id => ({id}));
 const PAGE = 60;
 // price picker: slider positions → maximum price in € (last = no limit)
 const PRICE_STEPS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, Infinity];
@@ -281,7 +323,7 @@ function evPrice(ev) {
   return ev._p = ps.length ? Math.min(...ps) : null;
 }
 function priceText(i) {
-  return i === ANY_PRICE ? "Qualquer preço" : i === 0 ? "Só grátis" : `Até ${PRICE_STEPS[i]} €`;
+  return i === ANY_PRICE ? t("price.any") : i === 0 ? t("price.free") : t("price.upTo", {n: PRICE_STEPS[i]});
 }
 // The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed().
 // The anon key is public by design: it can only call that read-only function.
@@ -315,10 +357,10 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-$
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const fmtDay = s => {
   const d = new Date(s + "T12:00"), today = iso(new Date()), tomorrow = iso(addDays(new Date(), 1));
-  const base = d.toLocaleDateString("pt-PT", {weekday:"long", day:"numeric", month:"long"});
-  return s === today ? `Hoje · ${base}` : s === tomorrow ? `Amanhã · ${base}` : base;
+  const base = d.toLocaleDateString(LOCALE(), {weekday:"long", day:"numeric", month:"long"});
+  return s === today ? t("day.today", {date: base}) : s === tomorrow ? t("day.tomorrow", {date: base}) : base;
 };
-const fmtShort = s => new Date(s + "T12:00").toLocaleDateString("pt-PT", {day:"numeric", month:"short"});
+const fmtShort = s => new Date(s + "T12:00").toLocaleDateString(LOCALE(), {day:"numeric", month:"short"});
 
 /** [from, to] as YYYY-MM-DD strings (inclusive) for the active date filter. */
 function window_() {
@@ -404,18 +446,17 @@ function render() {
   $("open-filters").classList.toggle("on", !!active);
   if (S.staging) {  // drawer open on a phone: nothing changes behind it until "Aplicar"
     const n = sessions.length + runs.length;
-    $("apply-filters").textContent = n ? `Ver ${n} ${n === 1 ? "resultado" : "resultados"}` : "Sem resultados";
+    $("apply-filters").textContent = n ? t("filters.applyN", {n}) : t("filters.applyNone");
     return;
   }
-  if (S.favOnly) $("count").textContent = `${list.length} ${list.length === 1 ? "favorito" : "favoritos"}`;
-  else $("count").textContent = `${sessions.length} ${sessions.length === 1 ? "evento" : "eventos"}`
-    + (runs.length ? ` · ${runs.length} ${runs.length === 1 ? "exposição ou temporada" : "exposições e temporadas"} a decorrer` : "");
+  if (S.favOnly) $("count").textContent = t("count.favs", {n: list.length});
+  else $("count").textContent = t("count.events", {n: sessions.length}) + (runs.length ? ` · ${t("count.runs", {n: runs.length})}` : "");
   const groups = new Map();
   sessions.slice(0, S.shown).forEach(e => {
     if (!groups.has(e.start_date)) groups.set(e.start_date, []);
     groups.get(e.start_date).push(e);
   });
-  const catLabel = Object.fromEntries(S.data.categories.map(c => [c.id, c.label]));
+  const catLabel = Object.fromEntries(S.data.categories.map(c => [c.id, catName(c)]));
   // the card opens the ticket page: the first link that has a price (a ticket seller), else the first link
   const mainUrl = e => (e.links.find(l => l.url && l.price != null && l.price !== "") || e.links.find(l => l.url) || {}).url;
   const card = e => `
@@ -426,9 +467,9 @@ function render() {
           </div>
           <div class="body">
             <div class="top">
-              ${e.end_date ? `<span class="run">Até ${esc(fmtShort(e.end_date))}</span>`
+              ${e.end_date ? `<span class="run">${esc(t("card.until", {date: fmtShort(e.end_date)}))}</span>`
                 : e.times && e.times.length ? `<span class="time">${esc(e.times.join(" · "))}</span>`
-                : e.has_time ? `<span class="time">${esc(e.start.slice(11,16))}</span>` : `<span>Hora a confirmar</span>`}
+                : e.has_time ? `<span class="time">${esc(e.start.slice(11,16))}</span>` : `<span>${esc(t("card.timeTbc"))}</span>`}
             </div>
             <h3>${mainUrl(e) ? `<a href="${esc(mainUrl(e))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</h3>
             <div class="where">${esc(e.venue)}${e.city && e.city !== "Porto" && !norm(e.venue).includes(norm(e.city)) ? ` · ${esc(e.city)}` : ""}</div>
@@ -441,11 +482,11 @@ function render() {
   $("list").innerHTML = list.length ? [...groups.entries()].sort(([a],[b]) => a < b ? -1 : 1).map(([day, evs]) => `
     <section class="day"><h2>${esc(fmtDay(day))}</h2><div class="grid">${evs.sort(byTime).map(card).join("")}</div></section>`).join("")
     + (runs.length && runsShown ? `
-    <section class="day runs"><h2>${short ? "Exposições abertas" : "Exposições e temporadas a decorrer"}</h2>
-      <p class="note">${short ? "Exposições patentes nestes dias. Confirma o horário de abertura na fonte." : "Decorrem em vários dias deste período, sem sessão a uma hora certa. Confirma dias e horários na fonte."}</p>
+    <section class="day runs"><h2>${esc(t(short ? "runs.titleShort" : "runs.title"))}</h2>
+      <p class="note">${esc(t(short ? "runs.noteShort" : "runs.note"))}</p>
       <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(card).join("")}</div></section>` : "")
-    : S.favOnly ? `<div class="empty">${S.q ? "Nenhum favorito com esta pesquisa." : "Ainda não tens favoritos.<br/>Carrega no ♡ de um evento para o guardares aqui."}</div>`
-    : `<div class="empty">Nada encontrado com estes filtros.<br/>Experimenta outras datas, categorias ou zona.</div>`;
+    : S.favOnly ? `<div class="empty">${S.q ? esc(t("empty.favsSearch")) : t("empty.favs")}</div>`
+    : `<div class="empty">${t("empty.filters")}</div>`;
   $("more").hidden = sessions.length <= S.shown;
   saveUrl();
 }
@@ -463,7 +504,8 @@ function showPrice(p) {
 }
 function fmtPrice(p) {
   const n = Number(String(p).replace(",", "."));
-  return isFinite(n) ? `${n.toLocaleString("pt-PT", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2})} €` : String(p);
+  const v = n.toLocaleString(LOCALE(), {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+  return isFinite(n) ? (LANG === "pt" ? `${v} €` : `€${v}`) : String(p);
 }
 
 function saveUrl() {
@@ -493,7 +535,7 @@ function loadUrl() {
 const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>`;
 function favButton(e) {
   const on = FAV.has(e.id);
-  return `<button class="fav" type="button" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? "Remover dos favoritos" : "Guardar nos favoritos"}">${HEART}</button>`;
+  return `<button class="fav" type="button" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t(on ? "card.favRemove" : "card.favAdd"))}">${HEART}</button>`;
 }
 function paintFavToggle() {
   const n = S.data ? S.data.events.filter(e => FAV.has(e.id)).length : 0;
@@ -502,11 +544,25 @@ function paintFavToggle() {
   $("fav-count").textContent = n;
 }
 
-function chip(id, label, icon, withCount) {
+function chip(id, label, withCount) {
   const b = document.createElement("button");
   b.className = "chip"; b.type = "button"; b.dataset.id = id;
-  b.innerHTML = `${icon ? `<span>${icon}</span>` : ""}${esc(label)}${withCount ? ` <span class="n"></span>` : ""}`;
+  b.innerHTML = `<span class="lbl">${esc(label)}</span>${withCount ? ` <span class="n"></span>` : ""}`;
   return b;
+}
+// category names are UI copy keyed by id; the database label is only the fallback for a new category
+const catName = c => t(`cat.${c.id}`, {fallback: c.label});
+function relabelChips() {
+  document.querySelectorAll("#dates .chip").forEach(b => b.querySelector(".lbl").textContent = t(`date.${b.dataset.id}`));
+  document.querySelectorAll("#cats .chip").forEach(b => {
+    const c = b.dataset.id === "*" ? null : S.data.categories.find(x => x.id === b.dataset.id);
+    b.querySelector(".lbl").textContent = c ? catName(c) : t("cat.all");
+  });
+}
+function paintFooter() {
+  const gen = new Date(S.data.generated_at);
+  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
+  $("updated").innerHTML = `${t("footer.sources", {list: ok.join(" · ")})}<br/>${esc(t("footer.disclaimer"))}<br/>${esc(t("footer.updated", {date: `${gen.getDate()}/${gen.getMonth() + 1}`}))}`;
 }
 
 async function boot() {
@@ -515,32 +571,30 @@ async function boot() {
     S.data = await loadAgenda();
   } catch (err) {
     document.querySelectorAll(".filters .sk, #meta .sk, #count .sk").forEach(el => el.remove());
-    $("list").innerHTML = `<div class="empty">Não foi possível carregar a agenda.</div>`;
+    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}</div>`;
     $("list").removeAttribute("aria-busy");
     return;
   }
   document.querySelectorAll(".filters .sk").forEach(el => el.remove());
   $("list").removeAttribute("aria-busy");
   $("count").textContent = "";
-  const gen = new Date(S.data.generated_at);
-  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
-  $("updated").innerHTML = `Fontes: ${ok.join(" · ")}.<br/>Os bilhetes e as informações são das fontes originais; confirma sempre lá.<br/>atualizado ${gen.getDate()}/${gen.getMonth() + 1}`;
+  paintFooter();
 
   const dates = $("dates");
-  DATES.forEach(d => dates.append(chip(d.id, d.label)));
+  DATES.forEach(d => dates.append(chip(d.id, t(`date.${d.id}`))));
   dates.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
     S.date = b.dataset.id; S.shown = PAGE; render();
   });
 
   const cats = $("cats");
-  cats.append(chip("*", "Tudo", "", true));
+  cats.append(chip("*", t("cat.all"), true));
   const total = {};
   S.data.events.forEach(e => total[e.category] = (total[e.category] || 0) + 1);
   S.data.categories.filter(c => total[c.id] && c.id !== "outros")
     .sort((a, b) => total[b.id] - total[a.id])
     .concat(total.outros ? S.data.categories.filter(c => c.id === "outros") : [])
-    .forEach(c => cats.append(chip(c.id, c.label, "", true)));
+    .forEach(c => cats.append(chip(c.id, catName(c), true)));
   cats.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
     const id = b.dataset.id;
@@ -594,6 +648,7 @@ async function boot() {
     S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; S.favOnly = false; $("q").value = ""; S.shown = PAGE; render();
   });
 
+  document.addEventListener("langchange", () => { relabelChips(); paintFooter(); render(); });
   render();
   // on narrow screens, bring the active chips (e.g. from a shared link) into view
   ["dates", "cats"].forEach(id => {
@@ -650,15 +705,16 @@ boot();
     document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(b => {
       const on = FAV.has(id);
       b.setAttribute("aria-pressed", String(on));
-      b.setAttribute("aria-label", on ? "Remover dos favoritos" : "Guardar nos favoritos");
+      b.setAttribute("aria-label", t(on ? "card.favRemove" : "card.favAdd"));
     });
   }
 
   // ---- login dialog
-  let lastFocus = null;
+  let lastFocus = null, reasonKey = "login.sub";
   function openLogin(reason) {
     lastFocus = document.activeElement;
-    $("login-sub").textContent = reason || "Guarda eventos nos favoritos e encontra-os em qualquer dispositivo.";
+    reasonKey = reason || "login.sub";
+    $("login-sub").textContent = t(reasonKey);
     $("login-msg").textContent = ""; $("login-msg").className = "msg";
     $("login").hidden = false; document.body.style.overflow = "hidden";
     loadTurnstile();
@@ -672,11 +728,12 @@ boot();
   }
   function paintMode() {
     const up = mode === "signup";
-    $("login-title").textContent = up ? "Criar conta no Livez" : "Entrar no Livez";
-    $("login-submit").textContent = up ? "Criar conta" : "Entrar";
+    $("login-title").textContent = t(up ? "login.titleUp" : "login.titleIn");
+    $("login-submit").textContent = t(up ? "login.submitUp" : "login.submitIn");
     $("login-pass").autocomplete = up ? "new-password" : "current-password";
-    $("toggle-txt").textContent = up ? "Já tens conta?" : "Ainda não tens conta?";
-    $("toggle-mode").textContent = up ? "Entrar" : "Criar conta";
+    $("toggle-txt").textContent = t(up ? "login.haveAccount" : "login.noAccount");
+    $("toggle-mode").textContent = t(up ? "login.switchIn" : "login.switchUp");
+    $("login-sub").textContent = t(reasonKey);
   }
   const say = (text, kind) => { $("login-msg").textContent = text; $("login-msg").className = "msg " + (kind || ""); };
 
@@ -713,13 +770,13 @@ boot();
     const email = $("login-email").value.trim(), password = $("login-pass").value, btn = $("login-submit");
     btn.disabled = true; say("");
     const token = await captchaToken();
-    if (!token) { btn.disabled = false; say("Não foi possível confirmar que és humano. Tenta outra vez.", "err"); return; }
+    if (!token) { btn.disabled = false; say(t("login.captchaFailed"), "err"); return; }
     const res = mode === "signin"
       ? await sb.auth.signInWithPassword({email, password, options: {captchaToken: token}})
       : await sb.auth.signUp({email, password, options: {captchaToken: token, emailRedirectTo: location.origin + location.pathname}});
     btn.disabled = false;
     if (res.error) { say(res.error.message, "err"); return; }
-    if (!res.data.session) { say("Enviámos-te um email para confirmares a conta. Depois é só entrar.", "ok"); mode = "signin"; paintMode(); }
+    if (!res.data.session) { say(t("login.checkEmail"), "ok"); mode = "signin"; paintMode(); }
     // with a session, onAuthStateChange takes it from here
   });
   $("google-btn").addEventListener("click", async () => {
@@ -734,7 +791,7 @@ boot();
   // ---- header controls
   $("login-btn").addEventListener("click", () => openLogin());
   $("fav-toggle").addEventListener("click", () => {
-    if (!user) { openLogin("Entra para veres os teus eventos favoritos."); return; }
+    if (!user) { openLogin("login.reasonList"); return; }
     S.favOnly = !S.favOnly; S.shown = PAGE; rerender(); window.scrollTo({top: 0});
   });
   $("me-btn").addEventListener("click", () => {
@@ -749,7 +806,7 @@ boot();
     if (!b) return;
     ev.preventDefault(); ev.stopPropagation();
     const id = b.dataset.id;
-    if (!user) { store(PENDING, id); openLogin("Entra para guardares este evento nos favoritos."); return; }
+    if (!user) { store(PENDING, id); openLogin("login.reasonFav"); return; }
     setFav(id, !FAV.has(id));
   });
 
@@ -763,6 +820,7 @@ boot();
       else { FAV = new Set(); S.favOnly = false; rerender(); }
     }, 0);
   });
+  document.addEventListener("langchange", paintMode);
   paintMode();
 })();
 </script>
