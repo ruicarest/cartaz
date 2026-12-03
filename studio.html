@@ -34,6 +34,10 @@
   .brand .dot img{width:74%;height:74%;object-fit:contain;display:block}
   .brand small{color:var(--muted);font-weight:500}
   .who{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .topnav{display:flex;align-items:center;gap:14px}
+  .agenda-link{font-size:12px;font-weight:700;color:var(--text);text-decoration:none;border:1px solid var(--line-strong, rgba(255,255,255,.14));border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .agenda-link:hover{border-color:var(--accent)}
+  @media (max-width:480px){ .who span{display:none} }
   .link{color:var(--accent-2);text-decoration:none;font-weight:600;cursor:pointer;background:none;border:none;font:inherit}
 
   h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
@@ -158,7 +162,10 @@
 <div class="wrap">
   <div class="top">
     <div class="brand"><span class="dot"><img src="logo-dark.png" alt="" /></span> Livez <small>Studio</small></div>
-    <div class="who" id="who"></div>
+    <div class="topnav">
+      <a class="agenda-link" href="/eventos/" title="Todos os eventos do Porto">📍 Agenda Porto</a>
+      <div class="who" id="who"></div>
+    </div>
   </div>
 
   <!-- AUTH -->
