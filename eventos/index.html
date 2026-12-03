@@ -331,9 +331,9 @@ function priceText(i) {
 const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
 const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxxd3hxcm50eGx6eXRpemphcHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjg3NDQsImV4cCI6MjEwMTMwNDc0NH0.orqrk_8hksacqzGk5woBmt3C0gDy_Ya6yl-1E6REKtc";
 async function loadAgenda() {
-  const token = await window.livezCaptcha();
+  // TEMPORARY (2026-12-03): the token-less feed while the Turnstile check is fixed; see agenda/README.md
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
-    method: "POST", body: JSON.stringify({p_token: token}),
+    method: "POST", body: "{}",
     headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
   if (!r.ok) throw new Error(`agenda_feed: HTTP ${r.status}`);
   const d = await r.json();
