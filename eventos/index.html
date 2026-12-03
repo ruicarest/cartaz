@@ -29,8 +29,53 @@
   .app{max-width:var(--maxw);margin:0 auto;padding:0 16px 80px}
 
   header{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;margin-bottom:12px}
-  .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:14px}
+  header{align-items:center}
+  .title{display:flex;align-items:center;gap:12px}
+  .title .dot{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+  .account{display:flex;gap:8px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .pill:hover{border-color:rgba(255,255,255,.32)}
+  .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+  .pill[aria-pressed="true"]{background:var(--text);color:#141414;border-color:var(--text)}
+  .pill[aria-pressed="true"] svg{fill:currentColor}
+  .pill .n{font-size:12px;opacity:.7}
+  .me{position:relative}
+  .avatar-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:linear-gradient(140deg,#3a2a52,#2a1d22);color:var(--text);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-transform:uppercase}
+  .menu{position:absolute;right:0;top:46px;z-index:30;min-width:220px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:13px;color:var(--muted)}
+  /* favourite heart: transparent outline, a light hover, solid white when saved */
+  .ev .img .tag{max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+  .fav svg{width:24px;height:24px;fill:transparent;stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));transition:fill .15s}
+  .fav:hover{background:rgba(255,255,255,.14)}
+  .fav:hover svg{fill:rgba(255,255,255,.2)}
+  .fav[aria-pressed="true"] svg{fill:#fff}
+  .fav:active{transform:scale(.88)}
+  .fav:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  /* login */
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+  .modal-card{position:relative;width:100%;max-width:380px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;padding:24px 22px 18px}
+  .modal-card h2{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+  .modal-card .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .modal-x{position:absolute;right:10px;top:10px}
+  .google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .google svg{width:18px;height:18px}
+  .divider{display:flex;align-items:center;gap:10px;color:var(--muted-2);font-size:12px;margin:16px 0 10px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+  #login-form label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+  #login-form input{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:15px;padding:10px 12px;outline:none}
+  #login-form input:focus{border-color:var(--accent)}
+  #login-form .apply{width:100%;margin-top:16px}
+  .msg{font-size:13px;margin-top:10px;min-height:1px}
+  .msg.err{color:#ff8f78} .msg.ok{color:#8fe3a8}
+  .toggle{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+  .fine{text-align:center;font-size:11px;color:var(--muted-2);margin-top:10px}
+  .fine a{color:var(--muted)}
+  .livez-foot{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+  .livez-foot p{margin-top:4px}
+  .livez-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .lz-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)!important;border:0!important}
+  .lz-brand img{width:22px;height:22px;border-radius:6px}
+  @media (max-width:520px){ header{flex-wrap:nowrap} .pill{padding:0 12px} .pill .lbl-hide{display:none} .title .dot{width:34px;height:34px;font-size:18px;border-radius:10px} }
   
   h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
 
@@ -124,7 +169,7 @@
   .sk-card .img .sk{position:absolute;inset:0;border-radius:0}
   footer{margin-top:40px;color:var(--muted-2);font-size:12px;line-height:1.6}
   @media (max-width:520px){
-    h1{font-size:28px}
+    h1{font-size:26px}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
     .ev .body{padding:10px 10px 12px}
     .ev h3{font-size:14px}
@@ -136,9 +181,17 @@
 <body>
 <div class="app">
   <header>
-    <div>
-      <span class="brand"><span class="dot">📍</span>Tudo o que acontece no Porto</span>
-      <h1>Agenda Porto</h1>
+    <h1 class="title"><span class="dot" aria-hidden="true">📍</span>Agenda Porto</h1>
+    <div class="account">
+      <button class="pill" id="fav-toggle" type="button" aria-pressed="false" title="Os teus favoritos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
+        <span class="lbl-hide">Favoritos</span><span class="n" id="fav-count" hidden></span>
+      </button>
+      <button class="pill" id="login-btn" type="button">Entrar</button>
+      <div class="me" id="me" hidden>
+        <button class="avatar-btn" id="me-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="A tua conta"></button>
+        <div class="menu" id="me-menu" hidden><span id="me-email"></span><button class="linkbtn" id="logout" type="button">Terminar sessão</button></div>
+      </div>
     </div>
   </header>
 
@@ -174,6 +227,32 @@
   <button class="more" id="more" hidden>Mostrar mais</button>
 
   <footer id="updated"></footer>
+  <footer class="livez-foot">
+    <a class="lz-brand" href="https://livez.art/"><img src="https://livez.art/logo-dark.png" alt="" />Livez</a>
+    <p>Your next show, always up to date.</p>
+    <p><a href="https://livez.art/studio.html">Create my Livez →</a> · <a href="https://livez.art/privacy.html">Privacy</a></p>
+  </footer>
+</div>
+
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+  <div class="modal-card">
+    <button class="panel-close modal-x" id="login-close" type="button" aria-label="Fechar">✕</button>
+    <h2 id="login-title">Entrar no Livez</h2>
+    <p class="sub" id="login-sub">Guarda eventos nos favoritos e encontra-os em qualquer dispositivo.</p>
+    <button class="google" id="google-btn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span>Continuar com Google</span></button>
+    <div class="divider">ou com email</div>
+    <form id="login-form">
+      <label for="login-email">Email</label>
+      <input id="login-email" type="email" autocomplete="email" placeholder="tu@email.com" required />
+      <label for="login-pass">Palavra-passe</label>
+      <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
+      <button class="apply" type="submit" id="login-submit">Entrar</button>
+      <div class="msg" id="login-msg" role="status"></div>
+      <div id="cf-turnstile"></div>
+    </form>
+    <p class="toggle"><span id="toggle-txt">Ainda não tens conta?</span> <button class="linkbtn" id="toggle-mode" type="button">Criar conta</button></p>
+    <p class="fine">Protegido por Cloudflare Turnstile. Ao continuar aceitas a <a href="https://livez.art/privacy.html">política de privacidade</a>.</p>
+  </div>
 </div>
 
 <script>
@@ -225,7 +304,8 @@ async function loadAgenda() {
 // No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
 // and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
 const DEFAULT_ZONE = "distrito";
-const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE};
+const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE, favOnly:false};
+let FAV = new Set();  // ids of the signed-in user's favourite events (see the auth script below)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -266,6 +346,7 @@ const ZONES = [
 
 /** A dated session matches only on its own day; a run (exhibition, season) when it overlaps the window. */
 function matches(ev, [from, to], withCats) {
+  if (S.favOnly) return FAV.has(ev.id) && matchesQuery(ev);
   if (!ZONES.find(z => z.id === S.zone).zones.includes(ev.zone || "porto")) return false;
   if (S.price !== ANY_PRICE) {
     // ~30% of events come without a price (municipal agendas often omit it): keep them under a
@@ -276,11 +357,12 @@ function matches(ev, [from, to], withCats) {
   const last = ev.end_date || ev.start_date;
   if (last < from || ev.start_date > to) return false;
   if (withCats && S.cats.size && !S.cats.has(ev.category)) return false;
-  if (S.q) {
-    const hay = norm(`${ev.title} ${ev.venue} ${ev.city}`);
-    if (!norm(S.q).split(/\s+/).every(w => hay.includes(w))) return false;
-  }
-  return true;
+  return matchesQuery(ev);
+}
+function matchesQuery(ev) {
+  if (!S.q) return true;
+  const hay = norm(`${ev.title} ${ev.venue} ${ev.city}`);
+  return norm(S.q).split(/\s+/).every(w => hay.includes(w));
 }
 
 function render() {
@@ -288,8 +370,8 @@ function render() {
   // For a short window (today, tomorrow, a weekend) only exhibitions are safe to list as "on":
   // other runs (weekly classes, seasons with unknown days) may not happen on those days at all.
   const short = (new Date(win[1]) - new Date(win[0])) / 864e5 < 3;
-  const base = S.data.events.filter(e => matches(e, win, false) && (!e.end_date || !short || e.category === "exposicoes"));
-  const list = base.filter(e => !S.cats.size || S.cats.has(e.category));
+  const base = S.data.events.filter(e => matches(e, win, false) && (S.favOnly || !e.end_date || !short || e.category === "exposicoes"));
+  const list = base.filter(e => S.favOnly || !S.cats.size || S.cats.has(e.category));
 
   // category chips with live counts for the current date/search
   const counts = {};
@@ -308,7 +390,8 @@ function render() {
   $("range").hidden = S.date !== "datas";
 
 
-  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE;
+  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE && !S.favOnly;
+  paintFavToggle();
 
   // Dated sessions are grouped by their own day. Runs (exhibitions, seasons without a known
   // session calendar) never pretend to be "today": they go to their own section at the end.
@@ -323,7 +406,8 @@ function render() {
     $("apply-filters").textContent = n ? `Ver ${n} ${n === 1 ? "resultado" : "resultados"}` : "Sem resultados";
     return;
   }
-  $("count").textContent = `${sessions.length} ${sessions.length === 1 ? "evento" : "eventos"}`
+  if (S.favOnly) $("count").textContent = `${list.length} ${list.length === 1 ? "favorito" : "favoritos"}`;
+  else $("count").textContent = `${sessions.length} ${sessions.length === 1 ? "evento" : "eventos"}`
     + (runs.length ? ` · ${runs.length} ${runs.length === 1 ? "exposição ou temporada" : "exposições e temporadas"} a decorrer` : "");
   const groups = new Map();
   sessions.slice(0, S.shown).forEach(e => {
@@ -337,6 +421,7 @@ function render() {
         <article class="ev">
           <div class="img" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : ICONS[e.category] || "✨"}
             <span class="tag">${ICONS[e.category] || ""} ${esc(catLabel[e.category] || e.category)}</span>
+            ${favButton(e)}
           </div>
           <div class="body">
             <div class="top">
@@ -358,6 +443,7 @@ function render() {
     <section class="day runs"><h2>${short ? "Exposições abertas" : "Exposições e temporadas a decorrer"}</h2>
       <p class="note">${short ? "Exposições patentes nestes dias. Confirma o horário de abertura na fonte." : "Decorrem em vários dias deste período, sem sessão a uma hora certa. Confirma dias e horários na fonte."}</p>
       <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(card).join("")}</div></section>` : "")
+    : S.favOnly ? `<div class="empty">${S.q ? "Nenhum favorito com esta pesquisa." : "Ainda não tens favoritos.<br/>Carrega no ♡ de um evento para o guardares aqui."}</div>`
     : `<div class="empty">Nada encontrado com estes filtros.<br/>Experimenta outras datas, categorias ou zona.</div>`;
   $("more").hidden = sessions.length <= S.shown;
   saveUrl();
@@ -387,6 +473,7 @@ function saveUrl() {
   if (S.zone !== DEFAULT_ZONE) p.set("zona", S.zone);
   if (S.price !== ANY_PRICE) p.set("preco", PRICE_STEPS[S.price]);
   if (S.q) p.set("q", S.q);
+  if (S.favOnly) p.set("favoritos", "1");
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
 }
 
@@ -399,6 +486,19 @@ function loadUrl() {
   const pr = p.has("preco") ? PRICE_STEPS.indexOf(Number(p.get("preco"))) : p.get("gratis") === "1" ? 0 : -1;
   if (pr >= 0) S.price = pr;
   S.q = p.get("q") || "";
+  S.favOnly = p.get("favoritos") === "1";  // dropped again if nobody is signed in
+}
+
+const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>`;
+function favButton(e) {
+  const on = FAV.has(e.id);
+  return `<button class="fav" type="button" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${on ? "Remover dos favoritos" : "Guardar nos favoritos"}">${HEART}</button>`;
+}
+function paintFavToggle() {
+  const n = S.data ? S.data.events.filter(e => FAV.has(e.id)).length : 0;
+  $("fav-toggle").setAttribute("aria-pressed", String(S.favOnly));
+  $("fav-count").hidden = !n;
+  $("fav-count").textContent = n;
 }
 
 function chip(id, label, icon, withCount) {
@@ -490,7 +590,7 @@ async function boot() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(false); });
   matchMedia("(min-width: 768px)").addEventListener("change", e => { if (e.matches) closeDrawer(true); });
   $("reset").addEventListener("click", () => {
-    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; $("q").value = ""; S.shown = PAGE; render();
+    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; S.favOnly = false; $("q").value = ""; S.shown = PAGE; render();
   });
 
   render();
@@ -501,6 +601,169 @@ async function boot() {
   });
 }
 boot();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ---------------------------------------------------------------- Livez account + favourites
+// Same Supabase project and origin as livez.art, so someone signed in to the Livez Studio is
+// signed in here too. Favourites live in public.agenda_favorites (RLS: each user sees only theirs).
+(() => {
+  if (!window.supabase) { $("fav-toggle").hidden = $("login-btn").hidden = true; return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  const PENDING = "agenda.pendingFav";  // a heart tapped before signing in, saved once signed in
+  const TS_SITEKEY = "0x4AAAAAAET5lT_TjGOdeYjA";  // Livez's Cloudflare Turnstile (Supabase requires a captcha for email sign-in)
+  let user = null, mode = "signin", started = false;
+
+  const store = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} };
+  const stored = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  const rerender = () => { if (S.data) render(); };
+
+  function paintAccount() {
+    $("login-btn").hidden = !!user;
+    $("me").hidden = !user;
+    if (user) {
+      const name = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || user.email || "";
+      $("me-btn").textContent = name.trim().charAt(0) || "★";
+      $("me-email").textContent = user.email || name;
+    }
+  }
+
+  async function loadFavs() {
+    const {data, error} = await sb.from("agenda_favorites").select("event_id");
+    if (!error) FAV = new Set(data.map(r => r.event_id));
+    const pending = stored(PENDING);
+    if (pending) { store(PENDING, null); if (!FAV.has(pending)) await setFav(pending, true); }
+    rerender();
+  }
+
+  async function setFav(id, on) {
+    on ? FAV.add(id) : FAV.delete(id);
+    paintHearts(id); paintFavToggle();
+    const {error} = on
+      ? await sb.from("agenda_favorites").upsert({event_id: id}, {onConflict: "user_id,event_id", ignoreDuplicates: true})
+      : await sb.from("agenda_favorites").delete().eq("event_id", id);
+    if (error) { on ? FAV.delete(id) : FAV.add(id); paintHearts(id); paintFavToggle(); }
+    else if (S.favOnly && !on) rerender();
+  }
+  function paintHearts(id) {
+    document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(b => {
+      const on = FAV.has(id);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Remover dos favoritos" : "Guardar nos favoritos");
+    });
+  }
+
+  // ---- login dialog
+  let lastFocus = null;
+  function openLogin(reason) {
+    lastFocus = document.activeElement;
+    $("login-sub").textContent = reason || "Guarda eventos nos favoritos e encontra-os em qualquer dispositivo.";
+    $("login-msg").textContent = ""; $("login-msg").className = "msg";
+    $("login").hidden = false; document.body.style.overflow = "hidden";
+    loadTurnstile();
+    $("google-btn").focus();
+  }
+  function closeLogin(cancelled) {
+    if (cancelled) store(PENDING, null);  // closed without signing in: forget the tapped heart
+    if ($("login").hidden) return;
+    $("login").hidden = true; document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function paintMode() {
+    const up = mode === "signup";
+    $("login-title").textContent = up ? "Criar conta no Livez" : "Entrar no Livez";
+    $("login-submit").textContent = up ? "Criar conta" : "Entrar";
+    $("login-pass").autocomplete = up ? "new-password" : "current-password";
+    $("toggle-txt").textContent = up ? "Já tens conta?" : "Ainda não tens conta?";
+    $("toggle-mode").textContent = up ? "Entrar" : "Criar conta";
+  }
+  const say = (text, kind) => { $("login-msg").textContent = text; $("login-msg").className = "msg " + (kind || ""); };
+
+  // Turnstile, loaded only when the dialog opens
+  let tsLoading = null, tsWidget = null, tsResolve = null;
+  function loadTurnstile() {
+    if (tsLoading) return tsLoading;
+    tsLoading = new Promise(res => {
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      sc.async = true; sc.onload = () => res(); sc.onerror = () => res();
+      document.head.appendChild(sc);
+    });
+    return tsLoading;
+  }
+  async function captchaToken() {
+    await loadTurnstile();
+    if (!window.turnstile) return null;
+    if (tsWidget === null) tsWidget = window.turnstile.render("#cf-turnstile", {
+      sitekey: TS_SITEKEY, size: "invisible", execution: "execute",
+      callback: t => { const r = tsResolve; tsResolve = null; if (r) r(t); },
+      "error-callback": () => { const r = tsResolve; tsResolve = null; if (r) r(null); },
+    });
+    return new Promise(resolve => {
+      let done = false;
+      tsResolve = t => { if (!done) { done = true; resolve(t); } };
+      setTimeout(() => { if (!done) { done = true; tsResolve = null; resolve(null); } }, 12000);
+      try { window.turnstile.reset(tsWidget); window.turnstile.execute(tsWidget); } catch { tsResolve(null); }
+    });
+  }
+
+  $("login-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $("login-email").value.trim(), password = $("login-pass").value, btn = $("login-submit");
+    btn.disabled = true; say("");
+    const token = await captchaToken();
+    if (!token) { btn.disabled = false; say("Não foi possível confirmar que és humano. Tenta outra vez.", "err"); return; }
+    const res = mode === "signin"
+      ? await sb.auth.signInWithPassword({email, password, options: {captchaToken: token}})
+      : await sb.auth.signUp({email, password, options: {captchaToken: token, emailRedirectTo: location.origin + location.pathname}});
+    btn.disabled = false;
+    if (res.error) { say(res.error.message, "err"); return; }
+    if (!res.data.session) { say("Enviámos-te um email para confirmares a conta. Depois é só entrar.", "ok"); mode = "signin"; paintMode(); }
+    // with a session, onAuthStateChange takes it from here
+  });
+  $("google-btn").addEventListener("click", async () => {
+    const {error} = await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname}});
+    if (error) say(error.message, "err");
+  });
+  $("toggle-mode").addEventListener("click", () => { mode = mode === "signin" ? "signup" : "signin"; paintMode(); say(""); });
+  $("login-close").addEventListener("click", () => closeLogin(true));
+  $("login").addEventListener("click", ev => { if (ev.target === $("login")) closeLogin(true); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeLogin(true); $("me-menu").hidden = true; } });
+
+  // ---- header controls
+  $("login-btn").addEventListener("click", () => openLogin());
+  $("fav-toggle").addEventListener("click", () => {
+    if (!user) { openLogin("Entra para veres os teus eventos favoritos."); return; }
+    S.favOnly = !S.favOnly; S.shown = PAGE; rerender(); window.scrollTo({top: 0});
+  });
+  $("me-btn").addEventListener("click", () => {
+    const m = $("me-menu"); m.hidden = !m.hidden; $("me-btn").setAttribute("aria-expanded", String(!m.hidden));
+  });
+  document.addEventListener("click", ev => { if (!ev.target.closest("#me")) $("me-menu").hidden = true; });
+  $("logout").addEventListener("click", async () => { $("me-menu").hidden = true; await sb.auth.signOut(); });
+
+  // ---- hearts on the cards
+  $("list").addEventListener("click", ev => {
+    const b = ev.target.closest(".fav");
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const id = b.dataset.id;
+    if (!user) { store(PENDING, id); openLogin("Entra para guardares este evento nos favoritos."); return; }
+    setFav(id, !FAV.has(id));
+  });
+
+  sb.auth.onAuthStateChange((_evt, session) => {
+    const u = session ? session.user : null;
+    if (started && (u && u.id) === (user && user.id)) return;  // token refresh, same person
+    started = true; user = u; paintAccount();
+    // don't call Supabase inside this callback (supabase-js can deadlock): defer it
+    setTimeout(() => {
+      if (user) { closeLogin(); loadFavs(); }
+      else { FAV = new Set(); S.favOnly = false; rerender(); }
+    }, 0);
+  });
+  paintMode();
+})();
 </script>
 </body>
 </html>
