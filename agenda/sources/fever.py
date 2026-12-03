@@ -35,6 +35,7 @@ CATEGORY_PAGES = {
     "teatro": "Teatro",
     "the-jury-experience": "Teatro",
     "burlesque-cabaret": "Teatro",
+    "restaurante-jantar-espetaculo": "Teatro",  # dinner shows (Magic Mike); other Fever categories are gift cards, tastings, tours
     "festas-discotecas": "Festas",
     "festas-tematicas": "Festas",
     "festivais": "Concertos",
@@ -77,7 +78,7 @@ def fever(horizon_days: int = 120) -> list[dict]:
     for slug, label in CATEGORY_PAGES.items():
         try:
             page = fetch(f"{BASE}/pt/porto/{slug}")
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:  # URLError, timeouts, connection resets
             continue
         for pid in re.findall(r'/m/(\d+)', page):
             plans.setdefault(pid, label)
@@ -87,7 +88,7 @@ def fever(horizon_days: int = 120) -> list[dict]:
     for pid, label in plans.items():
         try:
             page = fetch(f"{BASE}/m/{pid}")
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:  # URLError, timeouts, connection resets
             continue
         evs = jsonld_events(page)
         if not evs:

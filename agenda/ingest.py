@@ -167,6 +167,7 @@ SOURCES = {
     "DICE": lambda: _adapter("small_venues", "dice_porto", discover=False),  # discovery = ~33 MB of sitemaps
     # MATO lists bars' Instagram-announced gigs (Ferro Bar's concerts and DJ nights come from here)
     "MATO": lambda: _adapter("small_venues", "mato_porto"),
+    "Xceed": lambda: _adapter("small_venues", "xceed_porto"),
     # the city's cultural agenda; venues we already read directly are skipped there to avoid doubles
     "Agenda Porto (CMP)": lambda: __import__("sources.bondlayer", fromlist=["x"]).agendaporto(exclude_direct=True),
     # Grande Porto municipalities

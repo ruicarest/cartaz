@@ -398,6 +398,7 @@ MATO = "https://ma.to"
 MATO_SEED_VENUES = [  # Instagram handles = MATO venue slugs; small Porto venues without their own adapter
     "ferro.bar", "hotfivejazzbluesclub", "planobporto", "perolanegraporto", "musadasvirtudes",
     "torto.porto", "fiascoporto", "baseporto", "toa.porto", "rca_porto", "donauporto",
+    "era_uma_vez_no_porto",  # sells on Shotgun, which is behind a bot checkpoint
 ]
 MATO_MAX_EVENTS = 130
 
@@ -456,4 +457,56 @@ def mato_porto(horizon_days: int = HORIZON_DAYS, venues: list[str] | None = None
             image=e.get("image") if isinstance(e.get("image"), str) else None,
             price=0 if free else offers.get("price"), source="MATO",
             source_category=", ".join(labels) + (", Gratuito" if free else "")))
+    return out
+
+
+# ------------------------------------------------------------------------------------ Xceed
+
+XCEED = "https://xceed.me"
+XCEED_MAX_EVENTS = 120
+_XCEED_SKIP = re.compile(r"^\s*cancelad|pub ?crawl", re.I)  # cancelled nights; the daily tourist pub crawl
+
+
+def xceed_porto(horizon_days: int = HORIZON_DAYS) -> list[dict]:
+    """xceed.me, club and party ticketing. The Porto city page links its upcoming nights (the venue pages
+    add nothing it doesn't, checked 2026-12-03). Every event page has a schema.org Event (NightClub location
+    with address and coordinates, offers). It covers part of what the Porto clubs sell on Shotgun, whose site
+    is behind a Vercel bot checkpoint and is not read."""
+    city = fetch(f"{XCEED}/en/porto/events")
+    links = list(dict.fromkeys(re.findall(r'/en/porto/event/[a-z0-9-]+/\d+', city)))
+    out = []
+    for link in links[:XCEED_MAX_EVENTS]:
+        try:
+            evs = jsonld_events(fetch(XCEED + link))
+        except OSError:  # URLError, timeouts, connection resets
+            continue
+        if not evs:
+            continue
+        e = evs[0]
+        title = clean(e.get("name"))
+        if not title or _XCEED_SKIP.search(title) or "Cancel" in str(e.get("eventStatus") or ""):
+            continue
+        start = _local(e.get("startDate"))
+        if not start or not _in_window(start.date(), horizon_days):
+            continue
+        loc = e.get("location") or {}
+        addr = loc.get("address") or {}
+        geo = loc.get("geo") or {}
+        town = clean(addr.get("addressLocality")) or "Porto"
+        lat, lng = geo.get("latitude"), geo.get("longitude")
+        if not _GRANDE_PORTO.search(_deaccent(town)) and not (lat and lng and _km_from_porto(lat, lng) < 40):
+            continue
+        end = _local(e.get("endDate"))
+        offers = e.get("offers") or []
+        offers = offers if isinstance(offers, list) else [offers]
+        prices = [float(o["price"]) for o in offers if isinstance(o, dict) and str(o.get("price", "")).replace(".", "", 1).isdigit()]
+        image = e.get("image")
+        image = image[0] if isinstance(image, list) and image else image if isinstance(image, str) else None
+        out.append(_base(
+            title=title, start=start.isoformat(timespec="minutes"),
+            end=end.date().isoformat() if end and (end.date() - start.date()).days > 1 else None,
+            times=[f"{start:%H:%M}"], venue=clean(loc.get("name")), city=town,
+            postal=_postal(clean(addr.get("postalCode")) or clean(addr.get("streetAddress"))),
+            lat=lat, lng=lng, url=e.get("url") or XCEED + link, image=image,
+            price=min(prices) if prices else None, source="Xceed", source_category="Clubbing"))
     return out
