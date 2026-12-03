@@ -339,8 +339,8 @@ async function loadAgenda() {
     if (d && d.events && d.events.length) return d;
     throw new Error("empty feed");
   } catch (err) {  // Supabase down or paused: fall back to the last local build
-    console.warn("agenda_feed failed, using data/events.json:", err);
-    const r = await fetch("https://ruicarest.github.io/agenda-porto/data/events.json", {cache: "no-cache"});
+    console.warn("agenda_feed failed, using events.json:", err);
+    const r = await fetch("events.json", {cache: "no-cache"});
     return r.json();
   }
 }

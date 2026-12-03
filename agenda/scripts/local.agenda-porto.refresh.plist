@@ -7,7 +7,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/ruiesteves/Projects/agenda-porto/scripts/refresh.sh</string>
+    <string>/Users/ruiesteves/Projects/cartaz/agenda/scripts/refresh.sh</string>
   </array>
   <!-- every day at 06:30; if the Mac is asleep then, launchd runs it on wake -->
   <key>StartCalendarInterval</key>

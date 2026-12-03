@@ -2,27 +2,31 @@
 
 Every event in Porto in one place: concerts, theatre, comedy, cinema, exhibitions and more. You can filter by date, category, area, free entry and family-friendly.
 
-- `ingest.py` collects events from every source, normalizes them, assigns categories and areas, merges duplicates, and writes `data/events.json`. It uses only the Python standard library.
+This folder is the ingest; the page itself is `../eventos/` (served at https://livez.art/eventos/).
+
+- `ingest.py` collects events from every source, normalizes them, assigns categories and areas, merges duplicates, syncs them to Supabase and writes `../eventos/events.json`. It uses only the Python standard library.
 - `sources/` holds one adapter per site; `common.py` documents the raw event format every adapter returns.
-- `index.html` is the static page. It reads the agenda from Supabase (`public.agenda_feed()`), and falls back to `data/events.json` if Supabase is unreachable.
+- `../eventos/index.html` is the static page. It reads the agenda from Supabase (`public.agenda_feed()`), and falls back to `events.json` next to it if Supabase is unreachable. Its copy is in `../eventos/l10n/`.
+- `data/` (not committed) holds the fetch cache `raw.json` and the refresh log.
 - `supabase/schema.sql` holds the database: schema `agenda` in the Livez Supabase project (see below).
 
 ## Run
 
 ```bash
-python3 ingest.py            # fetch every source (~4–5 min), cache raw data, build data/events.json
+python3 ingest.py            # fetch every source (~4–5 min), cache raw data, sync, build ../eventos/events.json
 python3 ingest.py --cached   # rebuild from data/raw.json without fetching (to tune categories/dedup)
-python3 -m http.server 8791  # then open http://localhost:8791
+(cd .. && python3 -m http.server 8779)  # then open http://localhost:8779/eventos/
 ```
 
 ## Where it is published
 
-- **https://livez.art/eventos/**: the main address. `scripts/publish-livez.sh` copies `index.html` into the Livez repo (`ruicarest/cartaz`, GitHub Pages on livez.art) as `eventos/index.html`, and pushes only that file. Run it after changing `index.html`. Data changes need no publish, because the page reads Supabase when it loads.
-- https://ruicarest.github.io/agenda-porto/: this repo's own GitHub Pages copy. It also serves `data/events.json`, which the livez.art page uses if Supabase is unreachable.
+**https://livez.art/eventos/**, by GitHub Pages like the rest of this repo: pushing a change to `../eventos/` publishes it. Data changes need no push, because the page reads Supabase when it loads; `events.json` is only the fallback, as fresh as its last commit. This folder (and `supabase/`) is left out of the site by `../_config.yml`.
+
+Until December 2026 this lived in its own repo, `ruicarest/agenda-porto`; its history was brought here with `git subtree`.
 
 ## Daily refresh
 
-A launchd job runs `scripts/refresh.sh` every day at 06:30. If the Mac is asleep then, it runs on wake. The output goes to `data/refresh.log`.
+A launchd job runs `scripts/refresh.sh` every day at 06:30. If the Mac is asleep then, it runs on wake. The output goes to `data/refresh.log`. The plist points at this repo's path (`~/Projects/cartaz/agenda`).
 
 ```bash
 cp scripts/local.agenda-porto.refresh.plist ~/Library/LaunchAgents/
@@ -31,7 +35,7 @@ launchctl kickstart gui/$(id -u)/local.agenda-porto.refresh                     
 launchctl bootout gui/$(id -u)/local.agenda-porto.refresh                                   # uninstall
 ```
 
-Sometimes a source breaks or comes back empty. When that happens it keeps its events from the last good fetch, and `data/events.json` marks it `stale` with that fetch's `fetched_at`. Its events then age out as their dates pass. Files are written atomically, so the page never reads a half-written file.
+Sometimes a source breaks or comes back empty. When that happens it keeps its events from the last good fetch, and `events.json` marks it `stale` with that fetch's `fetched_at`. Its events then age out as their dates pass. Files are written atomically, so the page never reads a half-written file.
 
 ## Sources
 
@@ -67,10 +71,10 @@ The agenda-porto.pt adapter skips venues that are read directly, to avoid duplic
 
 The data lives in the Livez Supabase project (ref `lqwxqrntxlzytizjapzh`), in its own schema `agenda`: `events`, `event_links`, `venues`, `sources`, `categories`, `sync_runs`. The schema is **not** exposed through the API. Access goes through two functions:
 
-- `public.agenda_feed()` (anon): the current agenda as one JSON document, the same shape as `data/events.json`.
+- `public.agenda_feed()` (anon): the current agenda as one JSON document, the same shape as `events.json`.
 - `public.agenda_sync(payload)` (service_role only): each ingest run writes everything in one transaction. Upcoming events that no source lists any more get `removed_at` instead of being deleted.
 
-The ingest reads the service key from `~/.config/agenda-porto/supabase.env` (`SUPABASE_URL=…`, `SUPABASE_SERVICE_KEY=…`, chmod 600, never in the repo). Without that file it only writes `data/events.json`. `--no-sync` skips the write. To apply the schema, run `supabase/schema.sql` against the project; it is safe to run again.
+The ingest reads the service key from `~/.config/agenda-porto/supabase.env` (`SUPABASE_URL=…`, `SUPABASE_SERVICE_KEY=…`, chmod 600, never in the repo). Without that file it only writes `events.json`. `--no-sync` skips the write. To apply the schema, run `supabase/schema.sql` against the project; it is safe to run again.
 
 ## Rules that matter
 
@@ -79,7 +83,7 @@ The ingest reads the service key from `~/.config/agenda-porto/supabase.env` (`SU
 
 ## Languages
 
-All of the page's copy is in `l10n/pt.js` and `l10n/en.js` (same keys; a key missing in English falls back to
+All of the page's copy is in `../eventos/l10n/pt.js` and `../eventos/l10n/en.js` (same keys; a key missing in English falls back to
 Portuguese). Static text is marked with `data-i18n`, `data-i18n-html` or `data-i18n-attr`; dynamic text goes through
 `t(key, vars)`. Plurals are `{one, other}` objects. Event data from the database (titles, venues, sources) is never
 translated; category names are UI copy keyed by id (`cat.<id>`), with the database label as fallback.

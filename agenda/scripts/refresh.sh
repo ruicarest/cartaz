@@ -1,7 +1,8 @@
 #!/bin/bash
-# Daily refresh: fetch every source and rebuild data/events.json. Run by launchd (see README).
+# Daily refresh: fetch every source and rebuild ../eventos/events.json. Run by launchd (see README).
 set -u
 cd "$(dirname "$0")/.." || exit 1
+mkdir -p data
 LOG=data/refresh.log
 {
   echo "=== $(date '+%Y-%m-%d %H:%M:%S') refresh start"
