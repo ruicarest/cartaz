@@ -51,6 +51,11 @@
   .range{display:flex;gap:8px;align-items:center;padding-top:8px;font-size:13px;color:var(--muted)}
   .range input{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:13px;padding:5px 8px;color-scheme:dark}
   .summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;font-size:13px;color:var(--muted)}
+  .price-row{align-items:center}
+  .price-row input[type=range]{flex:0 1 240px;min-width:140px;accent-color:var(--accent);height:24px;cursor:pointer;margin:0}
+  .price-label{font-size:13px;font-weight:700;min-width:104px;color:var(--text)}
+  .price-label.any{color:var(--muted);font-weight:600}
+  @media (max-width:520px){.price-row input[type=range]{flex:1 1 auto}}
   .linkbtn{background:none;border:0;color:var(--accent-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 
   /* ---------- list ---------- */
@@ -128,7 +133,10 @@
       <label>até <input type="date" id="to" /></label>
     </div>
     <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
-    <div class="row" id="extras" role="group" aria-label="Mais filtros"><span class="row-label">Só</span><span class="sk sk-chip" style="width:82px"></span><span class="sk sk-chip" style="width:122px"></span></div>
+    <div class="row price-row" id="price-row" role="group" aria-label="Preço"><span class="row-label">Preço</span>
+      <input type="range" id="price" min="0" max="11" step="1" value="11" aria-label="Preço máximo" aria-valuetext="Qualquer preço" />
+      <span class="price-label" id="price-label">Qualquer preço</span>
+    </div>
   </div>
 
   <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden>Limpar filtros</button></div>
@@ -145,6 +153,26 @@ const DATES = [
   {id:"7d", label:"7 dias"}, {id:"30d", label:"30 dias"}, {id:"datas", label:"Escolher datas"},
 ];
 const PAGE = 60;
+// price picker: slider positions → maximum price in € (last = no limit)
+const PRICE_STEPS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, Infinity];
+const ANY_PRICE = PRICE_STEPS.length - 1;
+// lowest known price of an event across its sources (null = no source says); free events count as 0
+function evPrice(ev) {
+  if (ev._p !== undefined) return ev._p;
+  const ps = [];
+  if (ev.free) ps.push(0);
+  for (const l of ev.links) {
+    if (l.price == null || l.price === "") continue;
+    const t = String(l.price);
+    const m = t.match(/(\d+(?:[.,]\d+)?)/);
+    if (m) { const n = Number(m[1].replace(",", ".")); if (n < 5000) ps.push(n); }
+    else if (/gr[aá]t|livre|free/i.test(t)) ps.push(0);
+  }
+  return ev._p = ps.length ? Math.min(...ps) : null;
+}
+function priceText(i) {
+  return i === ANY_PRICE ? "Qualquer preço" : i === 0 ? "Só grátis" : `Até ${PRICE_STEPS[i]} €`;
+}
 // The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed().
 // The anon key is public by design: it can only call that read-only function.
 const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
@@ -167,7 +195,7 @@ async function loadAgenda() {
 // No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
 // and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
 const DEFAULT_ZONE = "distrito";
-const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, free:false, family:false, cats:new Set(), q:"", from:"", to:"", shown:PAGE};
+const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -209,8 +237,10 @@ const ZONES = [
 /** A dated session matches only on its own day; a run (exhibition, season) when it overlaps the window. */
 function matches(ev, [from, to], withCats) {
   if (!ZONES.find(z => z.id === S.zone).zones.includes(ev.zone || "porto")) return false;
-  if (S.free && !ev.free) return false;
-  if (S.family && !ev.family) return false;
+  if (S.price !== ANY_PRICE) {  // events with no known price are left out once a limit is set
+    const p = evPrice(ev);
+    if (p == null || p > PRICE_STEPS[S.price]) return false;
+  }
   const last = ev.end_date || ev.start_date;
   if (last < from || ev.start_date > to) return false;
   if (withCats && S.cats.size && !S.cats.has(ev.category)) return false;
@@ -239,11 +269,14 @@ function render() {
     b.setAttribute("aria-pressed", id === "*" ? String(!S.cats.size) : String(S.cats.has(id)));
   });
   document.querySelectorAll("#dates .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.date)));
-  document.querySelectorAll("#extras .chip").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.id])));
+  $("price").value = S.price;
+  $("price").setAttribute("aria-valuetext", priceText(S.price));
+  $("price-label").textContent = priceText(S.price);
+  $("price-label").classList.toggle("any", S.price === ANY_PRICE);
   $("range").hidden = S.date !== "datas";
 
 
-  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && !S.free && !S.family;
+  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE;
 
   // Dated sessions are grouped by their own day. Runs (exhibitions, seasons without a known
   // session calendar) never pretend to be "today": they go to their own section at the end.
@@ -311,8 +344,7 @@ function saveUrl() {
   if (S.date === "datas") { if (S.from) p.set("de", S.from); if (S.to) p.set("ate", S.to); }
   if (S.cats.size) p.set("cat", [...S.cats].join(","));
   if (S.zone !== DEFAULT_ZONE) p.set("zona", S.zone);
-  if (S.free) p.set("gratis", "1");
-  if (S.family) p.set("familias", "1");
+  if (S.price !== ANY_PRICE) p.set("preco", PRICE_STEPS[S.price]);
   if (S.q) p.set("q", S.q);
   history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
 }
@@ -323,7 +355,8 @@ function loadUrl() {
   S.from = p.get("de") || ""; S.to = p.get("ate") || "";
   (p.get("cat") || "").split(",").filter(Boolean).forEach(c => S.cats.add(c));
   if (ZONES.some(z => z.id === p.get("zona"))) S.zone = p.get("zona");
-  S.free = p.get("gratis") === "1"; S.family = p.get("familias") === "1";
+  const pr = p.has("preco") ? PRICE_STEPS.indexOf(Number(p.get("preco"))) : p.get("gratis") === "1" ? 0 : -1;
+  if (pr >= 0) S.price = pr;
   S.q = p.get("q") || "";
 }
 
@@ -378,15 +411,11 @@ async function boot() {
   $("from").value = S.from; $("to").value = S.to;
   $("from").addEventListener("change", e => { S.from = e.target.value; if (S.to && S.to < S.from) { S.to = S.from; $("to").value = S.to; } render(); });
   $("to").addEventListener("change", e => { S.to = e.target.value; render(); });
-  const extras = $("extras");
-  extras.append(chip("free", "Grátis"), chip("family", "Para famílias"));
-  extras.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    S[b.dataset.id] = !S[b.dataset.id]; S.shown = PAGE; render();
-  });
+  const price = $("price");
+  price.addEventListener("input", () => { S.price = Number(price.value); S.shown = PAGE; render(); });
   $("more").addEventListener("click", () => { S.shown += PAGE; render(); });
   $("reset").addEventListener("click", () => {
-    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.free = S.family = false; S.cats.clear(); S.q = ""; S.from = S.to = ""; $("q").value = ""; S.shown = PAGE; render();
+    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; $("q").value = ""; S.shown = PAGE; render();
   });
 
   const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
