@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Agenda Porto</title>
+<meta name="description" content="Todos os eventos do Porto num só sítio: concertos, teatro, comédia, cinema, exposições e mais." />
+<link rel="canonical" href="https://livez.art/eventos/" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>" />
+<meta name="theme-color" content="#0e0e12" />
+<style>
+  :root{
+    --bg:#0e0e12; --surface:#16161d; --surface-2:#1e1e27;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+    --text:#f5f3ef; --muted:#9c99a6; --muted-2:#6f6c79;
+    --accent:#ff5638; --accent-2:#ffc24b; --accent-soft:rgba(255,86,56,.14);
+    --radius:16px; --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased; min-height:100vh;
+    background-image:radial-gradient(120% 60% at 50% -10%, rgba(255,86,56,.16), transparent 55%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .app{max-width:var(--maxw);margin:0 auto;padding:0 16px 80px}
+
+  header{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header{align-items:center}
+  .title{display:flex;align-items:center;gap:12px}
+  .title .dot{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+  .account{display:flex;gap:8px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .pill:hover{border-color:rgba(255,255,255,.32)}
+  .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+  .pill[aria-pressed="true"]{background:var(--text);color:#141414;border-color:var(--text)}
+  .pill[aria-pressed="true"] svg{fill:currentColor}
+  .pill .n{font-size:12px;opacity:.7}
+  .me{position:relative}
+  .avatar-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:linear-gradient(140deg,#3a2a52,#2a1d22);color:var(--text);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-transform:uppercase}
+  .menu{position:absolute;right:0;top:46px;z-index:30;min-width:220px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:13px;color:var(--muted)}
+  /* favourite heart: transparent outline, a light hover, solid white when saved */
+  .ev .img .tag{max-width:calc(100% - 60px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+  .fav svg{width:24px;height:24px;fill:transparent;stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));transition:fill .15s}
+  .fav:hover{background:rgba(255,255,255,.14)}
+  .fav:hover svg{fill:rgba(255,255,255,.2)}
+  .fav[aria-pressed="true"] svg{fill:#fff}
+  .fav:active{transform:scale(.88)}
+  .fav:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  /* login */
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+  .modal-card{position:relative;width:100%;max-width:380px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;padding:24px 22px 18px}
+  .modal-card h2{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+  .modal-card .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .modal-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:none;border:0;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .modal-x:hover{background:rgba(255,255,255,.08);color:var(--text)}
+  .google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .google svg{width:18px;height:18px}
+  .divider{display:flex;align-items:center;gap:10px;color:var(--muted-2);font-size:12px;margin:16px 0 10px}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+  #login-form label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+  #login-form input{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:15px;padding:10px 12px;outline:none}
+  #login-form input:focus{border-color:var(--accent)}
+  #login-form .apply{width:100%;margin-top:16px}
+  .msg{font-size:13px;margin-top:10px;min-height:1px}
+  .msg.err{color:#ff8f78} .msg.ok{color:#8fe3a8}
+  .toggle{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+  .fine{text-align:center;font-size:11px;color:var(--muted-2);margin-top:10px}
+  .fine a{color:var(--muted)}
+  .livez-foot{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+  .livez-foot p{margin-top:4px}
+  .lang{margin-top:14px!important}
+  .lang button{background:none;border:0;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;padding:2px 4px}
+  .lang button[aria-pressed="true"]{color:var(--text);font-weight:700}
+  .livez-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .lz-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)!important;border:0!important}
+  .lz-brand img{width:22px;height:22px;border-radius:6px}
+  @media (max-width:520px){ header{flex-wrap:nowrap} .pill{padding:0 12px} .pill .lbl-hide{display:none} .title .dot{width:34px;height:34px;font-size:18px;border-radius:10px} }
+  
+  h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+
+  /* ---------- filters ---------- */
+  .filters{position:sticky;top:0;z-index:20;margin:0 -16px;padding:12px 16px 10px;background:rgba(14,14,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .search{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;color:var(--text);font:inherit;font-size:15px;padding:10px 14px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}
+  .row::-webkit-scrollbar{display:none}
+  .row-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:700;align-self:center;flex:0 0 auto;min-width:68px}
+  .chip{flex:0 0 auto;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{border-color:rgba(255,255,255,.28)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{font-weight:500;opacity:.6;font-size:12px}
+  .chip[aria-pressed="true"] .n{opacity:.85}
+  .chip.zero{opacity:.4}
+  .range{display:flex;gap:8px;align-items:center;padding-top:8px;font-size:13px;color:var(--muted)}
+  .range input{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;color:var(--text);font:inherit;font-size:13px;padding:5px 8px;color-scheme:dark}
+  .summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;font-size:13px;color:var(--muted)}
+  /* search bar + filter drawer: on phones only the search bar stays on top; the filters open in a drawer */
+  .searchbar{display:flex;gap:8px;align-items:center}
+  .filter-btn{display:none;position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);cursor:pointer;align-items:center;justify-content:center}
+  .filter-btn[aria-expanded="true"],.filter-btn.on{border-color:var(--accent);color:#ff8f78}
+  .filter-btn .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+  .panel-head,.panel-foot{display:none}
+  .backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
+  .apply{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;flex:1}
+  @media (max-width:767px){
+    /* no backdrop-filter here: it would make the fixed drawer position against the bar, not the screen */
+    .filters{padding:10px 16px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .filter-btn{display:inline-flex}
+    .panel{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:86vh;display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--line-strong);border-radius:18px 18px 0 0;transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+    .panel.open{transform:none;visibility:visible;transition:transform .25s ease}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;font-size:17px}
+    .panel-close{background:none;border:0;color:var(--muted);font-size:18px;width:36px;height:36px;cursor:pointer}
+    .panel-body{overflow-y:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+    .panel-body .row{flex-direction:row}
+    .panel-body .row-label{flex-basis:100%;padding-top:6px}
+    .panel-foot{display:flex;align-items:center;gap:16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  }
+  @media (prefers-reduced-motion:reduce){.panel,.panel.open{transition:none}}
+  .price-row{align-items:center}
+  .price-row input[type=range]{flex:0 1 240px;min-width:140px;accent-color:var(--accent);height:24px;cursor:pointer;margin:0}
+  .price-label{font-size:13px;font-weight:700;min-width:104px;color:var(--text)}
+  .price-label.any{color:var(--muted);font-weight:600}
+  @media (max-width:520px){.price-row input[type=range]{flex:1 1 auto}}
+  .linkbtn{background:none;border:0;color:var(--accent-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+
+  /* ---------- list ---------- */
+  .day{margin-top:22px}
+  .day h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .day h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .ev{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,transform .15s}
+  .ev:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .ev .img{position:relative;aspect-ratio:4/3;background:linear-gradient(140deg,#2a1d22,#1e1e27) center/cover no-repeat;display:grid;place-items:center;font-size:44px}
+  .ev .img .tag{position:absolute;left:10px;top:10px;background:rgba(14,14,18,.78);color:var(--text);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3px 8px;font-size:11px}
+  .ev .body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+  .ev .links{margin-top:auto}
+  .ev .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px;min-height:18px}
+  .ev .time{color:var(--text);font-weight:700}
+  .tag{background:var(--accent-soft);color:#ff8f78;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px}
+  .run{color:var(--accent-2);font-weight:600}
+  .ev h3{font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:3px;overflow-wrap:anywhere}
+  .ev .where{font-size:13px;color:var(--muted);margin-bottom:8px;overflow-wrap:anywhere}
+  .ev .links{display:flex;gap:6px;flex-wrap:wrap}
+  .ev .links a{font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--line-strong);border-radius:8px;padding:4px 9px;display:inline-flex;gap:6px}
+  .ev .links a:hover{border-color:var(--accent)}
+  /* the whole card opens the ticket page; the per-source buttons stay clickable on top */
+  .ev h3 a{color:inherit;text-decoration:none}
+  .ev h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+  .ev h3 a:focus-visible{outline:none}
+  .ev:has(h3 a:focus-visible){border-color:var(--accent)}
+  .ev .links a{position:relative;z-index:1}
+  .ev:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .ev .links a .p{color:var(--muted);font-weight:500}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .runs{margin-top:40px}
+  .runs .note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+  .more{display:block;margin:20px auto 0;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+  /* ---------- skeletons (shown in the HTML itself, until the agenda loads) ---------- */
+  .sk{display:block;background:linear-gradient(90deg,#20202a 0%,#2e2e3b 40%,#20202a 80%);background-size:300% 100%;animation:sk 1.4s ease-in-out infinite;border-radius:8px}
+  @keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.sk{animation:none;background:#262631}}
+  .sk-chip{flex:0 0 auto;height:31px;border-radius:999px}
+  .sk-line{height:12px;margin-bottom:8px}
+  .sk-day{height:13px;width:190px;margin-bottom:12px}
+  .ev.sk-card{pointer-events:none}
+  .ev.sk-card:hover{transform:none;border-color:var(--line)}
+  .sk-card .img{background:none}
+  .sk-card .img .sk{position:absolute;inset:0;border-radius:0}
+  footer{margin-top:40px;color:var(--muted-2);font-size:12px;line-height:1.6}
+  @media (max-width:520px){
+    h1{font-size:26px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .ev .body{padding:10px 10px 12px}
+    .ev h3{font-size:14px}
+    .ev .where{font-size:12px}
+    .ev .img .tag{left:6px;top:6px;font-size:10px;padding:2px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 class="title"><span class="dot" aria-hidden="true">📍</span>Agenda Porto</h1>
+    <div class="account">
+      <button class="pill" id="fav-toggle" type="button" aria-pressed="false" title="Os teus favoritos" data-i18n-attr="title=fav.toggleTitle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
+        <span class="lbl-hide" data-i18n="fav.toggle">Favoritos</span><span class="n" id="fav-count" hidden></span>
+      </button>
+      <button class="pill" id="login-btn" type="button" data-i18n="account.login">Entrar</button>
+      <div class="me" id="me" hidden>
+        <button class="avatar-btn" id="me-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="A tua conta" data-i18n-attr="aria-label=account.menu"></button>
+        <div class="menu" id="me-menu" hidden><span id="me-email"></span><button class="linkbtn" id="logout" type="button" data-i18n="account.logout">Terminar sessão</button></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="searchbar">
+      <input class="search" id="q" type="search" placeholder="Procurar artista, sala, evento…" autocomplete="off" data-i18n-attr="placeholder=search.placeholder;aria-label=search.placeholder" />
+      <button class="filter-btn" id="open-filters" type="button" aria-label="Filtros" aria-expanded="false" aria-controls="filter-panel" data-i18n-attr="aria-label=filters.title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span class="badge" id="filter-badge" hidden></span>
+      </button>
+    </div>
+    <div class="panel" id="filter-panel" aria-label="Filtros" data-i18n-attr="aria-label=filters.title">
+      <div class="panel-head"><strong data-i18n="filters.title">Filtros</strong><button class="panel-close" id="close-filters" type="button" aria-label="Fechar" data-i18n-attr="aria-label=filters.close">✕</button></div>
+      <div class="panel-body">
+        <div class="row" id="dates" role="group" aria-label="Data" data-i18n-attr="aria-label=filters.dateGroup"><span class="row-label" data-i18n="filters.when">Quando</span><span class="sk sk-chip" style="width:52px"></span><span class="sk sk-chip" style="width:56px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:108px"></span><span class="sk sk-chip" style="width:64px"></span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:132px"></span></div>
+        <div class="range" id="range" hidden>
+          <label><span data-i18n="filters.from">De</span> <input type="date" id="from" /></label>
+          <label><span data-i18n="filters.to">até</span> <input type="date" id="to" /></label>
+        </div>
+        <div class="row" id="cats" role="group" aria-label="Categoria" data-i18n-attr="aria-label=filters.catGroup"><span class="row-label" data-i18n="filters.what">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
+        <div class="row price-row" id="price-row" role="group" aria-label="Preço" data-i18n-attr="aria-label=filters.price"><span class="row-label" data-i18n="filters.price">Preço</span>
+          <input type="range" id="price" min="0" max="11" step="1" value="11" aria-label="Preço máximo" aria-valuetext="Qualquer preço" data-i18n-attr="aria-label=price.max" />
+          <span class="price-label" id="price-label">Qualquer preço</span>
+        </div>
+      </div>
+      <div class="panel-foot"><button class="linkbtn" id="clear-filters" type="button" data-i18n="filters.clear">Limpar</button><button class="apply" id="apply-filters" type="button" data-i18n="filters.apply">Aplicar</button></div>
+    </div>
+    <div class="backdrop" id="backdrop" hidden></div>
+  </div>
+
+  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden data-i18n="filters.reset">Limpar filtros</button></div>
+  <main id="list" aria-busy="true"><section class="day"><span class="sk sk-day"></span><div class="grid"><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:74%;height:16px"></span><span class="sk sk-line" style="width:52%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:32%"></span><span class="sk sk-line" style="width:71%;height:16px"></span><span class="sk sk-line" style="width:42%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:35%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:43%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:88%;height:16px"></span><span class="sk sk-line" style="width:41%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:36%"></span><span class="sk sk-line" style="width:86%;height:16px"></span><span class="sk sk-line" style="width:46%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:22%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:47%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:23%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article></div></section></main>
+  <button class="more" id="more" hidden data-i18n="more">Mostrar mais</button>
+
+  <footer id="updated"></footer>
+  <footer class="livez-foot">
+    <a class="lz-brand" href="https://livez.art/?artistas"><img src="https://livez.art/logo-dark.png" alt="" />Livez</a>
+    <p data-i18n="livez.tagline">Your next show, always up to date.</p>
+    <p><a href="https://livez.art/studio" data-i18n="livez.create">Create my Livez →</a> · <a href="https://livez.art/privacy.html" data-i18n="livez.privacy">Privacy</a></p>
+    <p class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label=footer.language"><button type="button" data-lang="pt" lang="pt">Português</button> · <button type="button" data-lang="en" lang="en">English</button></p>
+  </footer>
+</div>
+
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+  <div class="modal-card">
+    <button class="panel-close modal-x" id="login-close" type="button" aria-label="Fechar" data-i18n-attr="aria-label=login.close">✕</button>
+    <h2 id="login-title">Entrar no Livez</h2>
+    <p class="sub" id="login-sub">Guarda eventos nos favoritos e encontra-os em qualquer dispositivo.</p>
+    <button class="google" id="google-btn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg><span data-i18n="login.google">Continuar com Google</span></button>
+    <div class="divider" data-i18n="login.orEmail">ou com email</div>
+    <form id="login-form">
+      <label for="login-email" data-i18n="login.email">Email</label>
+      <input id="login-email" type="email" autocomplete="email" placeholder="tu@email.com" required data-i18n-attr="placeholder=login.emailPlaceholder" />
+      <label for="login-pass" data-i18n="login.password">Palavra-passe</label>
+      <input id="login-pass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
+      <button class="apply" type="submit" id="login-submit">Entrar</button>
+      <div class="msg" id="login-msg" role="status"></div>
+      <div id="cf-turnstile"></div>
+    </form>
+    <p class="toggle"><span id="toggle-txt">Ainda não tens conta?</span> <button class="linkbtn" id="toggle-mode" type="button">Criar conta</button></p>
+    <p class="fine" data-i18n-html="login.fine">Protegido por Cloudflare Turnstile. Ao continuar aceitas a <a href="https://livez.art/privacy.html">política de privacidade</a>.</p>
+  </div>
+</div>
+
+<script src="l10n/pt.js"></script>
+<script src="l10n/en.js"></script>
+<script>
+// ---------------------------------------------------------------- l10n (Portuguese and English)
+// Copy lives in l10n/<lang>.js. Static text is marked with data-i18n (text), data-i18n-html (markup)
+// or data-i18n-attr="attr=key;attr=key". Language: ?lang= > the visitor's choice > the browser's language.
+const LANGS = ["pt", "en"];
+const LANG_KEY = "livez.lang";
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; }
+  try { const s = localStorage.getItem(LANG_KEY); if (LANGS.includes(s)) return s; } catch {}
+  return (navigator.languages || [navigator.language || ""]).some(l => /^pt\b/i.test(l)) ? "pt" : "en";
+})();
+const LOCALE = () => LANG === "pt" ? "pt-PT" : "en-GB";
+function t(key, vars = {}) {
+  let v = (window.L10N?.[LANG] || {})[key] ?? (window.L10N?.pt || {})[key];
+  if (v == null) return vars.fallback ?? key;
+  if (typeof v === "object") v = vars.n === 1 ? v.one : v.other;
+  return v.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+}
+function applyL10n(root = document) {
+  document.documentElement.lang = LOCALE();
+  document.title = t("meta.title");
+  document.querySelector('meta[name="description"]').content = t("meta.description");
+  root.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  root.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  root.querySelectorAll("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(";").forEach(pair => {
+    const [attr, key] = pair.split("="); el.setAttribute(attr, t(key));
+  }));
+  document.querySelectorAll(".lang [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+}
+function setLang(lang) {
+  if (!LANGS.includes(lang) || lang === LANG) return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  applyL10n();
+  document.dispatchEvent(new CustomEvent("langchange"));
+}
+applyL10n();
+document.querySelector(".lang").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+
+const ICONS = {musica:"🎵",teatro:"🎭",cinema:"🎬",comedia:"🎤",danca:"💃",festas:"🪩",comida:"🍷",mercados:"🛍️",exposicoes:"🖼️",desporto:"🏃",workshops:"💬",outros:"✨"};
+const DATES = ["tudo", "hoje", "amanha", "fds", "7d", "30d", "datas"].map(id => ({id}));
+const PAGE = 60;
+// price picker: slider positions → maximum price in € (last = no limit)
+const PRICE_STEPS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, Infinity];
+const ANY_PRICE = PRICE_STEPS.length - 1;
+// lowest known price of an event across its sources (null = no source says); free events count as 0
+function evPrice(ev) {
+  if (ev._p !== undefined) return ev._p;
+  const ps = [];
+  if (ev.free) ps.push(0);
+  for (const l of ev.links) {
+    if (l.price == null || l.price === "") continue;
+    const t = String(l.price);
+    const m = t.match(/(\d+(?:[.,]\d+)?)/);
+    if (m) { const n = Number(m[1].replace(",", ".")); if (n < 5000) ps.push(n); }
+    else if (/gr[aá]t|livre|free/i.test(t)) ps.push(0);
+  }
+  return ev._p = ps.length ? Math.min(...ps) : null;
+}
+function priceText(i) {
+  return i === ANY_PRICE ? t("price.any") : i === 0 ? t("price.free") : t("price.upTo", {n: PRICE_STEPS[i]});
+}
+// The agenda lives in Supabase (Livez project, schema "agenda"), read through public.agenda_feed().
+// The anon key is public by design: it can only call that read-only function.
+const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxxd3hxcm50eGx6eXRpemphcHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjg3NDQsImV4cCI6MjEwMTMwNDc0NH0.orqrk_8hksacqzGk5woBmt3C0gDy_Ya6yl-1E6REKtc";
+async function loadAgenda() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
+      method: "POST", body: "{}",
+      headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    if (d && d.events && d.events.length) return d;
+    throw new Error("empty feed");
+  } catch (err) {  // Supabase down or paused: fall back to the last local build
+    console.warn("agenda_feed failed, using data/events.json:", err);
+    const r = await fetch("data/events.json", {cache: "no-cache"});
+    return r.json();
+  }
+}
+// No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
+// and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
+const DEFAULT_ZONE = "distrito";
+const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE, favOnly:false};
+let FAV = new Set();  // ids of the signed-in user's favourite events (see the auth script below)
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const fmtDay = s => {
+  const d = new Date(s + "T12:00"), today = iso(new Date()), tomorrow = iso(addDays(new Date(), 1));
+  const base = d.toLocaleDateString(LOCALE(), {weekday:"long", day:"numeric", month:"long"});
+  return s === today ? t("day.today", {date: base}) : s === tomorrow ? t("day.tomorrow", {date: base}) : base;
+};
+const fmtShort = s => new Date(s + "T12:00").toLocaleDateString(LOCALE(), {day:"numeric", month:"short"});
+
+/** [from, to] as YYYY-MM-DD strings (inclusive) for the active date filter. */
+function window_() {
+  const t = new Date(); t.setHours(12);
+  switch (S.date) {
+    case "hoje": return [iso(t), iso(t)];
+    case "amanha": return [iso(addDays(t,1)), iso(addDays(t,1))];
+    case "fds": { // Fri–Sun; if we are already in the weekend, from today
+      const dow = t.getDay(); // 0 Sun … 6 Sat
+      const start = dow === 0 || dow >= 5 ? t : addDays(t, 5 - dow);
+      const end = addDays(t, dow === 0 ? 0 : 7 - dow);
+      return [iso(start), iso(end)];
+    }
+    case "7d": return [iso(t), iso(addDays(t,6))];
+    case "30d": return [iso(t), iso(addDays(t,29))];
+    case "datas": return [S.from || iso(t), S.to || S.from || "9999-12-31"];
+    default: return [iso(t), "9999-12-31"];
+  }
+}
+
+const ZONES = [
+  {id:"porto", label:"Porto", zones:["porto"]},
+  {id:"metro", label:"Grande Porto", zones:["porto","metro"]},
+  {id:"distrito", label:"Todo o distrito", zones:["porto","metro","distrito"]},
+];
+
+/** A dated session matches only on its own day; a run (exhibition, season) when it overlaps the window. */
+function matches(ev, [from, to], withCats) {
+  if (S.favOnly) return FAV.has(ev.id) && matchesQuery(ev);
+  if (!ZONES.find(z => z.id === S.zone).zones.includes(ev.zone || "porto")) return false;
+  if (S.price !== ANY_PRICE) {
+    // ~30% of events come without a price (municipal agendas often omit it): keep them under a
+    // price limit so they don't vanish, but "Só grátis" only shows events known to be free
+    const p = evPrice(ev);
+    if (p == null ? S.price === 0 : p > PRICE_STEPS[S.price]) return false;
+  }
+  const last = ev.end_date || ev.start_date;
+  if (last < from || ev.start_date > to) return false;
+  if (withCats && S.cats.size && !S.cats.has(ev.category)) return false;
+  return matchesQuery(ev);
+}
+function matchesQuery(ev) {
+  if (!S.q) return true;
+  const hay = norm(`${ev.title} ${ev.venue} ${ev.city}`);
+  return norm(S.q).split(/\s+/).every(w => hay.includes(w));
+}
+
+function render() {
+  const win = window_();
+  // For a short window (today, tomorrow, a weekend) only exhibitions are safe to list as "on":
+  // other runs (weekly classes, seasons with unknown days) may not happen on those days at all.
+  const short = (new Date(win[1]) - new Date(win[0])) / 864e5 < 3;
+  const base = S.data.events.filter(e => matches(e, win, false) && (S.favOnly || !e.end_date || !short || e.category === "exposicoes"));
+  const list = base.filter(e => S.favOnly || !S.cats.size || S.cats.has(e.category));
+
+  // category chips with live counts for the current date/search
+  const counts = {};
+  base.forEach(e => counts[e.category] = (counts[e.category] || 0) + 1);
+  document.querySelectorAll("#cats .chip").forEach(b => {
+    const id = b.dataset.id, n = id === "*" ? base.length : (counts[id] || 0);
+    b.querySelector(".n").textContent = n;
+    b.classList.toggle("zero", n === 0 && id !== "*");
+    b.setAttribute("aria-pressed", id === "*" ? String(!S.cats.size) : String(S.cats.has(id)));
+  });
+  document.querySelectorAll("#dates .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.date)));
+  $("price").value = S.price;
+  $("price").setAttribute("aria-valuetext", priceText(S.price));
+  $("price-label").textContent = priceText(S.price);
+  $("price-label").classList.toggle("any", S.price === ANY_PRICE);
+  $("range").hidden = S.date !== "datas";
+
+
+  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE && !S.favOnly;
+  paintFavToggle();
+
+  // Dated sessions are grouped by their own day. Runs (exhibitions, seasons without a known
+  // session calendar) never pretend to be "today": they go to their own section at the end.
+  const sessions = list.filter(e => !e.end_date);
+  const runs = list.filter(e => e.end_date);
+  const active = (S.date !== "tudo") + S.cats.size + (S.price !== ANY_PRICE);
+  $("filter-badge").hidden = !active;
+  $("filter-badge").textContent = active;
+  $("open-filters").classList.toggle("on", !!active);
+  if (S.staging) {  // drawer open on a phone: nothing changes behind it until "Aplicar"
+    const n = sessions.length + runs.length;
+    $("apply-filters").textContent = n ? t("filters.applyN", {n}) : t("filters.applyNone");
+    return;
+  }
+  if (S.favOnly) $("count").textContent = t("count.favs", {n: list.length});
+  else $("count").textContent = t("count.events", {n: sessions.length}) + (runs.length ? ` · ${t("count.runs", {n: runs.length})}` : "");
+  const groups = new Map();
+  sessions.slice(0, S.shown).forEach(e => {
+    if (!groups.has(e.start_date)) groups.set(e.start_date, []);
+    groups.get(e.start_date).push(e);
+  });
+  const catLabel = Object.fromEntries(S.data.categories.map(c => [c.id, catName(c)]));
+  // the card opens the ticket page: the first link that has a price (a ticket seller), else the first link
+  const mainUrl = e => (e.links.find(l => l.url && l.price != null && l.price !== "") || e.links.find(l => l.url) || {}).url;
+  const card = e => `
+        <article class="ev">
+          <div class="img" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : ICONS[e.category] || "✨"}
+            <span class="tag">${ICONS[e.category] || ""} ${esc(catLabel[e.category] || e.category)}</span>
+            ${favButton(e)}
+          </div>
+          <div class="body">
+            <div class="top">
+              ${e.end_date ? `<span class="run">${esc(t("card.until", {date: fmtShort(e.end_date)}))}</span>`
+                : e.times && e.times.length ? `<span class="time">${esc(e.times.join(" · "))}</span>`
+                : e.has_time ? `<span class="time">${esc(e.start.slice(11,16))}</span>` : `<span>${esc(t("card.timeTbc"))}</span>`}
+            </div>
+            <h3>${mainUrl(e) ? `<a href="${esc(mainUrl(e))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</h3>
+            <div class="where">${esc(e.venue)}${e.city && e.city !== "Porto" && !norm(e.venue).includes(norm(e.city)) ? ` · ${esc(e.city)}` : ""}</div>
+            <div class="links">${e.links.filter(l => l.url).map(l => `
+              <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}${showPrice(l.price) ? `<span class="p">${esc(fmtPrice(l.price))}</span>` : ""}</a>`).join("")}
+            </div>
+          </div>
+        </article>`;
+  const runsShown = sessions.length <= S.shown;
+  $("list").innerHTML = list.length ? [...groups.entries()].sort(([a],[b]) => a < b ? -1 : 1).map(([day, evs]) => `
+    <section class="day"><h2>${esc(fmtDay(day))}</h2><div class="grid">${evs.sort(byTime).map(card).join("")}</div></section>`).join("")
+    + (runs.length && runsShown ? `
+    <section class="day runs"><h2>${esc(t(short ? "runs.titleShort" : "runs.title"))}</h2>
+      <p class="note">${esc(t(short ? "runs.noteShort" : "runs.note"))}</p>
+      <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(card).join("")}</div></section>` : "")
+    : S.favOnly ? `<div class="empty">${S.q ? esc(t("empty.favsSearch")) : t("empty.favs")}</div>`
+    : `<div class="empty">${t("empty.filters")}</div>`;
+  $("more").hidden = sessions.length <= S.shown;
+  saveUrl();
+}
+
+/** Within a day: by start time, events without a known time last. */
+function byTime(a, b) {
+  const t = e => (e.times && e.times[0]) || (e.has_time ? e.start.slice(11, 16) : "99:99");
+  return t(a) < t(b) ? -1 : t(a) > t(b) ? 1 : a.title.localeCompare(b.title, "pt");
+}
+
+function showPrice(p) {
+  if (p == null || p === "") return false;
+  const n = Number(String(p).replace(",", "."));
+  return isFinite(n) ? n > 0 : true; // free text like "10€ – 20€" or "Grátis" is shown as is
+}
+function fmtPrice(p) {
+  const n = Number(String(p).replace(",", "."));
+  const v = n.toLocaleString(LOCALE(), {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+  return isFinite(n) ? (LANG === "pt" ? `${v} €` : `€${v}`) : String(p);
+}
+
+function saveUrl() {
+  const p = new URLSearchParams();
+  if (S.date !== "tudo") p.set("quando", S.date);
+  if (S.date === "datas") { if (S.from) p.set("de", S.from); if (S.to) p.set("ate", S.to); }
+  if (S.cats.size) p.set("cat", [...S.cats].join(","));
+  if (S.zone !== DEFAULT_ZONE) p.set("zona", S.zone);
+  if (S.price !== ANY_PRICE) p.set("preco", PRICE_STEPS[S.price]);
+  if (S.q) p.set("q", S.q);
+  if (S.favOnly) p.set("favoritos", "1");
+  history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+}
+
+function loadUrl() {
+  const p = new URLSearchParams(location.search);
+  if (DATES.some(d => d.id === p.get("quando"))) S.date = p.get("quando");
+  S.from = p.get("de") || ""; S.to = p.get("ate") || "";
+  (p.get("cat") || "").split(",").filter(Boolean).forEach(c => S.cats.add(c));
+  if (ZONES.some(z => z.id === p.get("zona"))) S.zone = p.get("zona");
+  const pr = p.has("preco") ? PRICE_STEPS.indexOf(Number(p.get("preco"))) : p.get("gratis") === "1" ? 0 : -1;
+  if (pr >= 0) S.price = pr;
+  S.q = p.get("q") || "";
+  S.favOnly = p.get("favoritos") === "1";  // dropped again if nobody is signed in
+}
+
+const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>`;
+function favButton(e) {
+  const on = FAV.has(e.id);
+  return `<button class="fav" type="button" data-id="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(t(on ? "card.favRemove" : "card.favAdd"))}">${HEART}</button>`;
+}
+function paintFavToggle() {
+  const n = S.data ? S.data.events.filter(e => FAV.has(e.id)).length : 0;
+  $("fav-toggle").setAttribute("aria-pressed", String(S.favOnly));
+  $("fav-count").hidden = !n;
+  $("fav-count").textContent = n;
+}
+
+function chip(id, label, withCount) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.dataset.id = id;
+  b.innerHTML = `<span class="lbl">${esc(label)}</span>${withCount ? ` <span class="n"></span>` : ""}`;
+  return b;
+}
+// category names are UI copy keyed by id; the database label is only the fallback for a new category
+const catName = c => t(`cat.${c.id}`, {fallback: c.label});
+function relabelChips() {
+  document.querySelectorAll("#dates .chip").forEach(b => b.querySelector(".lbl").textContent = t(`date.${b.dataset.id}`));
+  document.querySelectorAll("#cats .chip").forEach(b => {
+    const c = b.dataset.id === "*" ? null : S.data.categories.find(x => x.id === b.dataset.id);
+    b.querySelector(".lbl").textContent = c ? catName(c) : t("cat.all");
+  });
+}
+function paintFooter() {
+  const gen = new Date(S.data.generated_at);
+  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
+  $("updated").innerHTML = `${t("footer.sources", {list: ok.join(" · ")})}<br/>${esc(t("footer.disclaimer"))}<br/>${esc(t("footer.updated", {date: `${gen.getDate()}/${gen.getMonth() + 1}`}))}`;
+}
+
+async function boot() {
+  loadUrl();
+  try {
+    S.data = await loadAgenda();
+  } catch (err) {
+    document.querySelectorAll(".filters .sk, #meta .sk, #count .sk").forEach(el => el.remove());
+    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}</div>`;
+    $("list").removeAttribute("aria-busy");
+    return;
+  }
+  document.querySelectorAll(".filters .sk").forEach(el => el.remove());
+  $("list").removeAttribute("aria-busy");
+  $("count").textContent = "";
+  paintFooter();
+
+  const dates = $("dates");
+  DATES.forEach(d => dates.append(chip(d.id, t(`date.${d.id}`))));
+  dates.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    S.date = b.dataset.id; S.shown = PAGE; render();
+  });
+
+  const cats = $("cats");
+  cats.append(chip("*", t("cat.all"), true));
+  const total = {};
+  S.data.events.forEach(e => total[e.category] = (total[e.category] || 0) + 1);
+  S.data.categories.filter(c => total[c.id] && c.id !== "outros")
+    .sort((a, b) => total[b.id] - total[a.id])
+    .concat(total.outros ? S.data.categories.filter(c => c.id === "outros") : [])
+    .forEach(c => cats.append(chip(c.id, catName(c), true)));
+  cats.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const id = b.dataset.id;
+    if (id === "*") S.cats.clear(); else S.cats.has(id) ? S.cats.delete(id) : S.cats.add(id);
+    S.shown = PAGE; render();
+  });
+
+  $("q").value = S.q;
+  $("q").addEventListener("input", e => { S.q = e.target.value.trim(); S.shown = PAGE; render(); });
+  $("from").value = S.from; $("to").value = S.to;
+  $("from").addEventListener("change", e => { S.from = e.target.value; if (S.to && S.to < S.from) { S.to = S.from; $("to").value = S.to; } render(); });
+  $("to").addEventListener("change", e => { S.to = e.target.value; render(); });
+  const price = $("price");
+  price.addEventListener("input", () => { S.price = Number(price.value); S.shown = PAGE; render(); });
+  $("more").addEventListener("click", () => { S.shown += PAGE; render(); });
+
+  // phone filter drawer: changes are staged and only applied with "Aplicar"; closing discards them
+  const panel = $("filter-panel"), backdrop = $("backdrop"), opener = $("open-filters");
+  let saved = null;
+  const openDrawer = () => {
+    saved = {date: S.date, cats: new Set(S.cats), price: S.price, from: S.from, to: S.to};
+    S.staging = true;
+    panel.classList.add("open"); backdrop.hidden = false; opener.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    render();
+    $("close-filters").focus();
+  };
+  const closeDrawer = apply => {
+    if (!S.staging) return;
+    if (!apply && saved) {
+      Object.assign(S, {date: saved.date, cats: saved.cats, price: saved.price, from: saved.from, to: saved.to});
+      $("from").value = S.from; $("to").value = S.to;
+    }
+    S.staging = false; S.shown = PAGE;
+    panel.classList.remove("open"); backdrop.hidden = true; opener.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    render();
+    if (apply) window.scrollTo({top: 0});
+    opener.focus();
+  };
+  opener.addEventListener("click", openDrawer);
+  $("close-filters").addEventListener("click", () => closeDrawer(false));
+  backdrop.addEventListener("click", () => closeDrawer(false));
+  $("apply-filters").addEventListener("click", () => closeDrawer(true));
+  $("clear-filters").addEventListener("click", () => {
+    S.date = "tudo"; S.cats.clear(); S.price = ANY_PRICE; S.from = S.to = ""; $("from").value = $("to").value = ""; render();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(false); });
+  matchMedia("(min-width: 768px)").addEventListener("change", e => { if (e.matches) closeDrawer(true); });
+  $("reset").addEventListener("click", () => {
+    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; S.favOnly = false; $("q").value = ""; S.shown = PAGE; render();
+  });
+
+  document.addEventListener("langchange", () => { relabelChips(); paintFooter(); render(); });
+  render();
+  // on narrow screens, bring the active chips (e.g. from a shared link) into view
+  ["dates", "cats"].forEach(id => {
+    const row = $(id), on = row.querySelector(`.chip[aria-pressed="true"]:not([data-id="tudo"]):not([data-id="*"]):not([data-id="${DEFAULT_ZONE}"])`);
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 80;
+  });
+}
+boot();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ---------------------------------------------------------------- Livez account + favourites
+// Same Supabase project and origin as livez.art, so someone signed in to the Livez Studio is
+// signed in here too. Favourites live in public.agenda_favorites (RLS: each user sees only theirs).
+(() => {
+  if (!window.supabase) { $("fav-toggle").hidden = $("login-btn").hidden = true; return; }
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  const PENDING = "agenda.pendingFav";  // a heart tapped before signing in, saved once signed in
+  const TS_SITEKEY = "0x4AAAAAAET5lT_TjGOdeYjA";  // Livez's Cloudflare Turnstile (Supabase requires a captcha for email sign-in)
+  let user = null, mode = "signin", started = false;
+
+  const store = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} };
+  const stored = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
+  const rerender = () => { if (S.data) render(); };
+
+  function paintAccount() {
+    $("login-btn").hidden = !!user;
+    $("me").hidden = !user;
+    if (user) {
+      const name = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || user.email || "";
+      $("me-btn").textContent = name.trim().charAt(0) || "★";
+      $("me-email").textContent = user.email || name;
+    }
+  }
+
+  async function loadFavs() {
+    const {data, error} = await sb.from("agenda_favorites").select("event_id");
+    if (!error) FAV = new Set(data.map(r => r.event_id));
+    const pending = stored(PENDING);
+    if (pending) { store(PENDING, null); if (!FAV.has(pending)) await setFav(pending, true); }
+    rerender();
+  }
+
+  async function setFav(id, on) {
+    on ? FAV.add(id) : FAV.delete(id);
+    paintHearts(id); paintFavToggle();
+    const {error} = on
+      ? await sb.from("agenda_favorites").upsert({event_id: id}, {onConflict: "user_id,event_id", ignoreDuplicates: true})
+      : await sb.from("agenda_favorites").delete().eq("event_id", id);
+    if (error) { on ? FAV.delete(id) : FAV.add(id); paintHearts(id); paintFavToggle(); }
+    else if (S.favOnly && !on) rerender();
+  }
+  function paintHearts(id) {
+    document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(b => {
+      const on = FAV.has(id);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", t(on ? "card.favRemove" : "card.favAdd"));
+    });
+  }
+
+  // ---- login dialog
+  let lastFocus = null, reasonKey = "login.sub";
+  function openLogin(reason) {
+    lastFocus = document.activeElement;
+    reasonKey = reason || "login.sub";
+    $("login-sub").textContent = t(reasonKey);
+    $("login-msg").textContent = ""; $("login-msg").className = "msg";
+    $("login").hidden = false; document.body.style.overflow = "hidden";
+    loadTurnstile();
+    $("google-btn").focus();
+  }
+  function closeLogin(cancelled) {
+    if (cancelled) store(PENDING, null);  // closed without signing in: forget the tapped heart
+    if ($("login").hidden) return;
+    $("login").hidden = true; document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function paintMode() {
+    const up = mode === "signup";
+    $("login-title").textContent = t(up ? "login.titleUp" : "login.titleIn");
+    $("login-submit").textContent = t(up ? "login.submitUp" : "login.submitIn");
+    $("login-pass").autocomplete = up ? "new-password" : "current-password";
+    $("toggle-txt").textContent = t(up ? "login.haveAccount" : "login.noAccount");
+    $("toggle-mode").textContent = t(up ? "login.switchIn" : "login.switchUp");
+    $("login-sub").textContent = t(reasonKey);
+  }
+  const say = (text, kind) => { $("login-msg").textContent = text; $("login-msg").className = "msg " + (kind || ""); };
+
+  // Turnstile, loaded only when the dialog opens
+  let tsLoading = null, tsWidget = null, tsResolve = null;
+  function loadTurnstile() {
+    if (tsLoading) return tsLoading;
+    tsLoading = new Promise(res => {
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      sc.async = true; sc.onload = () => res(); sc.onerror = () => res();
+      document.head.appendChild(sc);
+    });
+    return tsLoading;
+  }
+  async function captchaToken() {
+    await loadTurnstile();
+    if (!window.turnstile) return null;
+    if (tsWidget === null) tsWidget = window.turnstile.render("#cf-turnstile", {
+      sitekey: TS_SITEKEY, size: "invisible", execution: "execute",
+      callback: t => { const r = tsResolve; tsResolve = null; if (r) r(t); },
+      "error-callback": () => { const r = tsResolve; tsResolve = null; if (r) r(null); },
+    });
+    return new Promise(resolve => {
+      let done = false;
+      tsResolve = t => { if (!done) { done = true; resolve(t); } };
+      setTimeout(() => { if (!done) { done = true; tsResolve = null; resolve(null); } }, 12000);
+      try { window.turnstile.reset(tsWidget); window.turnstile.execute(tsWidget); } catch { tsResolve(null); }
+    });
+  }
+
+  $("login-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $("login-email").value.trim(), password = $("login-pass").value, btn = $("login-submit");
+    btn.disabled = true; say("");
+    const token = await captchaToken();
+    if (!token) { btn.disabled = false; say(t("login.captchaFailed"), "err"); return; }
+    const res = mode === "signin"
+      ? await sb.auth.signInWithPassword({email, password, options: {captchaToken: token}})
+      : await sb.auth.signUp({email, password, options: {captchaToken: token, emailRedirectTo: location.origin + location.pathname}});
+    btn.disabled = false;
+    if (res.error) { say(res.error.message, "err"); return; }
+    if (!res.data.session) { say(t("login.checkEmail"), "ok"); mode = "signin"; paintMode(); }
+    // with a session, onAuthStateChange takes it from here
+  });
+  $("google-btn").addEventListener("click", async () => {
+    const {error} = await sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.origin + location.pathname}});
+    if (error) say(error.message, "err");
+  });
+  $("toggle-mode").addEventListener("click", () => { mode = mode === "signin" ? "signup" : "signin"; paintMode(); say(""); });
+  $("login-close").addEventListener("click", () => closeLogin(true));
+  $("login").addEventListener("click", ev => { if (ev.target === $("login")) closeLogin(true); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeLogin(true); $("me-menu").hidden = true; } });
+
+  // ---- header controls
+  $("login-btn").addEventListener("click", () => openLogin());
+  $("fav-toggle").addEventListener("click", () => {
+    if (!user) { openLogin("login.reasonList"); return; }
+    S.favOnly = !S.favOnly; S.shown = PAGE; rerender(); window.scrollTo({top: 0});
+  });
+  $("me-btn").addEventListener("click", () => {
+    const m = $("me-menu"); m.hidden = !m.hidden; $("me-btn").setAttribute("aria-expanded", String(!m.hidden));
+  });
+  document.addEventListener("click", ev => { if (!ev.target.closest("#me")) $("me-menu").hidden = true; });
+  $("logout").addEventListener("click", async () => { $("me-menu").hidden = true; await sb.auth.signOut(); });
+
+  // ---- hearts on the cards
+  $("list").addEventListener("click", ev => {
+    const b = ev.target.closest(".fav");
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const id = b.dataset.id;
+    if (!user) { store(PENDING, id); openLogin("login.reasonFav"); return; }
+    setFav(id, !FAV.has(id));
+  });
+
+  sb.auth.onAuthStateChange((_evt, session) => {
+    const u = session ? session.user : null;
+    if (started && (u && u.id) === (user && user.id)) return;  // token refresh, same person
+    started = true; user = u; paintAccount();
+    // don't call Supabase inside this callback (supabase-js can deadlock): defer it
+    setTimeout(() => {
+      if (user) { closeLogin(); loadFavs(); }
+      else { FAV = new Set(); S.favOnly = false; rerender(); }
+    }, 0);
+  });
+  document.addEventListener("langchange", paintMode);
+  paintMode();
+})();
+</script>
+</body>
+</html>
