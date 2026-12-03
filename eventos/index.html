@@ -128,7 +128,6 @@
       <label>até <input type="date" id="to" /></label>
     </div>
     <div class="row" id="cats" role="group" aria-label="Categoria"><span class="row-label">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
-    <div class="row" id="zones" role="group" aria-label="Zona"><span class="row-label">Onde</span><span class="sk sk-chip" style="width:62px"></span><span class="sk sk-chip" style="width:110px"></span><span class="sk sk-chip" style="width:124px"></span></div>
     <div class="row" id="extras" role="group" aria-label="Mais filtros"><span class="row-label">Só</span><span class="sk sk-chip" style="width:82px"></span><span class="sk sk-chip" style="width:122px"></span></div>
   </div>
 
@@ -165,7 +164,9 @@ async function loadAgenda() {
     return r.json();
   }
 }
-const DEFAULT_ZONE = "metro"; // Porto + Matosinhos, Gaia, Maia…
+// No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
+// and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
+const DEFAULT_ZONE = "distrito";
 const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, free:false, family:false, cats:new Set(), q:"", from:"", to:"", shown:PAGE};
 
 const $ = id => document.getElementById(id);
@@ -238,7 +239,6 @@ function render() {
     b.setAttribute("aria-pressed", id === "*" ? String(!S.cats.size) : String(S.cats.has(id)));
   });
   document.querySelectorAll("#dates .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.date)));
-  document.querySelectorAll("#zones .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === S.zone)));
   document.querySelectorAll("#extras .chip").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.id])));
   $("range").hidden = S.date !== "datas";
 
@@ -378,12 +378,6 @@ async function boot() {
   $("from").value = S.from; $("to").value = S.to;
   $("from").addEventListener("change", e => { S.from = e.target.value; if (S.to && S.to < S.from) { S.to = S.from; $("to").value = S.to; } render(); });
   $("to").addEventListener("change", e => { S.to = e.target.value; render(); });
-  const zones = $("zones");
-  ZONES.forEach(z => zones.append(chip(z.id, z.label)));
-  zones.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    S.zone = b.dataset.id; S.shown = PAGE; render();
-  });
   const extras = $("extras");
   extras.append(chip("free", "Grátis"), chip("family", "Para famílias"));
   extras.addEventListener("click", e => {
@@ -399,7 +393,7 @@ async function boot() {
   $("sources").innerHTML = `Fontes: ${ok.join(" · ")}.<br/>Os bilhetes e as informações são das fontes originais; confirma sempre lá.`;
   render();
   // on narrow screens, bring the active chips (e.g. from a shared link) into view
-  ["dates", "cats", "zones"].forEach(id => {
+  ["dates", "cats"].forEach(id => {
     const row = $(id), on = row.querySelector(`.chip[aria-pressed="true"]:not([data-id="tudo"]):not([data-id="*"]):not([data-id="${DEFAULT_ZONE}"])`);
     if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 80;
   });
