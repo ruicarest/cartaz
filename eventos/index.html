@@ -422,7 +422,8 @@ async function boot() {
   $("list").removeAttribute("aria-busy");
   $("count").textContent = "";
   const gen = new Date(S.data.generated_at);
-  $("updated").textContent = `atualizado ${gen.getDate()}/${gen.getMonth() + 1}`;
+  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
+  $("updated").innerHTML = `Fontes: ${ok.join(" · ")}.<br/>Os bilhetes e as informações são das fontes originais; confirma sempre lá.<br/>atualizado ${gen.getDate()}/${gen.getMonth() + 1}`;
 
   const dates = $("dates");
   DATES.forEach(d => dates.append(chip(d.id, d.label)));
