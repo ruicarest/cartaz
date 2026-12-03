@@ -345,27 +345,31 @@
     background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1;
   }
 
+  .lang-switch{margin-top:10px;font-size:12px}
+  .lang-switch button{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:2px 4px}
+  .lang-switch button[aria-pressed="true"]{color:var(--text);font-weight:700}
   @media (max-width:360px){ .btn{font-size:14px} h1{font-size:22px} }
 </style>
 </head>
 <body>
 <div class="landing" id="landing" hidden>
-  <a class="me-link me-landing" id="meLinkL" hidden title="Go to your page" aria-label="Your page"></a>
+  <a class="me-link me-landing" id="meLinkL" hidden title="Go to your page" aria-label="Your page" data-i18n-attr="title=home.meLink;aria-label=home.meLinkAria"></a>
   <div class="lwrap">
     <div class="l-brand"><span class="dot"><img src="logo-dark.png" alt="" /></span> Livez</div>
-    <h1 class="l-hero">One link for every show you do.</h1>
-    <p class="l-sub">Standup, improv, theatre — all your upcoming dates and ticket links in one place. Fans follow and get pinged about the next one.</p>
+    <h1 class="l-hero" data-i18n="home.hero">One link for every show you do.</h1>
+    <p class="l-sub" data-i18n="home.sub">Standup, improv, theatre — all your upcoming dates and ticket links in one place. Fans follow and get pinged about the next one.</p>
     <div class="l-cta">
-      <a class="btn btn-primary" href="/studio">Create your page</a>
-      <a class="btn btn-ghost l-example" href="?u=migueltavares">See an example →</a>
+      <a class="btn btn-primary" href="/studio" data-i18n="home.ctaCreate">Create your page</a>
+      <a class="btn btn-ghost l-example" href="?u=migueltavares" data-i18n="home.ctaExample">See an example →</a>
     </div>
-    <p class="l-login">Already have a page? <a href="/studio">Log in</a></p>
+    <p class="l-login" data-i18n-html="home.login">Already have a page? <a href="/studio">Log in</a></p>
     <div class="l-features">
-      <div class="l-feat"><b>🎭 One artist, many stages</b><span>Solo standup, your improv troupe and theatre — together under one link.</span></div>
-      <div class="l-feat"><b>🤝 Shared shows</b><span>Co-bill with other artists — update once and it shows on everyone's page.</span></div>
-      <div class="l-feat"><b>🔔 Never miss a date</b><span>Fans follow you and get an email when there's a new show.</span></div>
+      <div class="l-feat"><b data-i18n="home.feat1Title">🎭 One artist, many stages</b><span data-i18n="home.feat1Body">Solo standup, your improv troupe and theatre — together under one link.</span></div>
+      <div class="l-feat"><b data-i18n="home.feat2Title">🤝 Shared shows</b><span data-i18n="home.feat2Body">Co-bill with other artists — update once and it shows on everyone's page.</span></div>
+      <div class="l-feat"><b data-i18n="home.feat3Title">🔔 Never miss a date</b><span data-i18n="home.feat3Body">Fans follow you and get an email when there's a new show.</span></div>
     </div>
-    <div class="l-foot">🎭 Livez · live shows, one link · <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Privacy</a></div>
+    <div class="l-foot"><span data-i18n="livez.footLine">🎭 Livez · live shows, one link</span> · <a href="privacy.html" style="color:var(--muted);text-decoration:underline" data-i18n="livez.privacy">Privacy</a>
+      <div class="lang-switch" data-lang-switch role="group" aria-label="Language" data-i18n-attr="aria-label=common.language"><button type="button" data-lang="pt" lang="pt">Português</button> · <button type="button" data-lang="en" lang="en">English</button></div></div>
   </div>
 </div>
 <div class="app">
@@ -373,11 +377,11 @@
   <div class="brandbar">
     <div class="brand"><span class="dot"><img src="logo-dark.png" alt="" /></span> Livez <small>&nbsp;· beta</small></div>
     <div style="display:flex;gap:8px;align-items:center">
-      <a class="me-link" id="meLink" hidden title="Go to your page" aria-label="Your page"></a>
-      <a class="share" id="ownerEdit" href="/studio" title="Edit your page" hidden aria-label="Edit your page">
+      <a class="me-link" id="meLink" hidden title="Go to your page" aria-label="Your page" data-i18n-attr="title=home.meLink;aria-label=home.meLinkAria"></a>
+      <a class="share" id="ownerEdit" href="/studio" title="Edit your page" hidden aria-label="Edit your page" data-i18n-attr="title=profile.edit;aria-label=profile.edit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       </a>
-      <button class="share" id="shareBtn" aria-label="Share">
+      <button class="share" id="shareBtn" aria-label="Share" data-i18n-attr="aria-label=profile.share">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
       </button>
     </div>
@@ -395,47 +399,48 @@
   <div class="filters" id="filters" hidden></div>
 
   <div class="sec-label sec-head">
-    Upcoming shows<span id="upcomingCount" class="sec-count"></span>
+    <span data-i18n="profile.upcoming">Upcoming shows</span><span id="upcomingCount" class="sec-count"></span>
     <span class="sec-rule"></span>
-    <button class="bell-btn bell-sm" id="followBtn" type="button" aria-label="Follow to get notified about new shows" title="Follow — get an email about every new show">
+    <button class="bell-btn bell-sm" id="followBtn" type="button" aria-label="Follow to get notified about new shows" title="Follow — get an email about every new show" data-i18n-attr="aria-label=profile.followAria;title=profile.followTitle">
       <svg class="b-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
       <span class="b-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
     </button>
   </div>
   <div id="eventList"><div class="ev-skel"></div><div class="ev-skel"></div></div>
 
-  <div class="sec-label">Past shows</div>
+  <div class="sec-label" data-i18n="profile.past">Past shows</div>
   <div class="past" id="pastList"></div>
 
   <footer>
-    Your next show, always up to date.<br/>
-    <a href="/studio" id="claimLink">Create my Livez →</a>
-    <div style="margin-top:10px"><a href="#" id="suggestLink">💡 Suggest a feature</a> · <a href="privacy.html">Privacy</a></div>
+    <span data-i18n="livez.tagline">Your next show, always up to date.</span><br/>
+    <a href="/studio" id="claimLink" data-i18n="livez.create">Create my Livez →</a>
+    <div style="margin-top:10px"><a href="#" id="suggestLink" data-i18n="livez.suggest">💡 Suggest a feature</a> · <a href="privacy.html" data-i18n="livez.privacy">Privacy</a></div>
+    <div class="lang-switch" data-lang-switch role="group" aria-label="Language" data-i18n-attr="aria-label=common.language"><button type="button" data-lang="pt" lang="pt">Português</button> · <button type="button" data-lang="en" lang="en">English</button></div>
   </footer>
 
 </div>
 
 <div class="modal" id="emailModal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <button class="sheet-close" id="sheetClose" aria-label="Close">✕</button>
-    <div class="sheet-title" id="sheetTitle">Get notified</div>
-    <p class="sheet-sub" id="sheetSub">We'll email you about upcoming shows. No spam, unsubscribe anytime.</p>
+    <button class="sheet-close" id="sheetClose" aria-label="Close" data-i18n-attr="aria-label=common.close">✕</button>
+    <div class="sheet-title" id="sheetTitle" data-i18n="email.title">Get notified</div>
+    <p class="sheet-sub" id="sheetSub" data-i18n="email.sub">We'll email you about upcoming shows. No spam, unsubscribe anytime.</p>
     <form id="emailForm">
-      <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required />
-      <button class="btn btn-primary" type="submit"><span>Notify me</span></button>
+      <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="your@email.com" required data-i18n-attr="placeholder=email.placeholder" />
+      <button class="btn btn-primary" type="submit"><span data-i18n="email.submit">Notify me</span></button>
     </form>
   </div>
 </div>
 
 <div class="modal" id="suggestModal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="suggestTitle">
-    <button class="sheet-close" id="suggestClose" aria-label="Close">✕</button>
-    <div class="sheet-title" id="suggestTitle">Suggest a feature</div>
-    <p class="sheet-sub">What would make Livez better? We read everything.</p>
+    <button class="sheet-close" id="suggestClose" aria-label="Close" data-i18n-attr="aria-label=common.close">✕</button>
+    <div class="sheet-title" id="suggestTitle" data-i18n="suggest.title">Suggest a feature</div>
+    <p class="sheet-sub" data-i18n="suggest.sub">What would make Livez better? We read everything.</p>
     <form id="suggestForm">
-      <textarea id="suggestText" rows="3" required placeholder="Your idea…"></textarea>
-      <input id="suggestEmail" type="email" placeholder="email (optional, for a reply)" />
-      <button class="btn btn-primary" type="submit"><span>Send suggestion</span></button>
+      <textarea id="suggestText" rows="3" required placeholder="Your idea…" data-i18n-attr="placeholder=suggest.placeholder"></textarea>
+      <input id="suggestEmail" type="email" placeholder="email (optional, for a reply)" data-i18n-attr="placeholder=suggest.email" />
+      <button class="btn btn-primary" type="submit"><span data-i18n="suggest.submit">Send suggestion</span></button>
     </form>
   </div>
 </div>
@@ -445,8 +450,11 @@
   <span id="toastMsg">Done</span>
 </div>
 
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Event poster"><img id="lightboxImg" alt="Event poster" /></div>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Event poster" data-i18n-attr="aria-label=profile.poster"><img id="lightboxImg" alt="Event poster" data-i18n-attr="alt=profile.poster" /></div>
 
+<script src="/l10n/pt.js"></script>
+<script src="/l10n/en.js"></script>
+<script src="/l10n/l10n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -497,7 +505,7 @@
 
   // ---------- data mapping ----------
   var TZ = "Europe/Lisbon";
-  var KIND_LABEL = {standup:"Standup", improv:"Improv", theatre:"Theatre", music:"Music", other:"Live"};
+  function kindLabel(k){ return t("kind." + (KIND_EMOJI[k] ? k : "other")); }
   var KIND_EMOJI = {standup:"🎤", improv:"🎭", theatre:"🎬", music:"🎵", other:"🎫"};
   var KIND_ORDER = ["standup","improv","theatre","music","other"];
   var AV_COLORS = ["#5a2f2a","#2f4a5a","#4a2f5a","#2f5a3a","#5a4a2f","#3a2f5a"];
@@ -527,16 +535,16 @@
         return {i:initials(nm)||"?", c:colorFor((l.artist&&l.artist.handle)||nm)};
       });
       if(n>4) show[3]={i:"+"+(n-3), c:"#333"};
-      collab=show; collabNote="Shared by "+n+" artists";
+      collab=show; collabNote=t("event.sharedBy", {n:n});
     }
-    var base = KIND_LABEL[ev.kind]||"Live";
+    var base = kindLabel(ev.kind);
     return {
       id: ev.id,
-      day: d.toLocaleDateString("en-GB",{day:"2-digit",timeZone:TZ}),
-      month: d.toLocaleDateString("en-GB",{month:"short",timeZone:TZ}),
-      wd: d.toLocaleDateString("en-GB",{weekday:"short",timeZone:TZ}),
+      day: d.toLocaleDateString(l10nLocale(),{day:"2-digit",timeZone:TZ}),
+      month: d.toLocaleDateString(l10nLocale(),{month:"short",timeZone:TZ}).replace(".", ""),
+      wd: d.toLocaleDateString(l10nLocale(),{weekday:"short",timeZone:TZ}).replace(".", ""),
       kind: ev.kind,
-      kindLabel: n>1 ? base+" · Shared event" : base,
+      kindLabel: n>1 ? t("event.shared", {kind:base}) : base,
       title: ev.title,
       venue: [ev.venue, ev.city].filter(Boolean).join(" · "),
       ticket: ev.ticket_status,
@@ -598,11 +606,11 @@
       '<div class="collab-list" hidden>'+list+'</div></div>';
   }
   function ticketHTML(ev){
-    if(ev.ticket==="sold") return '<span class="ticket sold">Sold out</span>';
-    if(ev.ticket==="soon") return '<span class="ticket sold">Tickets soon</span>';
-    if(ev.ticketUrl) return '<a class="ticket" href="'+esc(ev.ticketUrl)+'" target="_blank" rel="noopener">'+icons.ticket+' Tickets'+(ev.price?' · '+esc(ev.price):'')+'</a>';
+    if(ev.ticket==="sold") return '<span class="ticket sold">'+esc(t("event.soldOut"))+'</span>';
+    if(ev.ticket==="soon") return '<span class="ticket sold">'+esc(t("event.ticketsSoon"))+'</span>';
+    if(ev.ticketUrl) return '<a class="ticket" href="'+esc(ev.ticketUrl)+'" target="_blank" rel="noopener">'+icons.ticket+' '+esc(t("event.tickets"))+(ev.price?' · '+esc(ev.price):'')+'</a>';
     if(ev.booking) return '<span class="ticket booking">'+esc(ev.booking)+'</span>';
-    if(ev.ticket==="free") return '<span class="ticket booking">Free entry</span>';
+    if(ev.ticket==="free") return '<span class="ticket booking">'+esc(t("event.free"))+'</span>';
     return "";
   }
   function eventHTML(ev, isPast){
@@ -619,13 +627,13 @@
           '<div class="ev-kind '+kindClass+'">'+esc(ev.kindLabel)+'</div>'+
           '<div class="ev-title">'+esc(ev.title)+'</div>'+
           '<div class="ev-venue">'+
-            '<a class="venue-link" href="'+esc(mapsUrl)+'" target="_blank" rel="noopener" title="Open in Maps">'+icons.pin+esc(ev.venue)+'</a>'+
-            '<button class="venue-copy" type="button" data-copy="'+esc(ev.venue)+'" title="Copy location" aria-label="Copy location">'+icons.copy+'</button>'+
+            '<a class="venue-link" href="'+esc(mapsUrl)+'" target="_blank" rel="noopener" title="'+esc(t("event.openMaps"))+'">'+icons.pin+esc(ev.venue)+'</a>'+
+            '<button class="venue-copy" type="button" data-copy="'+esc(ev.venue)+'" title="'+esc(t("event.copyLocation"))+'" aria-label="'+esc(t("event.copyLocation"))+'">'+icons.copy+'</button>'+
           '</div>'+
           collabHTML(ev)+
           (isPast ? '' :
             '<div class="ev-actions">'+ticketHTML(ev)+
-            '<button class="bell'+on+'" data-bell="'+esc(ev.id)+'" aria-label="Notify me">'+icons.bell+'</button></div>')+
+            '<button class="bell'+on+'" data-bell="'+esc(ev.id)+'" aria-label="'+esc(t("event.notifyMe"))+'">'+icons.bell+'</button></div>')+
         '</div>'+
       '</div>'+
     '</article>';
@@ -641,26 +649,26 @@
     UPCOMING.concat(PAST).forEach(function(e){ if(e.kind) present[e.kind] = true; });
     var kinds = KIND_ORDER.filter(function(k){ return present[k]; });
     Object.keys(present).forEach(function(k){ if(KIND_ORDER.indexOf(k) < 0) kinds.push(k); });
-    currentFilter = "all";
+    if(kinds.indexOf(currentFilter) < 0) currentFilter = "all";
     if(kinds.length <= 1){ el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
-    el.innerHTML = '<button class="chip active" data-f="all">All</button>' +
+    el.innerHTML = '<button class="chip'+(currentFilter==="all"?' active':'')+'" data-f="all">'+esc(t("kind.all"))+'</button>' +
       kinds.map(function(k){
-        return '<button class="chip" data-f="'+esc(k)+'">'+(KIND_EMOJI[k]||"🎫")+' '+esc(KIND_LABEL[k]||"Live")+'</button>';
+        return '<button class="chip'+(currentFilter===k?' active':'')+'" data-f="'+esc(k)+'">'+(KIND_EMOJI[k]||"🎫")+' '+esc(kindLabel(k))+'</button>';
       }).join("");
   }
   function renderUpcoming(filter){
     var list = document.getElementById("eventList");
     var f = filter||"all";
     var shown = UPCOMING.filter(function(e){ return f==="all" || e.kind===f; });
-    if(!shown.length){ list.innerHTML = '<div class="empty">No shows in this category — yet. 👀</div>'; return; }
+    if(!shown.length){ list.innerHTML = '<div class="empty">'+esc(t("event.emptyKind"))+'</div>'; return; }
     list.innerHTML = shown.map(function(e){ return eventHTML(e,false); }).join("");
     bindBells();
   }
   function renderPast(){
     var el = document.getElementById("pastList");
     el.innerHTML = PAST.length ? PAST.map(function(e){ return eventHTML(e,true); }).join("")
-                               : '<div class="empty">Nothing yet.</div>';
+                               : '<div class="empty">'+esc(t("event.emptyPast"))+'</div>';
   }
   function bindBells(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-bell]"), function(btn){
@@ -669,14 +677,14 @@
         var reminders = LS.get("reminders", {});
         if(reminders[id]){                       // turn off (local only — no delete policy)
           reminders[id]=false; LS.set("reminders",reminders); btn.classList.remove("on");
-          toast("Reminder removed"); return;
+          toast(t("toast.reminderRemoved")); return;
         }
-        captureEmail("We'll email you a reminder before this show.").then(function(email){
+        captureEmail(t("email.subReminder")).then(function(email){
           if(!email) return;
           sb.rpc("remind_event", {p_event:id, p_email:email}).then(function(res){
-            if(res.error){ console.error(res.error); toast("Couldn't set reminder — try again"); return; }
+            if(res.error){ console.error(res.error); toast(t("toast.reminderFailed")); return; }
             reminders[id]=true; LS.set("reminders",reminders); btn.classList.add("on");
-            toast("You'll be reminded about this show 🔔");
+            toast(t("toast.reminderSet"));
           });
         });
       });
@@ -702,15 +710,15 @@
       .then(function(r){ if(r.data){ BASE_FOLLOWERS = r.data.followers||0; paintFollow(); } });
   }
   followBtn.addEventListener("click", function(){
-    if(LS.get("following", false)){ toast("You're already following ✓"); return; }
-    if(!ARTIST){ toast("Still loading…"); return; }
-    captureEmail("Follow "+ARTIST.name+" — we'll email you about every new show.").then(function(email){
+    if(LS.get("following", false)){ toast(t("toast.alreadyFollowing")); return; }
+    if(!ARTIST){ toast(t("toast.loading")); return; }
+    captureEmail(t("email.subFollow", {name: ARTIST.name})).then(function(email){
       if(!email) return;
       sb.rpc("follow_artist", {p_artist:ARTIST.id, p_email:email}).then(function(res){
-        if(res.error){ console.error(res.error); toast("Couldn't follow — try again"); return; }
+        if(res.error){ console.error(res.error); toast(t("toast.followFailed")); return; }
         LS.set("following", true); paintFollow();
         refreshFollowerCount();
-        toast("Following "+ARTIST.name+" 🎭");
+        toast(t("toast.following", {name: ARTIST.name}));
       });
     });
   });
@@ -724,7 +732,7 @@
   function captureEmail(sub){
     var cached = LS.get("fanEmail", null);
     if(cached) return Promise.resolve(cached);
-    sheetSub.textContent = sub || "We'll email you about upcoming shows. No spam.";
+    sheetSub.textContent = sub || t("email.subShort");
     modal.classList.add("show"); modal.setAttribute("aria-hidden","false");
     setTimeout(function(){ emailInput.focus(); }, 60);
     return new Promise(function(resolve){ pendingResolve = resolve; });
@@ -756,9 +764,9 @@
 
   document.getElementById("shareBtn").addEventListener("click", function(){
     var url = ARTIST ? ("https://livez.art/" + ARTIST.handle) : location.href;
-    var title = ARTIST ? (ARTIST.name + " on Livez") : "Livez";
-    if(navigator.share){ navigator.share({title:title, text:"Upcoming shows — follow to never miss one.", url:url}).catch(function(){}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast("Link copied ✓"); }); }
+    var title = ARTIST ? t("profile.shareTitle", {name: ARTIST.name}) : "Livez";
+    if(navigator.share){ navigator.share({title:title, text:t("profile.shareText"), url:url}).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast(t("toast.linkCopied")); }); }
     else { toast(url); }
   });
   // "Create my Livez" navigates to the Studio (href="/studio").
@@ -777,9 +785,9 @@
     var body=document.getElementById("suggestText").value.trim(); if(!body) return;
     var email=document.getElementById("suggestEmail").value.trim()||null;
     sb.rpc("suggest_feature",{p_body:body,p_email:email,p_handle:HANDLE}).then(function(res){
-      if(res.error){ console.error(res.error); toast("Couldn't send — try again"); return; }
+      if(res.error){ console.error(res.error); toast(t("toast.sendFailed")); return; }
       document.getElementById("suggestText").value=""; document.getElementById("suggestEmail").value="";
-      closeSuggest(); toast("Thanks! Suggestion sent 💡");
+      closeSuggest(); toast(t("toast.suggestionSent"));
     });
   });
 
@@ -796,7 +804,7 @@
       e.preventDefault();
       var v = cp.getAttribute("data-copy");
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(v).then(function(){ toast("Location copied ✓"); }).catch(function(){ toast(v); });
+        navigator.clipboard.writeText(v).then(function(){ toast(t("toast.locationCopied")); }).catch(function(){ toast(v); });
       } else { toast(v); }
     }
   });
@@ -818,7 +826,7 @@
     var n = UPCOMING.filter(function(e){ var t=new Date(e.starts_at).getTime(); return t>=now && t<=wk; }).length;
     if(n<=0){ el.style.display="none"; return; }
     el.style.display="";
-    el.innerHTML = '<span class="pulse"></span> '+n+' show'+(n>1?'s':'')+' this week';
+    el.innerHTML = '<span class="pulse"></span> '+esc(t("profile.thisWeek", {n:n}));
   }
 
   // ---------- load from Supabase ----------
@@ -846,7 +854,7 @@
         // any target that reads og:url/canonical instead of the passed URL)
         (function(){
           var profileUrl = "https://livez.art/" + artist.handle;
-          var desc = artist.bio || (artist.name + " — upcoming live shows and tickets on Livez.");
+          var desc = artist.bio || t("profile.metaDesc", {name: artist.name});
           var setMeta = function(sel, val){ var m=document.querySelector(sel); if(m) m.setAttribute("content", val); };
           setMeta('meta[property="og:url"]', profileUrl);
           setMeta('meta[property="og:title"]', artist.name + " — Livez");
@@ -871,24 +879,38 @@
         BASE_FOLLOWERS = (cntRes.data && cntRes.data.followers) || 0;
 
         var evs = (evRes.data||[]).map(function(x){ return x.event; }).filter(Boolean);
-        var norm = evs.map(normalize).sort(function(a,b){ return new Date(a.starts_at)-new Date(b.starts_at); });
-        var now = Date.now();
-        UPCOMING = norm.filter(function(e){ return new Date(e.starts_at).getTime() >= now; });
-        PAST     = norm.filter(function(e){ return new Date(e.starts_at).getTime() <  now; }).reverse();
-
+        RAW_EVS = evs;
+        splitEvents();
         var uc=document.getElementById("upcomingCount");
         if(uc) uc.textContent = UPCOMING.length ? String(UPCOMING.length) : "";
         paintFollow();
-        updateStatusPill();
-        renderFilters();
-        renderUpcoming(currentFilter);
-        renderPast();
+        drawShows();
       })
       .catch(function(err){
         console.error("Livez load error:", err);
-        list.innerHTML = '<div class="empty">Couldn’t load shows right now. Please refresh.</div>';
+        list.innerHTML = '<div class="empty">'+esc(t("profile.loadError"))+'</div>';
       });
   }
+  // dates, labels and chips depend on the language: keep the raw rows and rebuild from them
+  var RAW_EVS = [];
+  function splitEvents(){
+    var norm = RAW_EVS.map(normalize).sort(function(a,b){ return new Date(a.starts_at)-new Date(b.starts_at); });
+    var now = Date.now();
+    UPCOMING = norm.filter(function(e){ return new Date(e.starts_at).getTime() >= now; });
+    PAST     = norm.filter(function(e){ return new Date(e.starts_at).getTime() <  now; }).reverse();
+  }
+  function drawShows(){
+    updateStatusPill();
+    renderFilters();
+    renderUpcoming(currentFilter);
+    renderPast();
+  }
+  document.addEventListener("langchange", function(){
+    if(!ARTIST || !RAW_EVS) return;
+    splitEvents(); drawShows();
+    var m = document.querySelector('meta[name="description"]');
+    if(m && !ARTIST.bio) m.setAttribute("content", t("profile.metaDesc", {name: ARTIST.name}));
+  });
 
   function showLanding(){
     var app=document.querySelector(".app"); if(app) app.style.display="none";

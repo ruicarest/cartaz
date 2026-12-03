@@ -39,21 +39,24 @@
       <span class="brand"><span class="dot"><img src="logo-dark.png" alt="" /></span> Livez</span>
       <span class="muted" style="font-size:13px">· admin</span>
     </div>
-    <h1>Feature suggestions</h1>
-    <div class="sub">Sent from the “Suggest a feature” box across the site. Private — only you can see this.</div>
+    <h1 data-i18n="admin.title">Feature suggestions</h1>
+    <div class="sub" data-i18n="admin.sub">Sent from the “Suggest a feature” box across the site. Private — only you can see this.</div>
 
-    <div id="loading" class="state">Loading…</div>
-    <div id="signedout" class="state" hidden>Sign in first in the <a href="/studio">Studio</a>, then reload this page.</div>
-    <div id="denied" class="state" hidden>This page is only for the Livez admin account.</div>
-    <div id="notready" class="state" hidden>Suggestions reader isn’t enabled yet. Try again shortly.</div>
-    <div id="empty" class="state" hidden>No suggestions yet.</div>
+    <div id="loading" class="state" data-i18n="admin.loading">Loading…</div>
+    <div id="signedout" class="state" hidden data-i18n-html="admin.signedOut">Sign in first in the <a href="/studio">Studio</a>, then reload this page.</div>
+    <div id="denied" class="state" hidden data-i18n="admin.denied">This page is only for the Livez admin account.</div>
+    <div id="notready" class="state" hidden data-i18n="admin.notReady">Suggestions reader isn’t enabled yet. Try again shortly.</div>
+    <div id="empty" class="state" hidden data-i18n="admin.empty">No suggestions yet.</div>
 
     <div id="count" class="count" hidden></div>
     <div id="list"></div>
 
-    <p style="margin-top:22px"><a class="back" href="/studio">← Back to Studio</a></p>
+    <p style="margin-top:22px"><a class="back" href="/studio" data-i18n="admin.back">← Back to Studio</a></p>
   </div>
 
+<script src="/l10n/pt.js"></script>
+<script src="/l10n/en.js"></script>
+<script src="/l10n/l10n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -66,18 +69,21 @@
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function show(id){ var e=$(id); if(e) e.hidden=false; }
   function fmt(iso){
-    try{ return new Date(iso).toLocaleString("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+    try{ return new Date(iso).toLocaleString(l10nLocale(),{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
     catch(e){ return String(iso||"").slice(0,16); }
   }
 
+  var ROWS = null;
+  document.title = t("admin.docTitle");
+  document.addEventListener("langchange", function(){ document.title = t("admin.docTitle"); if(ROWS && ROWS.length) render(ROWS); });
   function render(rows){
     $("loading").hidden = true;
     if(!rows.length){ show("empty"); return; }
-    $("count").textContent = rows.length + (rows.length===1?" suggestion":" suggestions");
+    $("count").textContent = t("admin.count", {n: rows.length});
     $("count").hidden = false;
     $("list").innerHTML = rows.map(function(r){
-      var who = r.handle ? '<a href="https://livez.art/'+esc(r.handle)+'" target="_blank" rel="noopener">livez.art/'+esc(r.handle)+'</a>' : '<span class="pill">anonymous</span>';
-      var mail = r.email ? '<a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>' : '<span class="pill">no email</span>';
+      var who = r.handle ? '<a href="https://livez.art/'+esc(r.handle)+'" target="_blank" rel="noopener">livez.art/'+esc(r.handle)+'</a>' : '<span class="pill">'+esc(t("admin.anonymous"))+'</span>';
+      var mail = r.email ? '<a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a>' : '<span class="pill">'+esc(t("admin.noEmail"))+'</span>';
       return '<div class="card">'+
         '<div class="head"><span>'+esc(fmt(r.created_at))+'</span><span>·</span>'+who+'<span>·</span>'+mail+'</div>'+
         '<div class="body">'+esc(r.body)+'</div>'+
@@ -95,7 +101,8 @@
         show(m.indexOf("not authorized") >= 0 ? "denied" : "notready");
         return;
       }
-      render(res.data || []);
+      ROWS = res.data || [];
+      render(ROWS);
     });
   });
 })();

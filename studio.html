@@ -156,6 +156,12 @@
   .center{text-align:center;color:var(--muted-2);padding:26px 0;font-size:14px}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--text);color:#141414;font-weight:600;font-size:13px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .fine{text-align:center;color:var(--muted-2);font-size:12px;margin-top:14px}
+  .fine a{color:var(--muted)}
+  .lang-switch{text-align:center;color:var(--muted-2);font-size:12px;margin-top:32px}
+  .lang-switch button{background:none;border:none;font:inherit;color:var(--muted);cursor:pointer;padding:2px 3px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button[aria-pressed="true"]{color:var(--text);font-weight:700}
 </style>
 </head>
 <body>
@@ -163,37 +169,37 @@
   <div class="top">
     <div class="brand"><span class="dot"><img src="logo-dark.png" alt="" /></span> Livez <small>Studio</small></div>
     <div class="topnav">
-      <a class="agenda-link" href="/eventos/" title="Todos os eventos do Porto">📍 Agenda Porto</a>
+      <a class="agenda-link" href="/eventos/" title="Todos os eventos do Porto" data-i18n-attr="title=studio.agendaTitle">📍 Agenda Porto</a>
       <div class="who" id="who"></div>
     </div>
   </div>
 
   <!-- AUTH -->
   <section id="authView" class="hidden">
-    <h1 id="authTitle">Sign in to your Studio</h1>
-    <p class="sub" id="authSub">Manage your shows and let fans follow you.</p>
+    <h1 id="authTitle"></h1>
+    <p class="sub" id="authSub" data-i18n="studio.auth.sub">Manage your shows and let fans follow you.</p>
     <div class="card">
       <button class="btn btn-google" id="googleBtn" type="button">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
-        <span>Continue with Google</span>
+        <span data-i18n="studio.auth.google">Continue with Google</span>
       </button>
-      <div class="divider">or with email</div>
+      <div class="divider" data-i18n="studio.auth.orEmail">or with email</div>
       <form id="authForm">
-        <label for="authEmail">Email</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="you@email.com" required />
-        <label for="authPass">Password</label>
+        <label for="authEmail" data-i18n="studio.auth.email">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@email.com" data-i18n-attr="placeholder=studio.auth.emailPlaceholder" required />
+        <label for="authPass" data-i18n="studio.auth.password">Password</label>
         <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
         <div style="height:14px"></div>
-        <button class="btn btn-primary" type="submit" id="authBtn"><span>Sign in</span></button>
+        <button class="btn btn-primary" type="submit" id="authBtn"><span></span></button>
         <div class="msg" id="authMsg"></div>
         <div id="cf-turnstile"></div>
       </form>
       <div class="toggle">
-        <span id="toggleTxt">New here?</span>
-        <button class="link" id="toggleBtn" type="button">Create an account</button>
+        <span id="toggleTxt"></span>
+        <button class="link" id="toggleBtn" type="button"></button>
       </div>
     </div>
-    <p style="text-align:center;color:var(--muted-2);font-size:12px;margin-top:14px">Protected by Cloudflare Turnstile. By continuing you agree to our <a href="privacy.html" style="color:var(--muted)">Privacy Policy</a>.</p>
+    <p class="fine" data-i18n-html="studio.auth.finePrint">Protected by Cloudflare Turnstile. By continuing you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
   </section>
 
   <!-- APP -->
@@ -201,45 +207,45 @@
 
     <!-- profile create -->
     <div id="profileCreate" class="hidden">
-      <h1>Create your artist page</h1>
-      <p class="sub">This is what fans see at livez.art/&lt;your handle&gt;.</p>
+      <h1 data-i18n="studio.create.title">Create your artist page</h1>
+      <p class="sub" data-i18n="studio.create.sub">This is what fans see at livez.art/&lt;your handle&gt;.</p>
       <div class="card">
         <form id="profileForm">
-          <label for="pName">Stage name</label>
-          <input id="pName" type="text" placeholder="e.g. Miguel Tavares" required />
-          <label for="pHandle">Handle</label>
+          <label for="pName" data-i18n="studio.profile.stageName">Stage name</label>
+          <input id="pName" type="text" placeholder="e.g. Miguel Tavares" data-i18n-attr="placeholder=studio.profile.stageNamePlaceholder" required />
+          <label for="pHandle" data-i18n="studio.profile.handle">Handle</label>
           <input id="pHandle" type="text" placeholder="migueltavares" pattern="[a-z0-9._-]+" required />
-          <label for="pCity">City</label>
-          <input id="pCity" type="text" placeholder="Lisbon" />
-          <label for="pBio">Bio</label>
-          <textarea id="pBio" placeholder="One line about you and your shows."></textarea>
-          <label>Profile photo (optional)</label>
-          <label class="pic" id="pPic" style="margin-top:4px" title="Choose a photo">
+          <label for="pCity" data-i18n="studio.profile.city">City</label>
+          <input id="pCity" type="text" placeholder="Lisbon" data-i18n-attr="placeholder=studio.profile.cityPlaceholder" />
+          <label for="pBio" data-i18n="studio.profile.bio">Bio</label>
+          <textarea id="pBio" placeholder="One line about you and your shows." data-i18n-attr="placeholder=studio.profile.bioPlaceholder"></textarea>
+          <label data-i18n="studio.profile.photoOptional">Profile photo (optional)</label>
+          <label class="pic" id="pPic" style="margin-top:4px" title="Choose a photo" data-i18n-attr="title=studio.profile.choosePhoto">
             <span id="pPicInner">＋</span><span class="cam">✎</span>
             <input type="file" id="pAvatarFile" accept="image/*" class="sr-file" />
           </label>
-          <label>What do you do?</label>
+          <label data-i18n="studio.profile.whatDoYouDo">What do you do?</label>
           <div class="checks">
-            <label><input type="checkbox" id="pFstandup" checked /> 🎤 Standup</label>
-            <label><input type="checkbox" id="pFtheatre" /> 🎬 Theatre</label>
-            <label><input type="checkbox" id="pFmusic" /> 🎵 Music</label>
+            <label><input type="checkbox" id="pFstandup" checked /> 🎤 <span data-i18n="studio.facet.standup">Standup</span></label>
+            <label><input type="checkbox" id="pFtheatre" /> 🎬 <span data-i18n="studio.facet.theatre">Theatre</span></label>
+            <label><input type="checkbox" id="pFmusic" /> 🎵 <span data-i18n="studio.facet.music">Music</span></label>
           </div>
           <div class="emoji-palette" id="pPalette"></div>
           <div class="facet-add-row">
-            <input id="pCustomLabel" placeholder="Add your own — e.g. Improv" autocomplete="off" />
-            <button type="button" class="btn btn-ghost btn-sm" id="pCustomAdd">Add</button>
+            <input id="pCustomLabel" placeholder="Add your own — e.g. Improv" data-i18n-attr="placeholder=studio.profile.customPlaceholder" autocomplete="off" />
+            <button type="button" class="btn btn-ghost btn-sm" id="pCustomAdd" data-i18n="studio.add">Add</button>
           </div>
           <div class="co-list" id="pCustomChips"></div>
-          <label>Links <span style="color:var(--muted-2);font-weight:400">— profile URL or @handle (optional)</span></label>
+          <label><span data-i18n="studio.profile.links">Links</span> <span style="color:var(--muted-2);font-weight:400" data-i18n="studio.profile.linksHintOptional">— profile URL or @handle (optional)</span></label>
           <div class="links-grid">
             <input id="pInstagram" placeholder="Instagram" autocomplete="off" />
             <input id="pTiktok" placeholder="TikTok" autocomplete="off" />
             <input id="pYoutube" placeholder="YouTube" autocomplete="off" />
             <input id="pLinkedin" placeholder="LinkedIn" autocomplete="off" />
-            <input id="pWebsite" placeholder="Website" autocomplete="off" />
+            <input id="pWebsite" placeholder="Website" data-i18n-attr="placeholder=studio.profile.website" autocomplete="off" />
           </div>
           <div style="height:16px"></div>
-          <button class="btn btn-primary" type="submit"><span>Create my page</span></button>
+          <button class="btn btn-primary" type="submit"><span data-i18n="studio.create.submit">Create my page</span></button>
           <div class="msg" id="profileMsg"></div>
         </form>
       </div>
@@ -248,7 +254,7 @@
     <!-- dashboard -->
     <div id="dashboard" class="hidden">
       <div class="dash-head">
-        <label class="pic" id="dashPic" title="Change photo">
+        <label class="pic" id="dashPic" title="Change photo" data-i18n-attr="title=studio.dash.changePhoto">
           <span id="dashPicInner"></span><span class="cam">✎</span>
           <input type="file" id="dashAvatarFile" accept="image/*" class="sr-file" />
         </label>
@@ -256,70 +262,72 @@
           <h1 id="dashName">&nbsp;</h1>
           <div class="dash-sub" id="dashFollowers"></div>
         </div>
-        <button class="btn btn-ghost btn-sm" id="editProfileBtn" style="margin-left:auto">✎ Edit profile</button>
+        <button class="btn btn-ghost btn-sm" id="editProfileBtn" style="margin-left:auto" data-i18n="studio.dash.editProfile">✎ Edit profile</button>
       </div>
       <div class="sharebox">
-        <div class="share-label">Your public link — share it anywhere</div>
+        <div class="share-label" data-i18n="studio.dash.shareLabel">Your public link — share it anywhere</div>
         <div class="share-row">
-          <input id="publicUrl" readonly aria-label="Your public link" />
-          <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy</button>
-          <a class="btn btn-ghost btn-sm" id="publicLink" target="_blank" rel="noopener">Open</a>
+          <input id="publicUrl" readonly aria-label="Your public link" data-i18n-attr="aria-label=studio.dash.publicLink" />
+          <button class="btn btn-ghost btn-sm" id="copyBtn" type="button" data-i18n="studio.dash.copy">Copy</button>
+          <a class="btn btn-ghost btn-sm" id="publicLink" target="_blank" rel="noopener" data-i18n="studio.dash.open">Open</a>
         </div>
         <button class="btn btn-ghost" id="storyBtn" type="button" style="width:100%;margin-top:10px">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
-          Share to Instagram Story
+          <span data-i18n="studio.dash.story">Share to Instagram Story</span>
         </button>
       </div>
 
       <div id="invitesWrap" hidden>
-        <h2>Invitations</h2>
+        <h2 data-i18n="studio.dash.invitations">Invitations</h2>
         <div id="inviteList"></div>
       </div>
 
-      <h2>Your shows <button class="btn btn-ghost btn-sm" id="newBtn">+ New show</button></h2>
-      <div id="eventList"><div class="center">Loading…</div></div>
+      <h2><span data-i18n="studio.dash.yourShows">Your shows</span> <button class="btn btn-ghost btn-sm" id="newBtn" data-i18n="studio.dash.newShow">+ New show</button></h2>
+      <div id="eventList"><div class="center" data-i18n="studio.loading">Loading…</div></div>
     </div>
 
   </section>
+
+  <p class="lang-switch" data-lang-switch role="group" aria-label="Idioma" data-i18n-attr="aria-label=studio.lang.label"><button type="button" data-lang="pt" lang="pt">Português</button> · <button type="button" data-lang="en" lang="en">English</button></p>
 </div>
 
 <!-- edit profile sheet -->
 <div class="modal hidden" id="profileModal" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px">
   <div class="card" style="max-width:520px;width:100%">
-    <h2 style="margin:0 0 12px">Edit profile</h2>
+    <h2 style="margin:0 0 12px" data-i18n="studio.edit.title">Edit profile</h2>
     <form id="editProfileForm">
-      <label for="eName">Stage name</label>
+      <label for="eName" data-i18n="studio.profile.stageName">Stage name</label>
       <input id="eName" type="text" required />
-      <label for="eHandle">Handle <span style="color:var(--muted-2);font-weight:400">— changes your public link</span></label>
+      <label for="eHandle"><span data-i18n="studio.profile.handle">Handle</span> <span style="color:var(--muted-2);font-weight:400" data-i18n="studio.profile.handleHint">— changes your public link</span></label>
       <input id="eHandle" type="text" pattern="[a-z0-9._-]+" required />
-      <label for="eCity">City</label>
+      <label for="eCity" data-i18n="studio.profile.city">City</label>
       <input id="eCity" type="text" />
-      <label for="eBio">Bio</label>
+      <label for="eBio" data-i18n="studio.profile.bio">Bio</label>
       <textarea id="eBio"></textarea>
-      <label>What do you do?</label>
+      <label data-i18n="studio.profile.whatDoYouDo">What do you do?</label>
       <div class="checks">
-        <label><input type="checkbox" id="eFstandup" /> 🎤 Standup</label>
-        <label><input type="checkbox" id="eFtheatre" /> 🎬 Theatre</label>
-        <label><input type="checkbox" id="eFmusic" /> 🎵 Music</label>
+        <label><input type="checkbox" id="eFstandup" /> 🎤 <span data-i18n="studio.facet.standup">Standup</span></label>
+        <label><input type="checkbox" id="eFtheatre" /> 🎬 <span data-i18n="studio.facet.theatre">Theatre</span></label>
+        <label><input type="checkbox" id="eFmusic" /> 🎵 <span data-i18n="studio.facet.music">Music</span></label>
       </div>
       <div class="emoji-palette" id="ePalette"></div>
       <div class="facet-add-row">
-        <input id="eCustomLabel" placeholder="Add your own — e.g. Improv" autocomplete="off" />
-        <button type="button" class="btn btn-ghost btn-sm" id="eCustomAdd">Add</button>
+        <input id="eCustomLabel" placeholder="Add your own — e.g. Improv" data-i18n-attr="placeholder=studio.profile.customPlaceholder" autocomplete="off" />
+        <button type="button" class="btn btn-ghost btn-sm" id="eCustomAdd" data-i18n="studio.add">Add</button>
       </div>
       <div class="co-list" id="eCustomChips"></div>
-      <label>Links <span style="color:var(--muted-2);font-weight:400">— profile URL or @handle</span></label>
+      <label><span data-i18n="studio.profile.links">Links</span> <span style="color:var(--muted-2);font-weight:400" data-i18n="studio.profile.linksHint">— profile URL or @handle</span></label>
       <div class="links-grid">
         <input id="eInstagram" placeholder="Instagram" autocomplete="off" />
         <input id="eTiktok" placeholder="TikTok" autocomplete="off" />
         <input id="eYoutube" placeholder="YouTube" autocomplete="off" />
         <input id="eLinkedin" placeholder="LinkedIn" autocomplete="off" />
-        <input id="eWebsite" placeholder="Website" autocomplete="off" />
+        <input id="eWebsite" placeholder="Website" data-i18n-attr="placeholder=studio.profile.website" autocomplete="off" />
       </div>
       <div style="height:16px"></div>
       <div class="row">
-        <button class="btn btn-ghost" type="button" id="editProfileCancel"><span>Cancel</span></button>
-        <button class="btn btn-primary" type="submit"><span>Save profile</span></button>
+        <button class="btn btn-ghost" type="button" id="editProfileCancel"><span data-i18n="studio.cancel">Cancel</span></button>
+        <button class="btn btn-primary" type="submit"><span data-i18n="studio.edit.save">Save profile</span></button>
       </div>
       <div class="msg" id="editProfileMsg"></div>
     </form>
@@ -329,16 +337,16 @@
 <!-- circular photo cropper -->
 <div class="modal hidden" id="cropModal" style="position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px 12px">
   <div class="card" style="max-width:340px;width:100%">
-    <h2 style="margin:0 0 3px">Adjust your photo</h2>
-    <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Drag to reposition · slide to zoom</p>
+    <h2 style="margin:0 0 3px" data-i18n="studio.crop.title">Adjust your photo</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 14px" data-i18n="studio.crop.hint">Drag to reposition · slide to zoom</p>
     <div id="cropView" style="position:relative;width:260px;height:260px;max-width:100%;margin:0 auto;overflow:hidden;border-radius:14px;background:#000;touch-action:none;cursor:grab">
       <img id="cropImg" alt="" style="position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none;-webkit-user-drag:none;user-select:none" />
       <div style="position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.35);outline-offset:-1px"></div>
     </div>
-    <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom" style="width:100%;margin:16px 0 2px" />
+    <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom" data-i18n-attr="aria-label=studio.crop.zoom" style="width:100%;margin:16px 0 2px" />
     <div class="row" style="margin-top:12px">
-      <button type="button" class="btn btn-ghost" id="cropCancel">Cancel</button>
-      <button type="button" class="btn btn-primary" id="cropSave"><span>Save photo</span></button>
+      <button type="button" class="btn btn-ghost" id="cropCancel" data-i18n="studio.cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="cropSave"><span data-i18n="studio.crop.save">Save photo</span></button>
     </div>
   </div>
 </div>
@@ -346,72 +354,73 @@
 <!-- event editor sheet -->
 <div class="modal hidden" id="evModal" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px">
   <div class="card" style="max-width:520px;width:100%">
-    <h2 style="margin:0 0 12px" id="evModalTitle">New show</h2>
+    <h2 style="margin:0 0 12px" id="evModalTitle"></h2>
     <form id="evForm">
-      <label for="fTitle">Title</label>
-      <input id="fTitle" type="text" required placeholder="Open Mic Comedy Night" />
+      <label for="fTitle" data-i18n="studio.ev.title">Title</label>
+      <input id="fTitle" type="text" required placeholder="Open Mic Comedy Night" data-i18n-attr="placeholder=studio.ev.titlePlaceholder" />
       <div class="row">
         <div>
-          <label for="fKind">Type</label>
+          <label for="fKind" data-i18n="studio.ev.type">Type</label>
           <select id="fKind">
-            <option value="standup">Standup</option>
-            <option value="improv">Improv</option>
-            <option value="theatre">Theatre</option>
-            <option value="music">Music</option>
-            <option value="other">Other</option>
+            <option value="standup" data-i18n="studio.kind.standup">Standup</option>
+            <option value="improv" data-i18n="studio.kind.improv">Improv</option>
+            <option value="theatre" data-i18n="studio.kind.theatre">Theatre</option>
+            <option value="music" data-i18n="studio.kind.music">Music</option>
+            <option value="other" data-i18n="studio.kind.other">Other</option>
           </select>
         </div>
         <div>
-          <label for="fStatus">Tickets</label>
+          <label for="fStatus" data-i18n="studio.ev.tickets">Tickets</label>
           <select id="fStatus">
-            <option value="live">On sale</option>
-            <option value="soon">Coming soon</option>
-            <option value="sold">Sold out</option>
-            <option value="free">Free entry</option>
+            <option value="live" data-i18n="studio.status.live">On sale</option>
+            <option value="soon" data-i18n="studio.status.soon">Coming soon</option>
+            <option value="sold" data-i18n="studio.status.sold">Sold out</option>
+            <option value="free" data-i18n="studio.status.free">Free entry</option>
           </select>
         </div>
       </div>
       <div class="row">
-        <div class="venue-field"><label for="fVenue">Venue</label><input id="fVenue" type="text" placeholder="Search a venue…" autocomplete="off" /><div id="venueResults" class="co-results" hidden></div></div>
-        <div><label for="fCity">City</label><input id="fCity" type="text" placeholder="Lisbon" /></div>
+        <div class="venue-field"><label for="fVenue" data-i18n="studio.ev.venue">Venue</label><input id="fVenue" type="text" placeholder="Search a venue…" data-i18n-attr="placeholder=studio.ev.venuePlaceholder" autocomplete="off" /><div id="venueResults" class="co-results" hidden></div></div>
+        <div><label for="fCity" data-i18n="studio.profile.city">City</label><input id="fCity" type="text" placeholder="Lisbon" data-i18n-attr="placeholder=studio.profile.cityPlaceholder" /></div>
       </div>
       <div class="row">
-        <div><label for="fDate">Date</label><input id="fDate" type="date" required /></div>
-        <div><label for="fTime">Time</label><input id="fTime" type="time" required /></div>
+        <div><label for="fDate" data-i18n="studio.ev.date">Date</label><input id="fDate" type="date" required /></div>
+        <div><label for="fTime" data-i18n="studio.ev.time">Time</label><input id="fTime" type="time" required /></div>
       </div>
       <div class="row">
-        <div><label for="fPrice">Price (€)</label><input id="fPrice" type="number" min="0" step="0.5" placeholder="8" /></div>
+        <div><label for="fPrice" data-i18n="studio.ev.price">Price (€)</label><input id="fPrice" type="number" min="0" step="0.5" placeholder="8" /></div>
         <div></div>
       </div>
-      <label for="fUrl">Ticket link</label>
+      <label for="fUrl" data-i18n="studio.ev.ticketLink">Ticket link</label>
       <input id="fUrl" type="url" placeholder="https://…" />
-      <label for="fBooking">…or a booking note <span style="color:var(--muted-2);font-weight:400">— if there's no ticket link</span></label>
-      <input id="fBooking" type="text" placeholder="e.g. Book with me · At the door" />
-      <label>Poster / image (optional)</label>
+      <label for="fBooking"><span data-i18n="studio.ev.booking">…or a booking note</span> <span style="color:var(--muted-2);font-weight:400" data-i18n="studio.ev.bookingHint">— if there's no ticket link</span></label>
+      <input id="fBooking" type="text" placeholder="e.g. Book with me · At the door" data-i18n-attr="placeholder=studio.ev.bookingPlaceholder" />
+      <label data-i18n="studio.ev.poster">Poster / image (optional)</label>
       <div class="poster-row">
         <span class="poster-thumb" id="evPosterThumb"><img id="evPosterImg" alt="" /></span>
-        <label class="btn btn-ghost btn-sm" style="cursor:pointer">Choose image<input type="file" id="fPosterFile" accept="image/*" class="sr-file" /></label>
-        <button type="button" class="btn btn-ghost btn-sm" id="evPosterClear" hidden>Remove</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer"><span data-i18n="studio.ev.chooseImage">Choose image</span><input type="file" id="fPosterFile" accept="image/*" class="sr-file" /></label>
+        <button type="button" class="btn btn-ghost btn-sm" id="evPosterClear" hidden data-i18n="studio.remove">Remove</button>
       </div>
-      <label for="fCoHandle">Co-artists <span style="color:var(--muted-2);font-weight:400">— the show appears on their page too</span></label>
+      <label for="fCoHandle"><span data-i18n="studio.ev.coArtists">Co-artists</span> <span style="color:var(--muted-2);font-weight:400" data-i18n="studio.ev.coHint">— the show appears on their page too</span></label>
       <div class="co-search">
-        <input id="fCoHandle" type="text" placeholder="search by name or handle" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+        <input id="fCoHandle" type="text" placeholder="search by name or handle" data-i18n-attr="placeholder=studio.ev.coPlaceholder" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
         <div id="coResults" class="co-results" hidden></div>
       </div>
       <div id="coList" class="co-list"></div>
       <div style="height:16px"></div>
       <div class="row">
-        <button class="btn btn-ghost" type="button" id="evCancel"><span>Cancel</span></button>
-        <button class="btn btn-primary" type="submit" id="evSave"><span>Save show</span></button>
+        <button class="btn btn-ghost" type="button" id="evCancel"><span data-i18n="studio.cancel">Cancel</span></button>
+        <button class="btn btn-primary" type="submit" id="evSave"><span data-i18n="studio.ev.save">Save show</span></button>
       </div>
       <div class="msg" id="evMsg"></div>
     </form>
   </div>
 </div>
 
-<div class="toast" id="toast"><span id="toastMsg">Done</span></div>
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/l10n/pt.js"></script><script src="/l10n/en.js"></script><script src="/l10n/studio.pt.js"></script><script src="/l10n/studio.en.js"></script><script src="/l10n/l10n.js"></script>
 <script>
 (function(){
   "use strict";
@@ -432,8 +441,8 @@
   // ---------- images: downscale in-browser, then upload (keeps storage tiny) ----------
   function resizeImage(file, maxDim, quality){
     return new Promise(function(resolve, reject){
-      if(!/^image\//.test(file.type)){ reject(new Error("Please choose an image file.")); return; }
-      if(file.size > 10*1024*1024){ reject(new Error("That image is too big (max 10MB).")); return; }
+      if(!/^image\//.test(file.type)){ reject(new Error(t("studio.img.notImage"))); return; }
+      if(file.size > 10*1024*1024){ reject(new Error(t("studio.img.tooBig"))); return; }
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function(){
@@ -442,9 +451,9 @@
         var cw = Math.round(img.width*scale), ch = Math.round(img.height*scale);
         var c = document.createElement("canvas"); c.width=cw; c.height=ch;
         c.getContext("2d").drawImage(img, 0, 0, cw, ch);
-        c.toBlob(function(b){ b ? resolve(b) : reject(new Error("Could not process image.")); }, "image/jpeg", quality||0.85);
+        c.toBlob(function(b){ b ? resolve(b) : reject(new Error(t("studio.img.processFailed"))); }, "image/jpeg", quality||0.85);
       };
-      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("Could not read that image.")); };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error(t("studio.img.readFailed"))); };
       img.src = url;
     });
   }
@@ -477,7 +486,7 @@
   }
   function renderFacetChips(pre){
     var el=$(pre+"CustomChips");
-    el.innerHTML=facetCustom[pre].map(function(f,i){ return '<span class="co-chip">'+f.icon+" "+esc(f.label)+'<button type="button" data-rmf="'+i+'" aria-label="Remove">✕</button></span>'; }).join("");
+    el.innerHTML=facetCustom[pre].map(function(f,i){ return '<span class="co-chip">'+f.icon+" "+esc(f.label)+'<button type="button" data-rmf="'+i+'" aria-label="'+esc(t("studio.remove"))+'">✕</button></span>'; }).join("");
     Array.prototype.forEach.call(el.querySelectorAll("[data-rmf]"), function(b){ b.onclick=function(){ facetCustom[pre].splice(parseInt(b.getAttribute("data-rmf"),10),1); renderFacetChips(pre); }; });
   }
   function addFacet(pre){
@@ -511,12 +520,15 @@
 
   // ---------- auth ----------
   var mode="signin";
-  function paintAuthMode(){
-    $("authTitle").textContent = mode==="signin" ? "Sign in to your Studio" : "Create your Studio account";
-    $("authBtn").querySelector("span").textContent = mode==="signin" ? "Sign in" : "Create account";
+  function paintAuthLabels(){
+    $("authTitle").textContent = t(mode==="signin" ? "studio.auth.signInTitle" : "studio.auth.signUpTitle");
+    $("authBtn").querySelector("span").textContent = t(mode==="signin" ? "studio.auth.signIn" : "studio.auth.signUp");
     $("authPass").autocomplete = mode==="signin" ? "current-password" : "new-password";
-    $("toggleTxt").textContent = mode==="signin" ? "New here?" : "Already have an account?";
-    $("toggleBtn").textContent = mode==="signin" ? "Create an account" : "Sign in";
+    $("toggleTxt").textContent = t(mode==="signin" ? "studio.auth.newHere" : "studio.auth.haveAccount");
+    $("toggleBtn").textContent = t(mode==="signin" ? "studio.auth.createAccount" : "studio.auth.signIn");
+  }
+  function paintAuthMode(){
+    paintAuthLabels();
     msg($("authMsg"),"");
   }
   $("toggleBtn").addEventListener("click", function(){ mode = mode==="signin"?"signup":"signin"; paintAuthMode(); });
@@ -550,14 +562,14 @@
     var email=$("authEmail").value.trim(), pass=$("authPass").value;
     var btn=$("authBtn"); btn.disabled=true;
     getCaptchaToken().then(function(token){
-      if(!token){ btn.disabled=false; msg($("authMsg"),"Couldn't verify you're human — please try again.","err"); return; }
+      if(!token){ btn.disabled=false; msg($("authMsg"),t("studio.auth.captchaFailed"),"err"); return; }
       var op = mode==="signin"
         ? sb.auth.signInWithPassword({email:email,password:pass,options:{captchaToken:token}})
         : sb.auth.signUp({email:email,password:pass,options:{captchaToken:token,emailRedirectTo:location.origin+"/studio"}});
       op.then(function(res){
         btn.disabled=false;
         if(res.error){ msg($("authMsg"),res.error.message,"err"); return; }
-        if(!res.data.session){ msg($("authMsg"),"Check your email to confirm your account, then sign in.","ok"); mode="signin"; paintAuthMode(); return; }
+        if(!res.data.session){ msg($("authMsg"),t("studio.auth.checkEmail"),"ok"); mode="signin"; paintAuthMode(); return; }
         // session present → onAuthStateChange boots us in
       });
     });
@@ -566,8 +578,8 @@
   $("who").innerHTML = "";
   function renderWho(){
     if(STATE.user){
-      $("who").innerHTML = '<span>'+STATE.user.email+'</span>';
-      var b=document.createElement("button"); b.className="link"; b.textContent="Sign out";
+      $("who").innerHTML = '<span>'+esc(STATE.user.email)+'</span>';
+      var b=document.createElement("button"); b.className="link"; b.textContent=t("studio.auth.signOut");
       b.onclick=function(){ sb.auth.signOut().then(function(){ location.reload(); }); };
       $("who").appendChild(b);
     } else { $("who").innerHTML=""; }
@@ -578,7 +590,7 @@
     STATE.user = user; renderWho();
     hide($("authView")); show($("appView"));
     sb.from("artists").select("*").eq("owner_id", user.id).maybeSingle().then(function(res){
-      if(res.error){ toast("Couldn't load your profile"); console.error(res.error); return; }
+      if(res.error){ toast(t("studio.toast.profileLoadFailed")); console.error(res.error); return; }
       if(!res.data){ hide($("dashboard")); show($("profileCreate")); return; }
       STATE.artist = res.data;
       show($("dashboard")); hide($("profileCreate"));
@@ -588,13 +600,20 @@
       $("publicUrl").value = pubUrl;
       renderDashAvatar();
       sb.from("artist_stats").select("followers").eq("artist_id", res.data.id).maybeSingle().then(function(fr){
-        var n=(fr.data && fr.data.followers) || 0, el=$("dashFollowers");
-        if(el) el.innerHTML = '<b>'+n+'</b> follower'+(n===1?'':'s')+' <span class="lock">· only you can see this</span>';
+        STATE.followers = (fr.data && fr.data.followers) || 0;
+        renderFollowers();
       });
       loadEvents();
       loadInvites();
       loadCollaborators();
     });
+  }
+  function renderFollowers(){
+    var el=$("dashFollowers"), n=STATE.followers;
+    if(!el || n==null) return;
+    // the copy holds <b> markup; {count} is a formatted number, safe as markup
+    el.innerHTML = t("studio.dash.followers", {n:n, count:Number(n).toLocaleString(l10nLocale())}) +
+      ' <span class="lock">'+esc(t("studio.dash.onlyYou"))+'</span>';
   }
   function renderDashAvatar(){
     var el=$("dashPicInner"); if(!el) return;
@@ -617,8 +636,8 @@
   }
   function openCropper(file){
     return new Promise(function(resolve, reject){
-      if(!/^image\//.test(file.type)){ reject(new Error("Please choose an image file.")); return; }
-      if(file.size > 10*1024*1024){ reject(new Error("That image is too big (max 10MB).")); return; }
+      if(!/^image\//.test(file.type)){ reject(new Error(t("studio.img.notImage"))); return; }
+      if(file.size > 10*1024*1024){ reject(new Error(t("studio.img.tooBig"))); return; }
       var url=URL.createObjectURL(file); var im=new Image();
       im.onload=function(){
         cropImg.src=url;
@@ -629,7 +648,7 @@
         cropState.ty=(CROP_VIEW - im.naturalHeight*base)/2;
         cropApply(); cropResolve=resolve; show(cropModal);
       };
-      im.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("Could not read that image.")); };
+      im.onerror=function(){ URL.revokeObjectURL(url); reject(new Error(t("studio.img.readFailed"))); };
       im.src=url;
     });
   }
@@ -670,9 +689,9 @@
         return sb.from("artists").update({avatar_url:url}).eq("id", STATE.artist.id);
       }).then(function(r){
         if(r && r.error) throw r.error;
-        STATE.artist.avatar_url = newUrl; renderDashAvatar(); toast("Photo updated ✓");
-      }).catch(function(err){ toast((err&&err.message)||"Upload failed"); }).then(function(){ pic.classList.remove("uploading"); });
-    }).catch(function(err){ toast((err&&err.message)||"Couldn't read image"); });
+        STATE.artist.avatar_url = newUrl; renderDashAvatar(); toast(t("studio.toast.photoUpdated"));
+      }).catch(function(err){ toast((err&&err.message)||t("studio.img.uploadFailed")); }).then(function(){ pic.classList.remove("uploading"); });
+    }).catch(function(err){ toast((err&&err.message)||t("studio.img.readFailedShort")); });
   });
 
   // ---------- share to Instagram story (artist-only, from the dashboard) ----------
@@ -693,7 +712,7 @@
       var lw=chip*0.6, lh=lw*(logo.height/logo.width); g.drawImage(logo, startX+(chip-lw)/2, chipY+(chip-lh)/2, lw, lh);
       g.textAlign="left"; g.textBaseline="middle"; g.fillStyle="#f5f3ef"; g.fillText(word, startX+chip+gap, chipY+chip/2); g.textBaseline="alphabetic";
       g.textAlign="center"; g.fillStyle="#f5f3ef"; g.font="800 88px "+SANS; g.fillText(clip(g,name,980), W/2, 400);
-      g.textAlign="left"; g.fillStyle="#ffc24b"; g.font="700 38px "+SANS; g.fillText("UPCOMING SHOWS", 90, 520);
+      g.textAlign="left"; g.fillStyle="#ffc24b"; g.font="700 38px "+SANS; g.fillText(t("studio.story.upcoming"), 90, 520);
       var y=580;
       ups.slice(0,6).forEach(function(e){
         g.fillStyle="#16161d"; roundRect(g,90,y,160,140,22); g.fill();
@@ -703,14 +722,14 @@
         g.fillStyle="#9c99a6"; g.font="400 34px "+SANS; g.fillText(clip(g,e.venue,730), 285, y+114);
         y += 196;
       });
-      if(!ups.length){ g.textAlign="center"; g.fillStyle="#9c99a6"; g.font="400 44px "+SANS; g.fillText("New dates coming soon.", W/2, y+40); }
+      if(!ups.length){ g.textAlign="center"; g.fillStyle="#9c99a6"; g.font="400 44px "+SANS; g.fillText(t("studio.story.empty"), W/2, y+40); }
       g.textAlign="center"; g.fillStyle="#9c99a6"; g.font="600 40px "+SANS; g.fillText("livez.art/"+handle, W/2, H-100);
       return new Promise(function(res){ c.toBlob(function(b){ res(b); }, "image/png"); });
     });
   }
   $("storyBtn").addEventListener("click", function(){
-    if(!STATE.artist){ toast("Still loading…"); return; }
-    toast("Building your story…");
+    if(!STATE.artist){ toast(t("studio.story.stillLoading")); return; }
+    toast(t("studio.story.building"));
     sb.from("event_artists").select("event:events(title,starts_at,venue,city)").eq("artist_id", STATE.artist.id).eq("status","accepted")
       .then(function(res){
         if(res.error) throw res.error;
@@ -724,13 +743,13 @@
       }).then(function(blob){
         var file=new File([blob], "livez-"+STATE.artist.handle+".png", {type:"image/png"});
         if(navigator.canShare && navigator.canShare({files:[file]})){
-          navigator.share({files:[file], title:STATE.artist.name+" · Livez", text:"Upcoming shows"}).catch(function(){});
+          navigator.share({files:[file], title:STATE.artist.name+" · Livez", text:t("studio.story.shareText")}).catch(function(){});
         } else {
           var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file.name; a.click();
           setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
-          toast("Story image saved — post it to your IG story 📸");
+          toast(t("studio.story.saved"));
         }
-      }).catch(function(err){ console.error("story", err); toast("Couldn't build the story image"); });
+      }).catch(function(err){ console.error("story", err); toast(t("studio.story.failed")); });
   });
 
   // ---------- profile create ----------
@@ -742,9 +761,9 @@
       var pic=$("pPic"); pic.classList.add("uploading"); msg($("profileMsg"),"");
       uploadImage("avatars", blob).then(function(url){
         pAvatarUrl=url; $("pPicInner").innerHTML='<img src="'+esc(url)+'" alt="">';
-      }).catch(function(err){ msg($("profileMsg"), (err&&err.message)||"Upload failed","err"); })
+      }).catch(function(err){ msg($("profileMsg"), (err&&err.message)||t("studio.img.uploadFailed"),"err"); })
         .then(function(){ pic.classList.remove("uploading"); });
-    }).catch(function(err){ msg($("profileMsg"), (err&&err.message)||"Couldn't read image","err"); });
+    }).catch(function(err){ msg($("profileMsg"), (err&&err.message)||t("studio.img.readFailedShort"),"err"); });
   });
   $("profileForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -765,10 +784,10 @@
     };
     sb.from("artists").insert(row).select().single().then(function(res){
       if(res.error){
-        msg($("profileMsg"), res.error.code==="23505" ? "That handle is taken — try another." : res.error.message, "err");
+        msg($("profileMsg"), res.error.code==="23505" ? t("studio.profile.handleTaken") : res.error.message, "err");
         return;
       }
-      STATE.artist = res.data; toast("Profile created 🎭"); boot(STATE.user);
+      STATE.artist = res.data; toast(t("studio.toast.profileCreated")); boot(STATE.user);
     });
   });
 
@@ -791,13 +810,13 @@
       instagram:$("eInstagram").value.trim()||null, tiktok:$("eTiktok").value.trim()||null, youtube:$("eYoutube").value.trim()||null, linkedin:$("eLinkedin").value.trim()||null, website:$("eWebsite").value.trim()||null,
       facets:facets };
     sb.from("artists").update(upd).eq("id", STATE.artist.id).select().single().then(function(res){
-      if(res.error){ msg($("editProfileMsg"), res.error.code==="23505"?"That handle is taken — try another.":res.error.message,"err"); return; }
+      if(res.error){ msg($("editProfileMsg"), res.error.code==="23505"?t("studio.profile.handleTaken"):res.error.message,"err"); return; }
       STATE.artist=res.data;
       $("dashName").textContent=res.data.name;
       var pubUrl=new URL(encodeURIComponent(res.data.handle), location.href).href;
       $("publicLink").href=pubUrl; $("publicUrl").value=pubUrl;
       renderDashAvatar();
-      hide($("profileModal")); toast("Profile updated ✓");
+      hide($("profileModal")); toast(t("studio.toast.profileUpdated"));
     });
   });
 
@@ -805,26 +824,39 @@
   function fmtDate(iso, part){
     var opt = part==="d" ? {day:"2-digit",timeZone:TZ} : part==="m" ? {month:"short",timeZone:TZ}
             : {weekday:"short",day:"2-digit",month:"short",timeZone:TZ};
-    return new Date(iso).toLocaleDateString("en-GB", opt);
+    var s = new Date(iso).toLocaleDateString(l10nLocale(), opt);
+    // pt-PT abbreviates months with a trailing dot ("dez."): drop it in the compact date cell
+    return part==="m" ? s.replace(/\.$/, "") : s;
   }
-  function fmtTime(iso){ return new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:TZ}); }
+  function fmtTime(iso){ return new Date(iso).toLocaleTimeString(l10nLocale(),{hour:"2-digit",minute:"2-digit",timeZone:TZ}); }
 
+  var EVENTS = null;   // last fetched {evs, guests} or {error:true}, kept so a language change can redraw
   function loadEvents(){
-    var el=$("eventList"); el.innerHTML='<div class="center">Loading…</div>';
-    var now=Date.now();
+    var el=$("eventList"); el.innerHTML='<div class="center">'+esc(t("studio.loading"))+'</div>';
+    EVENTS = null;
     var ownP = sb.from("events").select("*").eq("created_by", STATE.user.id).order("starts_at",{ascending:true});
     var guestP = sb.from("event_artists").select("event:events(id,title,starts_at,venue,city,created_by)")
                    .eq("artist_id", STATE.artist.id).eq("status","accepted");
     Promise.all([ownP, guestP]).then(function(out){
       var ownRes=out[0], guestRes=out[1];
-      if(ownRes.error){ el.innerHTML='<div class="center">Couldn’t load shows.</div>'; console.error(ownRes.error); return; }
-      var evs = ownRes.data||[];
-      var byId=function(id){ return evs.filter(function(e){return e.id===id;})[0]; };
+      if(ownRes.error){ EVENTS={error:true}; renderEvents(); console.error(ownRes.error); return; }
       // shows where I'm an accepted co-artist but did NOT create them
       var guests = ((guestRes&&guestRes.data)||[]).map(function(x){return x.event;}).filter(Boolean)
                      .filter(function(e){ return e && e.created_by !== STATE.user.id; })
                      .sort(function(a,b){ return new Date(a.starts_at)-new Date(b.starts_at); });
-      if(!evs.length && !guests.length){ el.innerHTML='<div class="center">No shows yet. Add your first one ↑</div>'; return; }
+      EVENTS = {evs: ownRes.data||[], guests: guests};
+      renderEvents();
+    });
+  }
+  function renderEvents(){
+    var el=$("eventList");
+    if(!EVENTS) return;
+    if(EVENTS.error){ el.innerHTML='<div class="center">'+esc(t("studio.events.loadFailed"))+'</div>'; return; }
+    var now=Date.now();
+    var evs=EVENTS.evs, guests=EVENTS.guests;
+    var byId=function(id){ return evs.filter(function(e){return e.id===id;})[0]; };
+    (function(){
+      if(!evs.length && !guests.length){ el.innerHTML='<div class="center">'+esc(t("studio.events.empty"))+'</div>'; return; }
       function dateCell(ev){ return '<div class="d"><b>'+fmtDate(ev.starts_at,"d")+'</b><span>'+fmtDate(ev.starts_at,"m")+'</span></div>'; }
       function infoCell(ev){ return '<div class="info"><div class="t">'+esc(ev.title)+'</div>'+
           '<div class="m">'+fmtTime(ev.starts_at)+' · '+esc([ev.venue,ev.city].filter(Boolean).join(" · ")||"—")+'</div></div>'; }
@@ -832,82 +864,87 @@
         var past = new Date(ev.starts_at).getTime() < now;
         return '<div class="ev'+(past?" past":"")+'">'+dateCell(ev)+infoCell(ev)+
           '<div class="acts">'+
-            '<button class="btn btn-ghost btn-sm" data-copy-ev="'+ev.id+'" title="Duplicate">⧉</button>'+
-            '<button class="btn btn-ghost btn-sm" data-edit="'+ev.id+'">Edit</button>'+
-            '<button class="btn btn-danger btn-sm" data-del="'+ev.id+'" title="Delete">✕</button>'+
+            '<button class="btn btn-ghost btn-sm" data-copy-ev="'+ev.id+'" title="'+esc(t("studio.events.duplicate"))+'" aria-label="'+esc(t("studio.events.duplicate"))+'">⧉</button>'+
+            '<button class="btn btn-ghost btn-sm" data-edit="'+ev.id+'">'+esc(t("studio.events.edit"))+'</button>'+
+            '<button class="btn btn-danger btn-sm" data-del="'+ev.id+'" title="'+esc(t("studio.events.delete"))+'" aria-label="'+esc(t("studio.events.delete"))+'">✕</button>'+
           '</div></div>';
       }
       function guestRow(ev){
         var past = new Date(ev.starts_at).getTime() < now;
         return '<div class="ev'+(past?" past":"")+'">'+dateCell(ev)+infoCell(ev)+
           '<div class="acts">'+
-            '<button class="btn btn-ghost btn-sm" data-leave="'+ev.id+'" title="Remove from your page">Leave</button>'+
+            '<button class="btn btn-ghost btn-sm" data-leave="'+ev.id+'" title="'+esc(t("studio.events.leaveTitle"))+'">'+esc(t("studio.events.leave"))+'</button>'+
           '</div></div>';
       }
       var up=evs.filter(function(e){return new Date(e.starts_at).getTime()>=now;});
       var pastEvs=evs.filter(function(e){return new Date(e.starts_at).getTime()<now;}).reverse();
       var html='';
-      if(up.length) html+='<div class="ev-group">Upcoming</div>'+up.map(rowHtml).join("");
-      if(pastEvs.length) html+='<div class="ev-group">Past — tap ⧉ to reuse</div>'+pastEvs.map(rowHtml).join("");
-      if(guests.length) html+='<div class="ev-group">You’re on these — added by others</div>'+guests.map(guestRow).join("");
+      if(up.length) html+='<div class="ev-group">'+esc(t("studio.events.upcoming"))+'</div>'+up.map(rowHtml).join("");
+      if(pastEvs.length) html+='<div class="ev-group">'+esc(t("studio.events.past"))+'</div>'+pastEvs.map(rowHtml).join("");
+      if(guests.length) html+='<div class="ev-group">'+esc(t("studio.events.guest"))+'</div>'+guests.map(guestRow).join("");
       el.innerHTML=html;
       Array.prototype.forEach.call(el.querySelectorAll("[data-edit]"), function(b){ b.onclick=function(){ openEditor(byId(b.getAttribute("data-edit"))); }; });
       Array.prototype.forEach.call(el.querySelectorAll("[data-copy-ev]"), function(b){ b.onclick=function(){ openEditor(byId(b.getAttribute("data-copy-ev")), true); }; });
       Array.prototype.forEach.call(el.querySelectorAll("[data-del]"), function(b){ b.onclick=function(){ delEvent(b.getAttribute("data-del")); }; });
       Array.prototype.forEach.call(el.querySelectorAll("[data-leave]"), function(b){ b.onclick=function(){ leaveShow(b.getAttribute("data-leave")); }; });
-    });
+    })();
   }
   function leaveShow(id){
-    if(!confirm("Remove this show from your page? The other artists keep it — you can be re-invited later.")) return;
+    if(!confirm(t("studio.events.leaveConfirm"))) return;
     sb.from("event_artists").delete().eq("event_id", id).eq("artist_id", STATE.artist.id).select("event_id").then(function(res){
-      if(res.error){ toast("Couldn't remove"); console.error(res.error); return; }
-      if(!res.data || !res.data.length){ toast("Couldn't remove — please sign out and in again"); return; }
-      toast("Removed from your page"); loadEvents();
+      if(res.error){ toast(t("studio.events.removeFailed")); console.error(res.error); return; }
+      if(!res.data || !res.data.length){ toast(t("studio.events.removeFailedSession")); return; }
+      toast(t("studio.events.removed")); loadEvents();
     });
   }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
   function delEvent(id){
-    if(!confirm("Delete this show? This cannot be undone.")) return;
+    if(!confirm(t("studio.events.deleteConfirm"))) return;
     sb.from("events").delete().eq("id", id).select("id").then(function(res){
-      if(res.error){ toast("Couldn't delete"); console.error(res.error); return; }
-      if(!res.data || !res.data.length){ toast("Couldn't delete — please sign out and in again"); return; }
-      toast("Show deleted"); loadEvents();
+      if(res.error){ toast(t("studio.events.deleteFailed")); console.error(res.error); return; }
+      if(!res.data || !res.data.length){ toast(t("studio.events.deleteFailedSession")); return; }
+      toast(t("studio.events.deleted")); loadEvents();
     });
   }
 
   // ---------- invitations (co-artist requests to accept) ----------
+  var INVITES = null;   // last fetched pending invitations, kept so a language change can redraw
   function loadInvites(){
-    var wrap=$("invitesWrap"), list=$("inviteList");
     sb.from("event_artists")
       .select("event:events(id,title,starts_at,venue,city)")
       .eq("artist_id", STATE.artist.id).eq("status","pending")
       .then(function(res){
         if(res.error){ console.error(res.error); return; }
-        var rows=(res.data||[]).filter(function(r){ return r.event; });
-        if(!rows.length){ wrap.hidden=true; list.innerHTML=""; return; }
-        wrap.hidden=false;
-        list.innerHTML=rows.map(function(r){
-          var e=r.event;
-          return '<div class="invite"><div class="info">'+
-            '<div class="t">'+esc(e.title)+'</div>'+
-            '<div class="m">'+fmtDate(e.starts_at)+' · '+fmtTime(e.starts_at)+' · '+esc([e.venue,e.city].filter(Boolean).join(" · ")||"—")+'</div>'+
-            '</div><div class="acts">'+
-            '<button class="btn btn-primary btn-sm" data-acc="'+e.id+'">Accept</button>'+
-            '<button class="btn btn-ghost btn-sm" data-dec="'+e.id+'">Decline</button>'+
-            '</div></div>';
-        }).join("");
-        Array.prototype.forEach.call(list.querySelectorAll("[data-acc]"), function(b){ b.onclick=function(){ respondInvite(b.getAttribute("data-acc"), true); }; });
-        Array.prototype.forEach.call(list.querySelectorAll("[data-dec]"), function(b){ b.onclick=function(){ respondInvite(b.getAttribute("data-dec"), false); }; });
+        INVITES=(res.data||[]).filter(function(r){ return r.event; });
+        renderInvites();
       });
+  }
+  function renderInvites(){
+    var wrap=$("invitesWrap"), list=$("inviteList"), rows=INVITES;
+    if(!rows) return;
+    if(!rows.length){ wrap.hidden=true; list.innerHTML=""; return; }
+    wrap.hidden=false;
+    list.innerHTML=rows.map(function(r){
+      var e=r.event;
+      return '<div class="invite"><div class="info">'+
+        '<div class="t">'+esc(e.title)+'</div>'+
+        '<div class="m">'+fmtDate(e.starts_at)+' · '+fmtTime(e.starts_at)+' · '+esc([e.venue,e.city].filter(Boolean).join(" · ")||"—")+'</div>'+
+        '</div><div class="acts">'+
+        '<button class="btn btn-primary btn-sm" data-acc="'+e.id+'">'+esc(t("studio.invite.accept"))+'</button>'+
+        '<button class="btn btn-ghost btn-sm" data-dec="'+e.id+'">'+esc(t("studio.invite.decline"))+'</button>'+
+        '</div></div>';
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll("[data-acc]"), function(b){ b.onclick=function(){ respondInvite(b.getAttribute("data-acc"), true); }; });
+    Array.prototype.forEach.call(list.querySelectorAll("[data-dec]"), function(b){ b.onclick=function(){ respondInvite(b.getAttribute("data-dec"), false); }; });
   }
   function respondInvite(eventId, accept){
     var q = accept
       ? sb.from("event_artists").update({status:"accepted"}).eq("event_id",eventId).eq("artist_id",STATE.artist.id)
       : sb.from("event_artists").delete().eq("event_id",eventId).eq("artist_id",STATE.artist.id);
     q.then(function(res){
-      if(res.error){ toast("Couldn't update"); console.error(res.error); return; }
-      toast(accept ? "Accepted — it's on your page now ✓" : "Invitation declined");
+      if(res.error){ toast(t("studio.invite.updateFailed")); console.error(res.error); return; }
+      toast(accept ? t("studio.invite.accepted") : t("studio.invite.declined"));
       loadInvites();
     });
   }
@@ -931,7 +968,7 @@
     var f=this.files[0]; if(!f) return;
     var self=this; self.disabled=true; msg($("evMsg"),"");
     uploadImage("posters", f).then(function(url){ setPosterThumb(url); })
-      .catch(function(err){ msg($("evMsg"), (err&&err.message)||"Upload failed","err"); })
+      .catch(function(err){ msg($("evMsg"), (err&&err.message)||t("studio.img.uploadFailed"),"err"); })
       .then(function(){ self.disabled=false; });
   });
   $("evPosterClear").addEventListener("click", function(){ setPosterThumb(null); $("fPosterFile").value=""; });
@@ -976,10 +1013,10 @@
   function renderCo(){
     var el=$("coList");
     el.innerHTML = coDraft.map(function(a,i){
-      var badge = a.status==="accepted" ? ' <small style="color:#7fd8b8">· accepted</small>'
-                : a.status==="pending"  ? ' <small style="color:#ffc24b">· invited</small>' : '';
+      var badge = a.status==="accepted" ? ' <small style="color:#7fd8b8">'+esc(t("studio.co.accepted"))+'</small>'
+                : a.status==="pending"  ? ' <small style="color:#ffc24b">'+esc(t("studio.co.invited"))+'</small>' : '';
       return '<span class="co-chip">'+esc(a.name)+' <small>@'+esc(a.handle)+'</small>'+badge+
-             '<button type="button" data-rm="'+i+'" aria-label="Remove">✕</button></span>';
+             '<button type="button" data-rm="'+i+'" aria-label="'+esc(t("studio.remove"))+'">✕</button></span>';
     }).join("");
     Array.prototype.forEach.call(el.querySelectorAll("[data-rm]"), function(b){
       b.onclick=function(){ coDraft.splice(parseInt(b.getAttribute("data-rm"),10),1); renderCo(); };
@@ -1006,10 +1043,10 @@
     list = (list||[]).filter(function(a){ return a.id!==STATE.artist.id && !coDraft.some(function(d){return d.artist_id===a.id;}); });
     list.sort(function(a,b){ return (COLLAB[b.id]||0)-(COLLAB[a.id]||0) || String(a.name).localeCompare(b.name); });
     var el=$("coResults");
-    if(!list.length){ el.innerHTML='<div class="co-opt" style="cursor:default;color:var(--muted-2)">No matches</div>'; el.hidden=false; return; }
+    if(!list.length){ el.innerHTML='<div class="co-opt" style="cursor:default;color:var(--muted-2)">'+esc(t("studio.co.noMatches"))+'</div>'; el.hidden=false; return; }
     el.innerHTML = list.slice(0,8).map(function(a){
       var av = a.avatar_url ? '<span class="av"><img src="'+esc(a.avatar_url)+'" alt=""></span>' : '<span class="av">'+esc(coInitials(a.name))+'</span>';
-      var star = COLLAB[a.id] ? '<span class="star">★ worked together</span>' : '';
+      var star = COLLAB[a.id] ? '<span class="star">'+esc(t("studio.co.workedTogether"))+'</span>' : '';
       return '<div class="co-opt" data-id="'+esc(a.id)+'" data-h="'+esc(a.handle)+'" data-n="'+esc(a.name)+'">'+av+
              '<span><span class="nm">'+esc(a.name)+'</span><br><span class="hd">@'+esc(a.handle)+'</span></span>'+star+'</div>';
     }).join("");
@@ -1052,10 +1089,12 @@
   });
   document.addEventListener("click", function(e){ if(!e.target.closest(".co-search")) hideCoResults(); });
 
+  var evModalMode = "studio.ev.new";
   function openEditor(ev, asCopy){
     var src = ev || null;
     STATE.editing = asCopy ? null : src;
-    $("evModalTitle").textContent = !src ? "New show" : (asCopy ? "New show (copy)" : "Edit show");
+    evModalMode = !src ? "studio.ev.new" : (asCopy ? "studio.ev.copy" : "studio.ev.edit");
+    $("evModalTitle").textContent = t(evModalMode);
     $("fTitle").value = src ? src.title : "";
     $("fKind").value = src ? src.kind : "standup";
     $("fStatus").value = src ? src.ticket_status : "live";
@@ -1091,8 +1130,8 @@
   $("newBtn").addEventListener("click", function(){ openEditor(null); });
   $("copyBtn").addEventListener("click", function(){
     var v = $("publicUrl").value;
-    if(navigator.clipboard){ navigator.clipboard.writeText(v).then(function(){ toast("Link copied ✓"); }); }
-    else { $("publicUrl").select(); try{ document.execCommand("copy"); }catch(e){} toast("Link copied ✓"); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(v).then(function(){ toast(t("studio.toast.linkCopied")); }); }
+    else { $("publicUrl").select(); try{ document.execCommand("copy"); }catch(e){} toast(t("studio.toast.linkCopied")); }
   });
   $("evCancel").addEventListener("click", function(){ hide(evModal); });
   // Intentionally NOT closing on backdrop click — avoids losing a half-filled form.
@@ -1148,16 +1187,33 @@
         if(link.error) throw link.error;
         // (invited co-artists are emailed automatically by a DB trigger on insert)
       }
-      toast(STATE.editing ? "Show updated ✓" : coDraft.length ? "Shared show published 🎉" : "Show published 🎉");
+      toast(STATE.editing ? t("studio.toast.showUpdated") : coDraft.length ? t("studio.toast.sharedPublished") : t("studio.toast.published"));
       return true;
     }catch(err){
       console.error("saveShow error", err);
-      msg($("evMsg"), (err && err.message) || "Couldn't save — try again", "err");
+      msg($("evMsg"), (err && err.message) || t("studio.ev.saveFailed"), "err");
       return false;
     }
   }
 
+  // ---------- language ----------
+  // Static copy is handled by l10n.js (data-i18n*); this redraws what the page builds in JS.
+  function paintL10n(){
+    document.title = t("studio.pageTitle");
+    paintAuthLabels();
+    renderWho();
+    renderFollowers();
+    renderEvents();
+    renderInvites();
+    renderFacetChips("p"); renderFacetChips("e");
+    renderCo();
+    $("evModalTitle").textContent = t(evModalMode);
+    hideCoResults();
+  }
+  document.addEventListener("langchange", paintL10n);
+
   // ---------- start ----------
+  document.title = t("studio.pageTitle");
   paintAuthMode();
   $("googleBtn").addEventListener("click", function(){
     sb.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + location.pathname } })
