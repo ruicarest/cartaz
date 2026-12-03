@@ -35,6 +35,7 @@ CATEGORY_PAGES = {
     "teatro": "Teatro",
     "the-jury-experience": "Teatro",
     "burlesque-cabaret": "Teatro",
+    "natal": "Concertos",  # seasonal Candlelight concerts listed only here; gift cards are skipped below
     "restaurante-jantar-espetaculo": "Teatro",  # dinner shows (Magic Mike); other Fever categories are gift cards, tastings, tours
     "festas-discotecas": "Festas",
     "festas-tematicas": "Festas",
@@ -43,6 +44,7 @@ CATEGORY_PAGES = {
     "experiencias-imersivas": "Exposições",
 }
 RUN_DAYS = 25  # more session days than this inside the horizon = treat as a running attraction
+GIFT_CARD = re.compile(r"cart[aã]o[- ](?:presente|oferta)|gift ?card", re.I)
 MAX_KM = 40     # Fever's "Porto" also lists places like Braga
 
 
@@ -91,7 +93,7 @@ def fever(horizon_days: int = 120) -> list[dict]:
         except OSError:  # URLError, timeouts, connection resets
             continue
         evs = jsonld_events(page)
-        if not evs:
+        if not evs or GIFT_CARD.search(str(evs[0].get("name") or "")):
             continue
         base = from_jsonld(evs[0], "Fever", label)
         base["url"] = f"{BASE}/m/{pid}"
