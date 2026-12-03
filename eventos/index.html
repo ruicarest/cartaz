@@ -33,7 +33,6 @@
   .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:14px}
   
   h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
-  .meta{color:var(--muted);font-size:13px;text-align:right}
 
   /* ---------- filters ---------- */
   .filters{position:sticky;top:0;z-index:20;margin:0 -16px;padding:12px 16px 10px;background:rgba(14,14,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -123,11 +122,9 @@
   .ev.sk-card:hover{transform:none;border-color:var(--line)}
   .sk-card .img{background:none}
   .sk-card .img .sk{position:absolute;inset:0;border-radius:0}
-  .meta .sk-line{width:84px;height:11px;margin:0 0 6px auto}
-  .meta .sk-line + .sk-line{width:112px}
   footer{margin-top:40px;color:var(--muted-2);font-size:12px;line-height:1.6}
   @media (max-width:520px){
-    h1{font-size:28px} .meta{text-align:left} .meta .sk-line{margin-left:0}
+    h1{font-size:28px}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
     .ev .body{padding:10px 10px 12px}
     .ev h3{font-size:14px}
@@ -143,7 +140,6 @@
       <span class="brand"><span class="dot">📍</span>Tudo o que acontece no Porto</span>
       <h1>Agenda Porto</h1>
     </div>
-    <div class="meta" id="meta" aria-hidden="true"><span class="sk sk-line"></span><span class="sk sk-line"></span></div>
   </header>
 
   <div class="filters">
@@ -177,7 +173,7 @@
   <main id="list" aria-busy="true"><section class="day"><span class="sk sk-day"></span><div class="grid"><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:74%;height:16px"></span><span class="sk sk-line" style="width:52%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:32%"></span><span class="sk sk-line" style="width:71%;height:16px"></span><span class="sk sk-line" style="width:42%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:35%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:43%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:88%;height:16px"></span><span class="sk sk-line" style="width:41%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:36%"></span><span class="sk sk-line" style="width:86%;height:16px"></span><span class="sk sk-line" style="width:46%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:22%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:47%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:23%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article></div></section></main>
   <button class="more" id="more" hidden>Mostrar mais</button>
 
-  <footer id="sources"></footer>
+  <footer id="updated"></footer>
 </div>
 
 <script>
@@ -424,10 +420,9 @@ async function boot() {
   }
   document.querySelectorAll(".filters .sk").forEach(el => el.remove());
   $("list").removeAttribute("aria-busy");
-  $("meta").removeAttribute("aria-hidden");
   $("count").textContent = "";
   const gen = new Date(S.data.generated_at);
-  $("meta").innerHTML = `${S.data.events.length} eventos<br/>atualizado ${esc(gen.toLocaleDateString("pt-PT", {day:"numeric", month:"short"}))}, ${esc(gen.toLocaleTimeString("pt-PT", {hour:"2-digit", minute:"2-digit"}))}`;
+  $("updated").textContent = `Atualizado a ${gen.toLocaleDateString("pt-PT", {day:"numeric", month:"long"})}, ${gen.toLocaleTimeString("pt-PT", {hour:"2-digit", minute:"2-digit"})}`;
 
   const dates = $("dates");
   DATES.forEach(d => dates.append(chip(d.id, d.label)));
@@ -497,8 +492,6 @@ async function boot() {
     S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; $("q").value = ""; S.shown = PAGE; render();
   });
 
-  const ok = Object.entries(S.data.sources).filter(([, v]) => v.kept).map(([k, v]) => `${esc(k)} (${v.kept})`);
-  $("sources").innerHTML = `Fontes: ${ok.join(" · ")}.<br/>Os bilhetes e as informações são das fontes originais; confirma sempre lá.`;
   render();
   // on narrow screens, bring the active chips (e.g. from a shared link) into view
   ["dates", "cats"].forEach(id => {
