@@ -24,6 +24,14 @@
 <meta name="twitter:description" content="Standup, improv & theatre — every date in one place. Follow to never miss a show." />
 <meta name="twitter:image" content="https://livez.art/og.png" />
 <meta name="theme-color" content="#0e0e12" />
+<script>
+  // livez.art opens the Porto agenda. Artist pages (/?u=handle via 404.html) are untouched, and the
+  // artists' landing page stays reachable at livez.art/?artistas. The hash is kept (auth tokens).
+  (function(){
+    var l = location, q = new URLSearchParams(l.search);
+    if((l.pathname === "/" || l.pathname === "/index.html") && !q.has("u") && !q.has("artistas")) l.replace("/eventos/" + l.hash);
+  })();
+</script>
 <style>
   :root{
     --bg:#0e0e12;
