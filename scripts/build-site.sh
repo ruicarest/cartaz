@@ -3,9 +3,8 @@
 # into dist/. Anything not listed here (agenda/ ingest, supabase/, READMEs, og.html…) is never published.
 # Workers Builds settings: build command `bash scripts/build-site.sh`, deploy command `npx wrangler deploy`.
 #
-# No 404.html in dist/: wrangler.jsonc's single-page-application mode serves index.html (HTTP 200) for any path
-# that isn't a file, so artist pages like livez.art/miguel work (index.html reads the handle from the path).
-# /studio is served from studio.html (html_handling).
+# No 404.html in dist/: worker/index.js (bundled by wrangler from the repo, not from dist/) decides what a path
+# is: a page, an artist (livez.art/miguel, served from index.html) or a real 404. /studio is studio.html.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist

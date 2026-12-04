@@ -7,7 +7,8 @@
 //              data-i18n-attr="placeholder=key;aria-label=key".
 // Dynamic text: t("key", {n: 3, name: "Rui"}); a value {one, other} is a plural chosen by vars.n.
 // Language: ?lang=pt|en (remembered) > the visitor's earlier choice (localStorage "livez.lang", shared
-// with livez.art/eventos) > the browser's language (Portuguese → pt, anything else → en).
+// with livez.art/eventos) > the language the page was sent in (<html data-server-lang>, see worker/index.js)
+// > the browser's language (Portuguese → pt, anything else → en).
 // A language switch: any element with [data-lang="pt"|"en"] inside a [data-lang-switch] container.
 // Changing language fires a "langchange" event on document, so pages can redraw what they built in JS.
 (function () {
@@ -20,6 +21,9 @@
     var q = new URLSearchParams(location.search).get("lang");
     if (LANGS.indexOf(q) >= 0) { try { localStorage.setItem(KEY, q); } catch (e) {} return q; }
     try { var s = localStorage.getItem(KEY); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    // the language the page was sent in (set by the site's Worker): keeps the first paint and the scripts in step
+    var srv = document.documentElement.getAttribute("data-server-lang");
+    if (LANGS.indexOf(srv) >= 0) return srv;
     var prefs = navigator.languages || [navigator.language || ""];
     for (var i = 0; i < prefs.length; i++) if (/^pt\b/i.test(prefs[i])) return "pt";
     return "en";

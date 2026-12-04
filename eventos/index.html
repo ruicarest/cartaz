@@ -267,13 +267,16 @@
 <script>
 // ---------------------------------------------------------------- l10n (Portuguese and English)
 // Copy lives in l10n/<lang>.js. Static text is marked with data-i18n (text), data-i18n-html (markup)
-// or data-i18n-attr="attr=key;attr=key". Language: ?lang= > the visitor's choice > the browser's language.
+// or data-i18n-attr="attr=key;attr=key". Language: ?lang= > the visitor's choice > the language the
+// page was sent in (worker/index.js) > the browser's language.
 const LANGS = ["pt", "en"];
 const LANG_KEY = "livez.lang";
 let LANG = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (LANGS.includes(q)) { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; }
   try { const s = localStorage.getItem(LANG_KEY); if (LANGS.includes(s)) return s; } catch {}
+  const srv = document.documentElement.dataset.serverLang;   // the language the Worker sent the page in
+  if (LANGS.includes(srv)) return srv;
   return (navigator.languages || [navigator.language || ""]).some(l => /^pt\b/i.test(l)) ? "pt" : "en";
 })();
 const LOCALE = () => LANG === "pt" ? "pt-PT" : "en-GB";
@@ -569,7 +572,9 @@ async function boot() {
     S.data = await loadAgenda();
   } catch (err) {
     document.querySelectorAll(".filters .sk, #meta .sk, #count .sk").forEach(el => el.remove());
-    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}</div>`;
+    // the Worker may have printed a sample of the week in the page (worker/index.js): keep it under the message
+    const sample = $("list").querySelector(".ev:not(.sk-card)") ? $("list").innerHTML : "";
+    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}</div>${sample}`;
     $("list").removeAttribute("aria-busy");
     return;
   }

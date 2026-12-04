@@ -35,6 +35,13 @@ Object.assign(window.L10N.pt = window.L10N.pt || {}, {
   "profile.followTitle": "Seguir: recebe um email a cada novo espetáculo",
   "profile.thisWeek": {one: "{n} espetáculo esta semana", other: "{n} espetáculos esta semana"},
   "profile.metaDesc": "{name}: próximos espetáculos ao vivo e bilhetes no Livez.",
+  "profile.metaTitle": "{name} — espetáculos, datas e bilhetes | Livez",
+  "profile.metaNext": "Próximo espetáculo: {what}.",
+  // head tags written by the site's Worker (worker/index.js)
+  "meta.homeTitle": "Livez — todos os teus espetáculos num só link",
+  "meta.homeDescription": "Livez: um só link para todos os teus espetáculos. Datas e bilhetes de standup, improviso e teatro num só sítio; os fãs seguem e são avisados.",
+  "meta.privacyDescription": "Como o Livez trata os teus dados: o que recolhemos, para quê, com quem partilhamos e os teus direitos.",
+  "meta.notFoundTitle": "Página não encontrada · Livez",
   "profile.shareTitle": "{name} no Livez",
   "profile.shareText": "Próximos espetáculos: segue para não perderes nenhum.",
   "profile.loadError": "Não foi possível carregar os espetáculos. Atualiza a página.",

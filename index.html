@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://livez.art/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Miguel Tavares on Livez — standup, improv and theatre." />
+<meta property="og:image:alt" content="Livez" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Livez — live shows, one link" />
@@ -850,10 +850,11 @@
         document.querySelector(".bio").textContent = artist.bio || "";
         renderFacets(artist);
         renderSocials(artist);
-        document.title = "Livez · " + artist.name;
+        document.title = t("profile.metaTitle", {name: artist.name});
         // point the page's metadata at this profile (helps native share sheets and
         // any target that reads og:url/canonical instead of the passed URL)
         (function(){
+          if(document.documentElement.hasAttribute("data-server-lang")) return;   // the Worker already wrote the head (worker/index.js)
           var profileUrl = "https://livez.art/" + artist.handle;
           var desc = artist.bio || t("profile.metaDesc", {name: artist.name});
           var setMeta = function(sel, val){ var m=document.querySelector(sel); if(m) m.setAttribute("content", val); };
@@ -909,6 +910,7 @@
   document.addEventListener("langchange", function(){
     if(!ARTIST || !RAW_EVS) return;
     splitEvents(); drawShows();
+    document.title = t("profile.metaTitle", {name: ARTIST.name});
     var m = document.querySelector('meta[name="description"]');
     if(m && !ARTIST.bio) m.setAttribute("content", t("profile.metaDesc", {name: ARTIST.name}));
   });

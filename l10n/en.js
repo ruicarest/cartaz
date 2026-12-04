@@ -35,6 +35,13 @@ Object.assign(window.L10N.en = window.L10N.en || {}, {
   "profile.followTitle": "Follow — get an email about every new show",
   "profile.thisWeek": {one: "{n} show this week", other: "{n} shows this week"},
   "profile.metaDesc": "{name} — upcoming live shows and tickets on Livez.",
+  "profile.metaTitle": "{name} — live shows, dates & tickets | Livez",
+  "profile.metaNext": "Next show: {what}.",
+  // head tags written by the site's Worker (worker/index.js)
+  "meta.homeTitle": "Livez — live shows, one link",
+  "meta.homeDescription": "Livez — one link for every live show. Standup, improv & theatre dates and tickets in one place; fans follow and get notified.",
+  "meta.privacyDescription": "How Livez handles your data: what we collect, why, who we share it with and your rights.",
+  "meta.notFoundTitle": "Page not found · Livez",
   "profile.shareTitle": "{name} on Livez",
   "profile.shareText": "Upcoming shows — follow to never miss one.",
   "profile.loadError": "Couldn’t load shows right now. Please refresh.",

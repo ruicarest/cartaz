@@ -2,7 +2,7 @@
 // Keys are shared with en.js. "{n}", "{date}"… are filled in by t(); an object with one/other is a plural.
 // Event data (titles, venues, sources, prices as sent by the source) is never translated.
 (window.L10N = window.L10N || {}).pt = {
-  "meta.title": "Agenda Porto",
+  "meta.title": "Agenda Porto — eventos no Porto hoje e esta semana | Livez",
   "meta.description": "Todos os eventos do Porto num só sítio: concertos, teatro, comédia, cinema, exposições e mais.",
 
   // header and account
