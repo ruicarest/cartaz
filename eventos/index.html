@@ -6,7 +6,8 @@
 <title>Agenda Porto</title>
 <meta name="description" content="Todos os eventos do Porto num só sítio: concertos, teatro, comédia, cinema, exposições e mais." />
 <link rel="canonical" href="https://livez.art/eventos/" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📍</text></svg>" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="theme-color" content="#0e0e12" />
 <style>
   :root{
@@ -31,7 +32,8 @@
   header{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
   header{align-items:center}
   .title{display:flex;align-items:center;gap:12px}
-  .title .dot{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+  .title .dot{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#ff8a5c);display:grid;place-items:center;flex:0 0 auto;box-shadow:0 3px 10px rgba(255,86,56,.4)}
+  .title .dot img{width:74%;height:74%;object-fit:contain;display:block}
   .account{display:flex;gap:8px;align-items:center}
   .pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
   .pill:hover{border-color:rgba(255,255,255,.32)}
@@ -79,7 +81,7 @@
   .livez-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .lz-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)!important;border:0!important}
   .lz-brand img{width:22px;height:22px;border-radius:6px}
-  @media (max-width:520px){ header{flex-wrap:nowrap} .pill{padding:0 12px} .pill .lbl-hide{display:none} .title .dot{width:34px;height:34px;font-size:18px;border-radius:10px} }
+  @media (max-width:520px){ header{flex-wrap:nowrap} .pill{padding:0 12px} .pill .lbl-hide{display:none} .title .dot{width:34px;height:34px;border-radius:10px} }
   
   h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
 
@@ -185,7 +187,7 @@
 <body>
 <div class="app">
   <header>
-    <h1 class="title"><span class="dot" aria-hidden="true">📍</span>Agenda Porto</h1>
+    <h1 class="title"><span class="dot" aria-hidden="true"><img src="/logo-dark.png" alt="" /></span>Agenda Porto</h1>
     <div class="account">
       <button class="pill" id="fav-toggle" type="button" aria-pressed="false" title="Os teus favoritos" data-i18n-attr="title=fav.toggleTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>
