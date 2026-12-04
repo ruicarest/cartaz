@@ -6,13 +6,15 @@
 //   /<handle>         artist page: the artist's name, bio, image and upcoming shows in the head; 404 if unknown;
 //                     noindex and out of the sitemap when artists.hidden_from_search
 //   /eventos/         agenda: language, head tags and a small sample of the week (public.agenda_teaser())
+//   /eventos/<topic>  the agenda with one filter on (eventos/intents.js): hoje, fim-de-semana, concertos…
+//                     each with its own title, description, heading and sample (public.agenda_teaser(view))
 //   /privacy          language and head tags
 //   /robots.txt, /sitemap.xml   generated here
 //   anything else     the static file, or a real 404
 //
 // The page scripts still do everything they did; they just start from a page that is already right.
 // If Supabase can't be reached the page is served as it is on disk: never an error because of the extras.
-import { DICT, tr } from "./l10n.js";
+import { DICT, INTENTS, tr } from "./l10n.js";
 
 const SITE = "https://livez.art";
 const HOST = "livez.art";
@@ -63,7 +65,9 @@ async function route(request, env, ctx, url, path, production) {
     // browser, for hosts without this Worker). The browser keeps the #hash (auth tokens).
     return Response.redirect(url.origin + "/eventos/" + url.search, 301);
   }
-  if (path === "/eventos" || path === "/eventos/" || path === "/eventos/index.html") return agenda(request, env, ctx, url);
+  if (path === "/eventos" || path === "/eventos/" || path === "/eventos/index.html") return agenda(request, env, ctx, url, null);
+  const topic = path.match(/^\/eventos\/([a-z-]+)\/?$/);
+  if (topic && INTENTS[topic[1]]) return agenda(request, env, ctx, url, topic[1]);
   if (path === "/privacy" || path === "/privacy.html" || path === "/privacy/") return privacy(request, env, url);
   if (/^\/(studio|admin)(\.html|\/)?$/.test(path)) return env.ASSETS.fetch(request);
 
@@ -132,47 +136,101 @@ async function privacy(request, env, url) {
   });
 }
 
-async function agenda(request, env, ctx, url) {
-  if (url.pathname !== "/eventos/") return Response.redirect(url.origin + "/eventos/" + url.search, 301);
+async function agenda(request, env, ctx, url, slug) {
+  const path = slug ? "/eventos/" + slug : "/eventos/";
+  if (url.pathname !== path) return Response.redirect(url.origin + path + url.search, 301);
   const lang = pickLang(request, url);
-  const title = tr("agenda", lang, "meta.title");
-  const description = tr("agenda", lang, "meta.description");
+  const it = slug ? INTENTS[slug] : null;
+  const view = it ? it.cat || slug : null;          // the date views are named like their pages
   const [page, sample] = await Promise.all([
     shell(env, url, "/eventos/"),
-    cached(ctx, "agenda-teaser", 1800, () => supabase("/rest/v1/rpc/agenda_teaser", { method: "POST", body: "{}" })),
+    cached(ctx, `agenda-teaser:${view || "week"}:${dayInLisbon(0)}`, 1800,
+      () => supabase("/rest/v1/rpc/agenda_teaser", { method: "POST", body: JSON.stringify(view ? { p_view: view } : {}) })),
   ]);
-  const events = Array.isArray(sample) ? sample : [];
+  // the week's sample is a list; a view's is {total, events}
+  const events = Array.isArray(sample) ? sample : sample && Array.isArray(sample.events) ? sample.events : [];
+  const total = sample && !Array.isArray(sample) ? Number(sample.total) || 0 : events.length;
+
+  let title = tr("agenda", lang, "meta.title"), description = tr("agenda", lang, "meta.description"), heading = null;
+  if (it) {
+    heading = tr("agenda", lang, `intent.${slug}.h`);
+    const titles = headline(events).map(e => clip(e.title, 48)).join(", ");
+    title = it.date ? tr("agenda", lang, `intent.title.${slug}`, { date: windowLabel(slug, lang) })
+                    : tr("agenda", lang, "intent.title.cat", { h: heading });
+    description = !total || !titles ? tr("agenda", lang, "intent.desc.empty", { h: heading })
+      : it.date ? tr("agenda", lang, "intent.desc.date", { n: total, when: tr("agenda", lang, `intent.when.${slug}`), titles })
+      : tr("agenda", lang, "intent.desc.cat", { n: total, h: heading, titles });
+    description = clip(description, 300);
+  }
+
+  const pageUrl = langUrl(path, url.searchParams.get("lang") === "en" ? "en" : "pt");
+  const dated = events.filter(e => !e.until);
   const jsonld = [{ "@context": "https://schema.org", "@graph": SITE_GRAPH }, {
-    "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: langUrl("/eventos/", url.searchParams.get("lang") === "en" ? "en" : "pt"),
+    "@context": "https://schema.org", "@type": "CollectionPage", name: heading || title, description, url: pageUrl,
     inLanguage: LOCALE[lang], isPartOf: { "@id": SITE + "/#site" },
-    ...(events.length ? { mainEntity: { "@type": "ItemList", itemListElement: events.map((e, i) => ({
+    ...(dated.length ? { mainEntity: { "@type": "ItemList", itemListElement: dated.map((e, i) => ({
       "@type": "ListItem", position: i + 1, item: {
         "@type": "Event", name: e.title, startDate: e.time ? `${e.date}T${e.time}` : e.date,
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: { "@type": "Place", name: e.venue || e.city || "Porto",
                     address: { "@type": "PostalAddress", addressLocality: e.city || "Porto", addressCountry: "PT" } },
       } })) } } : {}),
-  }];
+  }, ...(it ? [{
+    "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Agenda Porto", item: SITE + "/eventos/" },
+      { "@type": "ListItem", position: 2, name: heading, item: SITE + path },
+    ] }] : [])];
+
   const html = events.length ? sampleHtml(events, lang) : "";
   return render(page, {
-    set: "agenda", lang, title, description, path: "/eventos/", alternates: true, explicitEn: url.searchParams.get("lang") === "en", jsonld,
-    extra: r => html ? r.on("main#list", { element(e) { e.setInnerContent(html, { html: true }); } }) : r,
+    set: "agenda", lang, title, description, path, alternates: true, explicitEn: url.searchParams.get("lang") === "en", jsonld,
+    extra: r => {
+      if (html) r = r.on("main#list", { element(e) { e.setInnerContent(html, { html: true }); } });
+      if (heading) r = r.on("#intent", { element(e) { e.removeAttribute("hidden"); e.setInnerContent(heading); } });
+      return r;
+    },
   });
 }
 
-/** The week's sample in the page's own markup (section.day > .grid > article.ev); the page replaces it with the full list. */
+/** Three events to name in a description: one per category, the ones people search for first, evening before morning. */
+function headline(events) {
+  const order = ["Música", "Teatro & Circo", "Comédia", "Dança", "Festas & Noite", "Cinema", "Exposições & Visitas",
+                 "Comida & Vinho", "Feiras & Mercados", "Desporto & Bem-estar"];
+  const rank = e => { const i = order.indexOf(e.category); return i < 0 ? order.length : i; };
+  const sorted = events.filter(e => !e.until).sort((a, b) => rank(a) - rank(b) || (b.time || "").localeCompare(a.time || ""));
+  const seen = new Set(), out = [];
+  for (const e of sorted) { if (!seen.has(e.category)) { seen.add(e.category); out.push(e); } if (out.length === 3) break; }
+  return out.length === 3 ? out : sorted.slice(0, 3);       // a category's page: just its three latest-in-the-day
+}
+
+/** "sexta-feira, 4 de dezembro" for a day's page, "4 a 6 de dezembro" for the weekend's (same rule as the page's filter). */
+function windowLabel(slug, lang) {
+  const day = n => new Date(dayInLisbon(n) + "T12:00:00Z");
+  const fmt = (d, o) => d.toLocaleDateString(LOCALE[lang], { timeZone: "UTC", ...o });
+  if (slug === "hoje" || slug === "amanha") return fmt(day(slug === "hoje" ? 0 : 1), { weekday: "long", day: "numeric", month: "long" });
+  const dow = day(0).getUTCDay();                                   // 0 Sunday … 6 Saturday
+  const from = day(dow === 0 || dow >= 5 ? 0 : 5 - dow), to = day(dow === 0 ? 0 : 7 - dow);
+  if (from.getTime() === to.getTime()) return fmt(to, { weekday: "long", day: "numeric", month: "long" });
+  const sameMonth = from.getUTCMonth() === to.getUTCMonth();
+  const first = fmt(from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "long" });
+  return first + (lang === "pt" ? " a " : sameMonth ? "–" : " – ") + fmt(to, { day: "numeric", month: "long" });
+}
+
+/** A sample in the page's own markup (section.day > .grid > article.ev); the page replaces it with the full list. */
 function sampleHtml(events, lang) {
   const today = dayInLisbon(0), tomorrow = dayInLisbon(1);
   const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const days = new Map();
-  for (const e of events) { if (!days.has(e.date)) days.set(e.date, []); days.get(e.date).push(e); }
+  const short = d => new Date(d + "T12:00:00Z").toLocaleDateString(LOCALE[lang], { day: "numeric", month: "short", timeZone: "UTC" });
+  const groups = new Map();                       // a day, or "running" for what is on over several days
+  for (const e of events) { const k = e.until ? "running" : e.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
   let out = "";
-  for (const [day, evs] of days) {
-    const label = day === today ? tr("agenda", lang, "day.today", { date: fmt(day) })
-      : day === tomorrow ? tr("agenda", lang, "day.tomorrow", { date: fmt(day) }) : fmt(day);
+  for (const [key, evs] of groups) {
+    const label = key === "running" ? tr("agenda", lang, "runs.title")
+      : key === today ? tr("agenda", lang, "day.today", { date: fmt(key) })
+      : key === tomorrow ? tr("agenda", lang, "day.tomorrow", { date: fmt(key) }) : fmt(key);
     out += `<section class="day"><h2>${esc(label)}</h2><div class="grid">` + evs.map(e => `
       <article class="ev"><div class="body">
-        <div class="top"><span class="time">${esc(e.time || tr("agenda", lang, "card.timeTbc"))}</span><span>${esc(e.category || "")}</span></div>
+        <div class="top"><span class="time">${esc(e.until ? tr("agenda", lang, "card.until", { date: short(e.until) }) : e.time || tr("agenda", lang, "card.timeTbc"))}</span><span>${esc(e.category || "")}</span></div>
         <h3>${esc(e.title)}</h3>
         <div class="where">${esc(e.venue || "")}${e.city && e.city !== "Porto" && !(e.venue || "").includes(e.city) ? " · " + esc(e.city) : ""}</div>
       </div></article>`).join("") + `</div></section>`;
@@ -285,7 +343,7 @@ function render(page, o) {
     // only an address that says lang=en is the English location. Otherwise canonical and hreflang disagree.
     const canonical = o.alternates && o.explicitEn ? langUrl(o.path, "en") : o.alternates ? langUrl(o.path, "pt") : SITE + o.path;
     // og.png is the agenda's card (for the public); og-artists.png the one for the artists' side.
-    const image = o.image || SITE + (o.artistsCard ? "/og-artists.png" : "/og.png?v=3");   // ?v: previews cache by address
+    const image = o.image || SITE + (o.artistsCard ? "/og-artists.png?v=2" : "/og.png?v=4");   // ?v: previews cache by address
     const head = [
       `<meta name="description" content="${esc(o.description)}" />`,
       `<link rel="canonical" href="${esc(canonical)}" />`,
@@ -340,7 +398,7 @@ async function sitemap(ctx) {
     + `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(langUrl(path, "pt"))}"/>`;
   const both = path => ["pt", "en"].map(l => `<url><loc>${esc(langUrl(path, l))}</loc>${alt(path)}</url>`).join("\n");
   const urls = [
-    both("/eventos/"), both(LANDING), both("/privacy"),
+    both("/eventos/"), ...Object.keys(INTENTS).map(k => both("/eventos/" + k)), both(LANDING), both("/privacy"),
     ...(Array.isArray(artists) ? artists : []).filter(a => HANDLE_RE.test(a.handle || ""))
       .map(a => `<url><loc>${SITE}/${esc(a.handle)}</loc></url>`),
   ];
@@ -407,6 +465,6 @@ function sameAs(a) {
 }
 
 // Fail the deploy, not the site, if the copy files didn't load as two separate sets (see l10n.js).
-if (!DICT.site.pt["home.hero"] || !DICT.agenda.pt["meta.title"] || DICT.agenda.pt["home.hero"]) {
+if (!DICT.site.pt["home.hero"] || !DICT.agenda.pt["meta.title"] || DICT.agenda.pt["home.hero"] || !INTENTS.hoje) {
   throw new Error("l10n: copy files did not load as expected");
 }

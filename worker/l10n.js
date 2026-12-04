@@ -7,11 +7,14 @@ import "../l10n/en.js";
 import { take as takeSite } from "./l10n-take.js";
 import "../eventos/l10n/pt.js";
 import "../eventos/l10n/en.js";
+import "../eventos/intents.js";
 
 const site = takeSite();                 // ran before the eventos files were loaded
 const agenda = { pt: window.L10N.pt || {}, en: window.L10N.en || {} };
 
 export const DICT = { site, agenda };
+/** The agenda's topic pages (eventos/intents.js): slug → { date } or { cat }. */
+export const INTENTS = window.AGENDA_INTENTS || {};
 
 /** The copy for key in lang (Portuguese as fallback), with {placeholders} filled in. Same rules as the pages' t(). */
 export function tr(set, lang, key, vars = {}) {

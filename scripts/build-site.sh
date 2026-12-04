@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist
 cp index.html studio.html privacy.html admin.html captcha.js favicon.png logo-dark.png logo-mark.png logo-white.png og.png og-artists.png _headers dist/
 cp -R l10n dist/l10n
-mkdir -p dist/eventos && cp eventos/index.html dist/eventos/ && cp -R eventos/l10n dist/eventos/l10n
+mkdir -p dist/eventos && cp eventos/index.html eventos/intents.js dist/eventos/ && cp -R eventos/l10n dist/eventos/l10n
 # guard: the agenda data must never be published
 if find dist -name 'events.json' | grep -q .; then echo "events.json found in dist/" >&2; exit 1; fi
 echo "built dist/: $(find dist -type f | wc -l | tr -d ' ') files"

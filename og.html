@@ -48,14 +48,14 @@
 
     <div class="bottom">
       <div class="url">livez.art</div>
-      <div class="kinds" id="kinds">Concertos · Teatro · Comédia · Cinema · Exposições</div>
+      <div class="kinds" id="kinds">Concertos · Teatro · Comédia · Cinema e muito mais</div>
     </div>
   </div>
   <script>
     if (location.search.indexOf("artistas") >= 0) {
       document.getElementById("name").textContent = "Livez";
       document.getElementById("tag").innerHTML = "O teu próximo espetáculo, <b>sempre atualizado.</b>";
-      document.getElementById("kinds").textContent = "Standup · Improviso · Teatro · Concertos";
+      document.getElementById("kinds").textContent = "Datas, bilhetes e seguidores num só link";
     } else {
       document.querySelector("h1").style.fontSize = "124px";
     }
