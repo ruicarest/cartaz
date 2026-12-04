@@ -29,6 +29,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === "www." + HOST) return Response.redirect(SITE + url.pathname + url.search, 301);
+    if (url.hostname === HOST && url.protocol === "http:") return Response.redirect(SITE + url.pathname + url.search, 301);
     if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
 
     const production = url.hostname === HOST;
