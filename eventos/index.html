@@ -651,11 +651,18 @@ function setNear(pos) {
   S.near = pos;
   if (pos && S.data) S.data.events.forEach(e => e._d = e.lat == null ? null : distKm(pos, e));
 }
-function nearMsg(text, isError) {
-  $("near-msg").textContent = text || "";
-  $("near-msg").classList.toggle("err", !!isError);
+// The line next to "near me" is kept as a copy key, not as text, so it follows a change of language.
+function nearMsg(key, vars, isError) {
+  S.nearNote = key ? {key, vars, err: !!isError} : null;
+  paintNearMsg();
+}
+function paintNearMsg() {
+  const m = S.nearNote;
+  $("near-msg").textContent = m ? t(m.key, m.vars) : "";
+  $("near-msg").classList.toggle("err", !!(m && m.err));
 }
 function paintNear() {
+  paintNearMsg();
   $("near").setAttribute("aria-pressed", String(!!S.near));
   $("near").querySelector(".lbl").textContent = t(S.locating ? "near.locating" : "near.chip");
   $("radii").hidden = !S.near;
@@ -679,12 +686,12 @@ async function toggleNear() {
     if (!S.locating) return;
     S.locating = false; setNear(pos);
     const far = distKm(pos, PORTO);
-    nearMsg(far > 40 ? t("near.far", {n: Math.round(far)}) : "");
+    nearMsg(far > 40 ? "near.far" : "", {n: Math.round(far)});
     S.shown = PAGE; render();
   } catch (err) {
     if (!S.locating) return;
     S.locating = false; paintNear();
-    nearMsg(t(err && err.code === 1 ? "near.denied" : "near.failed"), true);
+    nearMsg(err && err.code === 1 ? "near.denied" : "near.failed", null, true);
   }
 }
 
@@ -730,7 +737,7 @@ function loadMapLib() {
     document.head.append(css, js);
   }));
 }
-const mapMsg = key => { $("map").querySelector(".map-msg")?.remove(); if (key) $("map").insertAdjacentHTML("beforeend", `<div class="map-msg">${esc(t(key))}</div>`); };
+const mapMsg = key => { $("map").querySelector(".map-msg")?.remove(); if (key) $("map").insertAdjacentHTML("beforeend", `<div class="map-msg" data-i18n="${key}">${esc(t(key))}</div>`); };
 async function openMap() {
   if (M.map) { M.map.resize(); return; }
   mapMsg("map.loading");
