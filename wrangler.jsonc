@@ -1,0 +1,13 @@
+// Cloudflare Workers (static assets only, no Worker code): serves the site built by scripts/build-site.sh.
+// Workers Builds runs: build `bash scripts/build-site.sh`, deploy `npx wrangler deploy`.
+{
+  "name": "livez",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // any path that isn't a file gets index.html with a 200: that's how artist pages (/miguel) work
+    "not_found_handling": "single-page-application",
+    // /studio → studio.html, /eventos/ → eventos/index.html
+    "html_handling": "auto-trailing-slash"
+  }
+}

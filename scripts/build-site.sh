@@ -1,11 +1,11 @@
 #!/bin/bash
-# Build the public site for Cloudflare Pages: copy ONLY the files below into dist/ (the Pages output
-# directory). Anything not listed here (agenda/ ingest, supabase/, READMEs, og.html…) is never published.
-# Cloudflare Pages settings: build command `bash scripts/build-site.sh`, output directory `dist`.
+# Build the public site for Cloudflare (Workers static assets, see wrangler.jsonc): copy ONLY the files below
+# into dist/. Anything not listed here (agenda/ ingest, supabase/, READMEs, og.html…) is never published.
+# Workers Builds settings: build command `bash scripts/build-site.sh`, deploy command `npx wrangler deploy`.
 #
-# There is deliberately no 404.html in dist/: Pages then serves index.html (HTTP 200) for any path that isn't
-# a file, so artist pages like livez.art/miguel work with a real 200 (index.html reads the handle from the path).
-# /studio is served from studio.html by Pages' clean URLs.
+# No 404.html in dist/: wrangler.jsonc's single-page-application mode serves index.html (HTTP 200) for any path
+# that isn't a file, so artist pages like livez.art/miguel work (index.html reads the handle from the path).
+# /studio is served from studio.html (html_handling).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir -p dist

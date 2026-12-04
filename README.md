@@ -23,9 +23,9 @@ Just open `index.html` in a browser. No build step.
 
 ## Deploy
 
-Cloudflare Pages, from this repo: build command `bash scripts/build-site.sh`, output directory `dist`.
+Cloudflare Workers (static assets, Workers Builds from this repo): build command `bash scripts/build-site.sh`,
+deploy command `npx wrangler deploy`, configured by `wrangler.jsonc` (assets from `dist/`).
 The build copies only the public files (an explicit list in the script) into `dist/`, so `agenda/`,
-`supabase/` and docs are never served. `dist/` has no `404.html` on purpose: Pages then answers any
+`supabase/` and docs are never served. `not_found_handling: single-page-application` answers any
 unknown path with `index.html` and a 200, which is how artist pages (`/miguel`) work. `_headers` sets
-basic security headers. Visits are counted by Cloudflare Web Analytics (cookieless), enabled in the
-Pages project settings.
+basic security headers. Visits are counted by Cloudflare Web Analytics (cookieless).
