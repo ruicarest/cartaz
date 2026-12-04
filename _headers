@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (copied into dist/ by scripts/build-site.sh)
+# Cloudflare response headers (Workers static assets) (copied into dist/ by scripts/build-site.sh)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
