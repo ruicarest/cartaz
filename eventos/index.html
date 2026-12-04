@@ -138,7 +138,7 @@
   .chip.radius{padding:6px 10px;font-weight:500}
   .near-msg{font-size:12px;color:var(--muted);align-self:center}
   .near-msg.err{color:#ff8f78}
-  .geo-note{font-size:12px;color:var(--muted-2);padding-top:2px}
+  .geo-note{color:var(--muted-2)}
   /* list / map switch */
   .summary{flex-wrap:wrap;gap:8px 14px}
   .summary .side{display:flex;align-items:center;gap:14px;margin-left:auto}
@@ -274,13 +274,12 @@
   </div>
 
   <h2 class="intent" id="intent" hidden></h2>
-  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:3px 0 4px"></span></span>
+  <div class="summary"><span class="tally"><span id="count"><span class="sk sk-line" style="display:inline-block;width:96px;margin:0;vertical-align:middle"></span></span><span class="geo-note" id="geo-note" hidden></span></span>
     <span class="side"><button class="linkbtn" id="reset" hidden data-i18n="filters.reset">Limpar filtros</button>
       <span class="view" id="view" role="group" aria-label="Vista" data-i18n-attr="aria-label=view.label" data-wait>
         <button type="button" data-view="lista" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg><span data-i18n="view.list">Lista</span></button>
         <button type="button" data-view="mapa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11V20" stroke-linejoin="round"/></svg><span data-i18n="view.map">Mapa</span></button>
       </span></span></div>
-  <p class="geo-note" id="geo-note" hidden></p>
   <section class="mapwrap" id="mapwrap" hidden>
     <div id="map" role="application" aria-label="Mapa dos eventos" data-i18n-attr="aria-label=map.label"></div>
     <div id="place"></div>
@@ -558,13 +557,12 @@ function render() {
     $("apply-filters").textContent = n ? t("filters.applyN", {n}) : t("filters.applyNone");
     return;
   }
-  if (S.favOnly) $("count").textContent = t("count.favs", {n: list.length});
-  else $("count").textContent = t("count.events", {n: sessions.length}) + (runs.length ? ` · ${t("count.runs", {n: runs.length})}` : "");
+  $("count").textContent = t(S.favOnly ? "count.favs" : "count.events", {n: list.length});   // one number: sessions and what is on for weeks
   // events whose venue has no known place can't be measured or drawn: say how many are left out
   const unplaced = S.favOnly && !mapOn ? 0 : S.near ? S.data.events.filter(e => e.lat == null && matches(e, win, true, true) && runOk(e)).length
     : mapOn ? list.filter(e => e.lat == null).length : 0;
   $("geo-note").hidden = !unplaced;
-  $("geo-note").textContent = unplaced ? t("geo.unplaced", {n: unplaced}) : "";
+  $("geo-note").textContent = unplaced ? ` · ${t("geo.unplaced", {n: unplaced})}` : "";   // on the count's line
   document.querySelectorAll("#view button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === S.view)));
   $("mapwrap").hidden = !mapOn;
   $("list").hidden = mapOn;

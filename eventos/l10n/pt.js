@@ -58,7 +58,6 @@
 
   // list
   "count.events": {one: "{n} evento", other: "{n} eventos"},
-  "count.runs": {one: "{n} exposição ou temporada a decorrer", other: "{n} exposições e temporadas a decorrer"},
   "count.favs": {one: "{n} favorito", other: "{n} favoritos"},
   "day.today": "Hoje · {date}",
   "day.tomorrow": "Amanhã · {date}",
