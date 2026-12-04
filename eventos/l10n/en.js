@@ -75,6 +75,25 @@
   "error.retry": "Try again",
   "more": "Show more",
 
+  // where ("near me") and the map
+  "filters.where": "Where",
+  "near.chip": "Near me",
+  "near.locating": "Locating…",
+  "near.radiusGroup": "Distance",
+  "near.denied": "No access to your location. Allow it in your browser settings and try again.",
+  "near.failed": "Couldn't find where you are. Try again.",
+  "near.far": "You're about {n} km from Porto.",
+  "empty.near": "Nothing found this close to you.<br/>Try a larger distance or other dates.",
+  "geo.unplaced": {one: "{n} event with no known place isn't shown here.", other: "{n} events with no known place aren't shown here."},
+  "view.label": "View",
+  "view.list": "List",
+  "view.map": "Map",
+  "map.label": "Map of events",
+  "map.loading": "Loading the map…",
+  "map.failed": "Couldn't load the map. Try again later.",
+  "map.pick": "Tap a dot on the map to see what's on there.",
+  "map.none": "No events with a known place to show on the map.",
+
   // footer
   "footer.sources": "Sources: {list}.",
   "footer.disclaimer": "Tickets and details come from the original sources; always check there.",

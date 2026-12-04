@@ -159,15 +159,18 @@ as $$
         'start', to_char(e.start_at, 'YYYY-MM-DD"T"HH24:MI'), 'start_date', e.start_date,
         'end_date', e.end_date, 'has_time', e.has_time, 'times', to_jsonb(e.times),
         'venue', e.venue, 'city', e.city, 'zone', e.zone, 'free', e.free, 'family', e.family, 'image', e.image,
+        'lat', round(v.lat::numeric, 5), 'lng', round(v.lng::numeric, 5),   -- the venue's place, when known
         'links', coalesce((select jsonb_agg(jsonb_build_object('source', l.source, 'url', l.url, 'price', l.price))
                            from event_links l where l.event_id = e.id), '[]'))
         order by e.start_date, e.start_at, e.title)
       from events e
+      left join venues v on v.id = e.venue_id
       where e.removed_at is null and coalesce(e.end_date, e.start_date) >= current_date), '[]')
   );
 $$;
-revoke all on function public.agenda_feed() from public;
-grant execute on function public.agenda_feed() to anon, authenticated, service_role;
+-- not callable from the page: public.agenda_feed(p_token), in supabase/migrations, checks Turnstile and calls this
+revoke all on function public.agenda_feed() from public, anon, authenticated;
+grant execute on function public.agenda_feed() to service_role;
 
 -- ---------------------------------------------------------------- favourites (signed-in Livez users)
 -- One row per (user, event). Lives in public so the page can use it directly through the API;

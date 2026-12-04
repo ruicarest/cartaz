@@ -77,6 +77,25 @@
   "error.retry": "Tentar novamente",
   "more": "Mostrar mais",
 
+  // where ("near me") and the map
+  "filters.where": "Onde",
+  "near.chip": "Perto de mim",
+  "near.locating": "A localizar…",
+  "near.radiusGroup": "Distância",
+  "near.denied": "Sem acesso à tua localização. Autoriza-a nas definições do browser e tenta outra vez.",
+  "near.failed": "Não foi possível saber onde estás. Tenta outra vez.",
+  "near.far": "Estás a cerca de {n} km do Porto.",
+  "empty.near": "Nada encontrado tão perto de ti.<br/>Experimenta uma distância maior ou outras datas.",
+  "geo.unplaced": {one: "{n} evento sem local conhecido não aparece aqui.", other: "{n} eventos sem local conhecido não aparecem aqui."},
+  "view.label": "Vista",
+  "view.list": "Lista",
+  "view.map": "Mapa",
+  "map.label": "Mapa dos eventos",
+  "map.loading": "A carregar o mapa…",
+  "map.failed": "Não foi possível carregar o mapa. Tenta outra vez mais tarde.",
+  "map.pick": "Toca num ponto do mapa para ver os eventos desse sítio.",
+  "map.none": "Nenhum evento com local conhecido para mostrar no mapa.",
+
   // footer
   "footer.sources": "Fontes: {list}.",
   "footer.disclaimer": "Os bilhetes e as informações são das fontes originais; confirma sempre lá.",

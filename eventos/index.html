@@ -132,6 +132,27 @@
   .price-label.any{color:var(--muted);font-weight:600}
   @media (max-width:520px){.price-row input[type=range]{flex:1 1 auto}}
   .linkbtn{background:none;border:0;color:var(--accent-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  /* where: "near me" and its radius */
+  .chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:0 0 auto}
+  #radii{display:contents}
+  .chip.radius{padding:6px 10px;font-weight:500}
+  .near-msg{font-size:12px;color:var(--muted);align-self:center}
+  .near-msg.err{color:#ff8f78}
+  .geo-note{font-size:12px;color:var(--muted-2);padding-top:2px}
+  /* list / map switch */
+  .summary{flex-wrap:wrap;gap:8px 14px}
+  .summary .side{display:flex;align-items:center;gap:14px;margin-left:auto}
+  .view{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;flex:0 0 auto}
+  .view button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer}
+  .view button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .view button[aria-pressed="true"]{background:var(--text);color:#141414}
+  /* ---------- map ---------- */
+  .mapwrap{margin-top:12px}
+  #map{position:relative;height:min(66vh,620px);min-height:320px;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+  #map .map-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px}
+  .map-hint{color:var(--muted);font-size:13px;text-align:center;padding:18px 10px 0}
+  #place .day{margin-top:18px}
+  .maplibregl-ctrl-attrib{font-size:11px}
 
   /* ---------- list ---------- */
   .day{margin-top:22px}
@@ -190,6 +211,7 @@
     .ev h3{font-size:14px}
     .ev .where{font-size:12px}
     .ev .img .tag{left:6px;top:6px;font-size:10px;padding:2px 6px}
+    #map{height:56vh}   /* leave room to scroll the page past the map */
   }
 </style>
 </head>
@@ -227,6 +249,11 @@
           <label><span data-i18n="filters.to">até</span> <input type="date" id="to" /></label>
         </div>
         <div class="row" id="cats" role="group" aria-label="Categoria" data-i18n-attr="aria-label=filters.catGroup"><span class="row-label" data-i18n="filters.what">O quê</span><span class="sk sk-chip" style="width:70px"></span><span class="sk sk-chip" style="width:92px"></span><span class="sk sk-chip" style="width:170px"></span><span class="sk sk-chip" style="width:124px"></span><span class="sk sk-chip" style="width:156px"></span><span class="sk sk-chip" style="width:96px"></span><span class="sk sk-chip" style="width:104px"></span><span class="sk sk-chip" style="width:112px"></span><span class="sk sk-chip" style="width:82px"></span></div>
+        <div class="row" id="where" role="group" aria-label="Onde" data-i18n-attr="aria-label=filters.where" hidden><span class="row-label" data-i18n="filters.where">Onde</span>
+          <button class="chip" id="near" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="lbl">Perto de mim</span></button>
+          <span id="radii" role="group" aria-label="Distância" data-i18n-attr="aria-label=near.radiusGroup" hidden></span>
+          <span class="near-msg" id="near-msg" role="status"></span>
+        </div>
         <div class="row price-row" id="price-row" role="group" aria-label="Preço" data-i18n-attr="aria-label=filters.price"><span class="row-label" data-i18n="filters.price">Preço</span>
           <input type="range" id="price" min="0" max="11" step="1" value="11" aria-label="Preço máximo" aria-valuetext="Qualquer preço" data-i18n-attr="aria-label=price.max" />
           <span class="price-label" id="price-label">Qualquer preço</span>
@@ -238,7 +265,17 @@
   </div>
 
   <h2 class="intent" id="intent" hidden></h2>
-  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span><button class="linkbtn" id="reset" hidden data-i18n="filters.reset">Limpar filtros</button></div>
+  <div class="summary"><span id="count"><span class="sk sk-line" style="width:240px;margin:0"></span></span>
+    <span class="side"><button class="linkbtn" id="reset" hidden data-i18n="filters.reset">Limpar filtros</button>
+      <span class="view" id="view" role="group" aria-label="Vista" data-i18n-attr="aria-label=view.label" hidden>
+        <button type="button" data-view="lista" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg><span data-i18n="view.list">Lista</span></button>
+        <button type="button" data-view="mapa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11V20" stroke-linejoin="round"/></svg><span data-i18n="view.map">Mapa</span></button>
+      </span></span></div>
+  <p class="geo-note" id="geo-note" hidden></p>
+  <section class="mapwrap" id="mapwrap" hidden>
+    <div id="map" role="application" aria-label="Mapa dos eventos" data-i18n-attr="aria-label=map.label"></div>
+    <div id="place"></div>
+  </section>
   <main id="list" aria-busy="true"><section class="day"><span class="sk sk-day"></span><div class="grid"><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:74%;height:16px"></span><span class="sk sk-line" style="width:52%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:32%"></span><span class="sk sk-line" style="width:71%;height:16px"></span><span class="sk sk-line" style="width:42%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:35%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:43%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:27%"></span><span class="sk sk-line" style="width:88%;height:16px"></span><span class="sk sk-line" style="width:41%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:36%"></span><span class="sk sk-line" style="width:86%;height:16px"></span><span class="sk sk-line" style="width:46%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:22%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:72%;height:16px"></span><span class="sk sk-line" style="width:47%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article><article class="ev sk-card"><div class="img"><span class="sk"></span></div><div class="body"><span class="sk sk-line" style="width:23%"></span><span class="sk sk-line" style="width:87%;height:16px"></span><span class="sk sk-line" style="width:53%"></span><span class="sk sk-line" style="width:64px;height:24px;margin:8px 0 0"></span></div></article></div></section></main>
   <button class="more" id="more" hidden data-i18n="more">Mostrar mais</button>
 
@@ -393,7 +430,8 @@ async function loadAgenda() {
 // No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
 // and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
 const DEFAULT_ZONE = "distrito";
-const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE, favOnly:false};
+const S = {data:null, date:"tudo", zone:DEFAULT_ZONE, price:ANY_PRICE, cats:new Set(), q:"", from:"", to:"", shown:PAGE, favOnly:false,
+           near:null, radius:2, locating:false, view:"lista"};
 let FAV = new Set();  // ids of the signed-in user's favourite events (see the auth script below)
 
 const $ = id => document.getElementById(id);
@@ -407,6 +445,7 @@ const fmtDay = s => {
   return s === today ? t("day.today", {date: base}) : s === tomorrow ? t("day.tomorrow", {date: base}) : base;
 };
 const fmtShort = s => new Date(s + "T12:00").toLocaleDateString(LOCALE(), {day:"numeric", month:"short"});
+const fmtShortDay = s => new Date(s + "T12:00").toLocaleDateString(LOCALE(), {weekday:"short", day:"numeric", month:"short"});
 
 /** [from, to] as YYYY-MM-DD strings (inclusive) for the active date filter. */
 function window_() {
@@ -434,8 +473,9 @@ const ZONES = [
 ];
 
 /** A dated session matches only on its own day; a run (exhibition, season) when it overlaps the window. */
-function matches(ev, [from, to], withCats) {
+function matches(ev, [from, to], withCats, anywhere) {
   if (S.favOnly) return FAV.has(ev.id) && matchesQuery(ev);
+  if (S.near && !anywhere && !(ev._d != null && ev._d <= S.radius)) return false;
   if (!ZONES.find(z => z.id === S.zone).zones.includes(ev.zone || "porto")) return false;
   if (S.price !== ANY_PRICE) {
     // ~30% of events come without a price (municipal agendas often omit it): keep them under a
@@ -459,8 +499,10 @@ function render() {
   // For a short window (today, tomorrow, a weekend) only exhibitions are safe to list as "on":
   // other runs (weekly classes, seasons with unknown days) may not happen on those days at all.
   const short = (new Date(win[1]) - new Date(win[0])) / 864e5 < 3;
-  const base = S.data.events.filter(e => matches(e, win, false) && (S.favOnly || !e.end_date || !short || e.category === "exposicoes"));
+  const runOk = e => S.favOnly || !e.end_date || !short || e.category === "exposicoes";
+  const base = S.data.events.filter(e => matches(e, win, false) && runOk(e));
   const list = base.filter(e => S.favOnly || !S.cats.size || S.cats.has(e.category));
+  const mapOn = S.view === "mapa";
 
   // category chips with live counts for the current date/search
   const counts = {};
@@ -477,16 +519,16 @@ function render() {
   $("price-label").textContent = priceText(S.price);
   $("price-label").classList.toggle("any", S.price === ANY_PRICE);
   $("range").hidden = S.date !== "datas";
+  paintNear();
 
-
-  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE && !S.favOnly;
+  $("reset").hidden = S.date === "tudo" && !S.cats.size && !S.q && S.zone === DEFAULT_ZONE && S.price === ANY_PRICE && !S.favOnly && !S.near;
   paintFavToggle();
 
   // Dated sessions are grouped by their own day. Runs (exhibitions, seasons without a known
   // session calendar) never pretend to be "today": they go to their own section at the end.
   const sessions = list.filter(e => !e.end_date);
   const runs = list.filter(e => e.end_date);
-  const active = (S.date !== "tudo") + S.cats.size + (S.price !== ANY_PRICE);
+  const active = (S.date !== "tudo") + S.cats.size + (S.price !== ANY_PRICE) + !!S.near;
   $("filter-badge").hidden = !active;
   $("filter-badge").textContent = active;
   $("open-filters").classList.toggle("on", !!active);
@@ -497,6 +539,14 @@ function render() {
   }
   if (S.favOnly) $("count").textContent = t("count.favs", {n: list.length});
   else $("count").textContent = t("count.events", {n: sessions.length}) + (runs.length ? ` · ${t("count.runs", {n: runs.length})}` : "");
+  // events whose venue has no known place can't be measured or drawn: say how many are left out
+  const unplaced = S.favOnly && !mapOn ? 0 : S.near ? S.data.events.filter(e => e.lat == null && matches(e, win, true, true) && runOk(e)).length
+    : mapOn ? list.filter(e => e.lat == null).length : 0;
+  $("geo-note").hidden = !unplaced;
+  $("geo-note").textContent = unplaced ? t("geo.unplaced", {n: unplaced}) : "";
+  document.querySelectorAll("#view button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === S.view)));
+  $("mapwrap").hidden = !mapOn;
+  $("list").hidden = mapOn;
   const groups = new Map();
   sessions.slice(0, S.shown).forEach(e => {
     if (!groups.has(e.start_date)) groups.set(e.start_date, []);
@@ -505,7 +555,7 @@ function render() {
   const catLabel = Object.fromEntries(S.data.categories.map(c => [c.id, catName(c)]));
   // the card opens the ticket page: the first link that has a price (a ticket seller), else the first link
   const mainUrl = e => (e.links.find(l => l.url && l.price != null && l.price !== "") || e.links.find(l => l.url) || {}).url;
-  const card = e => `
+  const card = (e, withDay) => `
         <article class="ev">
           <div class="img" ${e.image ? `style="background-image:url('${esc(e.image)}')"` : ""}>${e.image ? "" : ICONS[e.category] || "✨"}
             <span class="tag">${ICONS[e.category] || ""} ${esc(catLabel[e.category] || e.category)}</span>
@@ -513,26 +563,34 @@ function render() {
           </div>
           <div class="body">
             <div class="top">
+              ${withDay && !e.end_date ? `<span>${esc(fmtShortDay(e.start_date))}</span>` : ""}
               ${e.end_date ? `<span class="run">${esc(t("card.until", {date: fmtShort(e.end_date)}))}</span>`
                 : e.times && e.times.length ? `<span class="time">${esc(e.times.join(" · "))}</span>`
                 : e.has_time ? `<span class="time">${esc(e.start.slice(11,16))}</span>` : `<span>${esc(t("card.timeTbc"))}</span>`}
             </div>
             <h3>${mainUrl(e) ? `<a href="${esc(mainUrl(e))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</h3>
-            <div class="where">${esc(e.venue)}${e.city && e.city !== "Porto" && !norm(e.venue).includes(norm(e.city)) ? ` · ${esc(e.city)}` : ""}</div>
+            <div class="where">${esc(e.venue)}${e.city && e.city !== "Porto" && !norm(e.venue).includes(norm(e.city)) ? ` · ${esc(e.city)}` : ""}${S.near && e._d != null ? ` · ${esc(fmtDist(e._d))}` : ""}</div>
             <div class="links">${e.links.filter(l => l.url).map(l => `
               <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}${showPrice(l.price) ? `<span class="p">${esc(fmtPrice(l.price))}</span>` : ""}</a>`).join("")}
             </div>
           </div>
         </article>`;
   const runsShown = sessions.length <= S.shown;
+  if (mapOn) {
+    $("more").hidden = true;
+    M.list = list; M.card = card;
+    drawMap();
+    saveUrl();
+    return;
+  }
   $("list").innerHTML = list.length ? [...groups.entries()].sort(([a],[b]) => a < b ? -1 : 1).map(([day, evs]) => `
-    <section class="day"><h2>${esc(fmtDay(day))}</h2><div class="grid">${evs.sort(byTime).map(card).join("")}</div></section>`).join("")
+    <section class="day"><h2>${esc(fmtDay(day))}</h2><div class="grid">${evs.sort(byTime).map(e => card(e)).join("")}</div></section>`).join("")
     + (runs.length && runsShown ? `
     <section class="day runs"><h2>${esc(t(short ? "runs.titleShort" : "runs.title"))}</h2>
       <p class="note">${esc(t(short ? "runs.noteShort" : "runs.note"))}</p>
-      <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(card).join("")}</div></section>` : "")
+      <div class="grid">${runs.sort((a, b) => a.end_date < b.end_date ? -1 : 1).map(e => card(e)).join("")}</div></section>` : "")
     : S.favOnly ? `<div class="empty">${S.q ? esc(t("empty.favsSearch")) : t("empty.favs")}</div>`
-    : `<div class="empty">${t("empty.filters")}</div>`;
+    : `<div class="empty">${t(S.near ? "empty.near" : "empty.filters")}</div>`;
   $("more").hidden = sessions.length <= S.shown;
   saveUrl();
 }
@@ -554,12 +612,207 @@ function fmtPrice(p) {
   return isFinite(n) ? (LANG === "pt" ? `${v} €` : `€${v}`) : String(p);
 }
 
+// ---------------------------------------------------------------- where: "near me"
+// The feed gives each event its venue's coordinates (when known). The visitor's position is asked from the
+// browser only when they tap "Perto de mim", and stays in this page: it is never sent anywhere, stored, or
+// put in the address. Distances are worked out here.
+const RADII = [1, 2, 5, 10];   // km
+const PORTO = {lat: 41.1496, lng: -8.6110};   // Aliados
+const distKm = (a, b) => {   // flat-earth distance: exact enough within a district
+  const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) * r / 2), y = (b.lat - a.lat) * r;
+  return 6371 * Math.sqrt(x * x + y * y);
+};
+const fmtDist = km => km < 1 ? `${Math.max(50, Math.round(km * 20) * 50)} m`
+  : `${km.toLocaleString(LOCALE(), {maximumFractionDigits: km < 10 ? 1 : 0})} km`;
+function setNear(pos) {
+  S.near = pos;
+  if (pos && S.data) S.data.events.forEach(e => e._d = e.lat == null ? null : distKm(pos, e));
+}
+function nearMsg(text, isError) {
+  $("near-msg").textContent = text || "";
+  $("near-msg").classList.toggle("err", !!isError);
+}
+function paintNear() {
+  $("near").setAttribute("aria-pressed", String(!!S.near));
+  $("near").querySelector(".lbl").textContent = t(S.locating ? "near.locating" : "near.chip");
+  $("radii").hidden = !S.near;
+  document.querySelectorAll("#radii .chip").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.km) === S.radius)));
+}
+function locate() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) { rej({code: 0}); return; }
+    navigator.geolocation.getCurrentPosition(p => res({lat: p.coords.latitude, lng: p.coords.longitude}), rej,
+      {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
+  });
+}
+async function toggleNear() {
+  if (S.near || S.locating) {   // a second tap switches it off (also while still waiting for the position)
+    S.locating = false; setNear(null); nearMsg(""); S.shown = PAGE; render();
+    return;
+  }
+  S.locating = true; nearMsg(""); paintNear();
+  try {
+    const pos = await locate();
+    if (!S.locating) return;
+    S.locating = false; setNear(pos);
+    const far = distKm(pos, PORTO);
+    nearMsg(far > 40 ? t("near.far", {n: Math.round(far)}) : "");
+    S.shown = PAGE; render();
+  } catch (err) {
+    if (!S.locating) return;
+    S.locating = false; paintNear();
+    nearMsg(t(err && err.code === 1 ? "near.denied" : "near.failed"), true);
+  }
+}
+
+// ---------------------------------------------------------------- map view
+// MapLibre GL and the map itself (OpenFreeMap, built from OpenStreetMap) are only fetched when the map is
+// first opened. One dot per venue, with how many of the listed events it has; dots merge when zoomed out.
+// Tapping a dot lists that venue's events under the map.
+const MAPLIBRE = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl";
+const MAP_STYLE = "https://tiles.openfreemap.org/styles/dark";
+const PLACE_PAGE = 24;
+const M = {lib: null, map: null, ready: false, list: [], card: null, places: new Map(), sel: null, sig: "", shown: PLACE_PAGE};
+const fc = features => ({type: "FeatureCollection", features});
+const pt = (lng, lat, properties) => ({type: "Feature", geometry: {type: "Point", coordinates: [lng, lat]}, properties});
+function ring(c, km) {   // the "near me" radius, as a polygon
+  const pts = [];
+  for (let i = 0; i <= 64; i++) {
+    const a = i / 64 * 2 * Math.PI;
+    pts.push([c.lng + km / (111.32 * Math.cos(c.lat * Math.PI / 180)) * Math.cos(a), c.lat + km / 111.32 * Math.sin(a)]);
+  }
+  return {type: "Feature", geometry: {type: "Polygon", coordinates: [pts]}, properties: {}};
+}
+/** The listed events grouped by where they are: key → {k, lat, lng, name, events}. */
+function placesOf(list) {
+  const m = new Map();
+  for (const e of list) {
+    if (e.lat == null) continue;
+    const k = `${e.lat},${e.lng}`;
+    let p = m.get(k);
+    if (!p) m.set(k, p = {k, lat: e.lat, lng: e.lng, names: {}, events: []});
+    p.events.push(e);
+    p.names[e.venue] = (p.names[e.venue] || 0) + 1;
+  }
+  for (const p of m.values()) p.name = Object.keys(p.names).sort((a, b) => p.names[b] - p.names[a] || a.length - b.length)[0];
+  return m;
+}
+function loadMapLib() {
+  return M.lib || (M.lib = new Promise((res, rej) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = `${MAPLIBRE}.css`;
+    const js = document.createElement("script");
+    js.src = `${MAPLIBRE}.js`; js.onload = res;
+    js.onerror = () => { M.lib = null; js.remove(); css.remove(); rej(new Error("map library")); };
+    document.head.append(css, js);
+  }));
+}
+const mapMsg = key => { $("map").querySelector(".map-msg")?.remove(); if (key) $("map").insertAdjacentHTML("beforeend", `<div class="map-msg">${esc(t(key))}</div>`); };
+async function openMap() {
+  if (M.map) { M.map.resize(); return; }
+  mapMsg("map.loading");
+  try { await loadMapLib(); }
+  catch { mapMsg("map.failed"); return; }
+  if (M.map) return;
+  const map = M.map = new maplibregl.Map({container: "map", style: MAP_STYLE, center: [PORTO.lng, PORTO.lat], zoom: 12.3,
+    minZoom: 7, maxZoom: 18, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false});
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
+  map.on("error", e => { if (!M.ready) { console.error("map:", e.error && e.error.message); mapMsg("map.failed"); } });
+  map.on("load", () => {
+    mapMsg("");
+    // OpenFreeMap's dark style is almost black on black: lift the streets, the water and the names a little
+    for (const l of map.getStyle().layers) {
+      const src = l["source-layer"];
+      try {
+        if (l.type === "background") map.setPaintProperty(l.id, "background-color", "#15151c");
+        else if (l.type === "symbol") { map.setPaintProperty(l.id, "text-color", src === "place" ? "#c9c6d2" : "#8f8c9b"); map.setPaintProperty(l.id, "text-halo-color", "#0e0e12"); }
+        else if (l.type === "line" && src === "transportation") map.setPaintProperty(l.id, "line-color", /rail|tunnel/.test(l.id) ? "#2a2a35" : "#33333f");
+        else if (l.type === "fill" && src === "water") map.setPaintProperty(l.id, "fill-color", "#0b1320");
+        else if (l.type === "fill" && src === "building") map.setPaintProperty(l.id, "fill-color", "#1b1b24");
+        else if (l.type === "fill" && (src === "park" || src === "landcover")) map.setPaintProperty(l.id, "fill-color", "#141b18");
+      } catch {}
+    }
+    map.addSource("places", {type: "geojson", data: fc([]), cluster: true, clusterRadius: 38, clusterMaxZoom: 15,
+      clusterProperties: {sum: ["+", ["get", "n"]]}});
+    map.addSource("me", {type: "geojson", data: fc([])});
+    map.addLayer({id: "ring-fill", type: "fill", source: "me", filter: ["==", ["geometry-type"], "Polygon"],
+      paint: {"fill-color": "#5aa2ff", "fill-opacity": .07}});
+    map.addLayer({id: "ring", type: "line", source: "me", filter: ["==", ["geometry-type"], "Polygon"],
+      paint: {"line-color": "#5aa2ff", "line-width": 1.5, "line-opacity": .8, "line-dasharray": [2, 2]}});
+    map.addLayer({id: "clusters", type: "circle", source: "places", filter: ["has", "point_count"],
+      paint: {"circle-color": "#ff5638", "circle-opacity": .92, "circle-stroke-width": 2, "circle-stroke-color": "#0e0e12",
+              "circle-radius": ["interpolate", ["linear"], ["get", "sum"], 2, 14, 40, 20, 400, 30]}});
+    map.addLayer({id: "place", type: "circle", source: "places", filter: ["!", ["has", "point_count"]],
+      paint: {"circle-color": "#ff5638", "circle-stroke-width": 2.5, "circle-stroke-color": "#0e0e12",
+              "circle-radius": ["interpolate", ["linear"], ["get", "n"], 1, 10, 10, 13, 80, 18]}});
+    map.addLayer({id: "counts", type: "symbol", source: "places",
+      layout: {"text-field": ["to-string", ["coalesce", ["get", "sum"], ["get", "n"]]], "text-font": ["Noto Sans Regular"],
+               "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true},
+      paint: {"text-color": "#fff"}});
+    map.addLayer({id: "me", type: "circle", source: "me", filter: ["==", ["geometry-type"], "Point"],
+      paint: {"circle-color": "#5aa2ff", "circle-radius": 7, "circle-stroke-width": 3, "circle-stroke-color": "#fff"}});
+    map.on("click", "clusters", async e => {
+      const f = e.features[0];
+      const zoom = await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);
+      map.easeTo({center: f.geometry.coordinates, zoom: Math.min(zoom, 17)});
+    });
+    map.on("click", "place", e => selectPlace(e.features[0].properties.k));
+    for (const id of ["clusters", "place"]) {
+      map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
+      map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
+    }
+    M.ready = true;
+    drawMap();
+  });
+}
+/** Put the listed events (M.list, set by render) on the map and refresh the venue panel under it. */
+function drawMap() {
+  M.places = placesOf(M.list);
+  if (M.sel && !M.places.has(M.sel)) M.sel = null;
+  paintPlace();
+  if (!M.ready) return;
+  const map = M.map;
+  map.resize();
+  map.getSource("places").setData(fc([...M.places.values()].map(p => pt(p.lng, p.lat, {k: p.k, n: p.events.length}))));
+  map.getSource("me").setData(fc(S.near ? [ring(S.near, S.radius), pt(S.near.lng, S.near.lat, {})] : []));
+  map.setPaintProperty("place", "circle-stroke-color", ["case", ["==", ["get", "k"], M.sel || ""], "#fff", "#0e0e12"]);
+  // move the map only when what is shown changed, not on every repaint (a heart, the language…)
+  const sig = [S.date, S.from, S.to, [...S.cats], S.price, S.q, S.zone, S.favOnly, S.near && S.near.lat, S.near && S.near.lng, S.radius].join("|");
+  if (sig === M.sig) return;
+  M.sig = sig;
+  const b = new maplibregl.LngLatBounds();
+  if (S.near) ring(S.near, S.radius).geometry.coordinates[0].forEach(c => b.extend(c));
+  else if (M.places.size && M.places.size <= 40) M.places.forEach(p => b.extend([p.lng, p.lat]));
+  if (!b.isEmpty()) map.fitBounds(b, {padding: 48, maxZoom: 15, duration: 500});
+  else map.easeTo({center: [PORTO.lng, PORTO.lat], zoom: 12.3, duration: 500});   // the whole agenda: start on the city
+}
+function selectPlace(k) {
+  M.sel = k; M.shown = PLACE_PAGE;
+  if (M.ready) M.map.setPaintProperty("place", "circle-stroke-color", ["case", ["==", ["get", "k"], k], "#fff", "#0e0e12"]);
+  paintPlace();
+  $("place").scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function paintPlace() {
+  const p = M.sel && M.places.get(M.sel);
+  if (!p) {
+    $("place").innerHTML = `<p class="map-hint">${esc(t(M.places.size ? "map.pick" : "map.none"))}</p>`;
+    return;
+  }
+  // dated sessions first, in order; then what is running (exhibitions, seasons), ending soonest first
+  const when = e => e.end_date ? `9${e.end_date}` : `${e.start_date} ${(e.times && e.times[0]) || (e.has_time ? e.start.slice(11, 16) : "99:99")}`;
+  const evs = [...p.events].sort((a, b) => when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : 0);
+  $("place").innerHTML = `<section class="day"><h2>${esc(p.name)} · ${esc(t("count.events", {n: evs.length}))}</h2>
+    <div class="grid">${evs.slice(0, M.shown).map(e => M.card(e, true)).join("")}</div>
+    ${evs.length > M.shown ? `<button class="more" type="button" id="place-more">${esc(t("more"))}</button>` : ""}</section>`;
+}
+
 // Topic pages (intents.js): livez.art/eventos/hoje, /eventos/concertos… are the agenda with one filter on.
 const INTENTS = window.AGENDA_INTENTS || {};
 const pathIntent = () => { const m = location.pathname.match(/^\/eventos\/([a-z-]+)\/?$/); return m && INTENTS[m[1]] ? m[1] : null; };
 /** The topic whose filter is exactly what is selected now (one date or one category, nothing else), or null. */
 function activeIntent() {
-  if (S.q || S.favOnly || S.price !== ANY_PRICE || S.zone !== DEFAULT_ZONE) return null;
+  if (S.q || S.favOnly || S.price !== ANY_PRICE || S.zone !== DEFAULT_ZONE || S.near || S.view !== "lista") return null;
   return Object.keys(INTENTS).find(k => {
     const it = INTENTS[k];
     return it.date ? S.date === it.date && !S.cats.size : S.date === "tudo" && S.cats.size === 1 && S.cats.has(it.cat);
@@ -575,6 +828,8 @@ function saveUrl() {
   if (S.price !== ANY_PRICE) p.set("preco", PRICE_STEPS[S.price]);
   if (S.q) p.set("q", S.q);
   if (S.favOnly) p.set("favoritos", "1");
+  if (S.near) p.set("perto", S.radius);   // the radius only: the position itself never goes in the address
+  if (S.view === "mapa") p.set("vista", "mapa");
   // through the Worker, a selection that is a topic gets that topic's address, anything else the agenda's
   const slug = SERVER ? activeIntent() : null;
   history.replaceState(null, "", slug ? `/eventos/${slug}`
@@ -598,6 +853,8 @@ function loadUrl() {
   if (pr >= 0) S.price = pr;
   S.q = p.get("q") || "";
   S.favOnly = p.get("favoritos") === "1";  // dropped again if nobody is signed in
+  if (RADII.includes(Number(p.get("perto")))) { S.radius = Number(p.get("perto")); S.wantNear = true; }
+  if (p.get("vista") === "mapa") S.view = "mapa";
 }
 
 const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>`;
@@ -682,11 +939,34 @@ async function boot() {
   price.addEventListener("input", () => { S.price = Number(price.value); S.shown = PAGE; render(); });
   $("more").addEventListener("click", () => { S.shown += PAGE; render(); });
 
+  // where: "near me" (only where the browser can tell: a secure page with geolocation) and its radius
+  if (navigator.geolocation && window.isSecureContext) {
+    RADII.forEach(km => { const b = chip(km, `${km} km`); b.classList.add("radius"); b.dataset.km = km; $("radii").append(b); });
+    $("where").hidden = false;
+    $("near").addEventListener("click", toggleNear);
+    $("radii").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      S.radius = Number(b.dataset.km); S.shown = PAGE; render();
+    });
+    // a reloaded or shared "near me" address: only if this browser already lets the page know where it is
+    if (S.wantNear && navigator.permissions) {
+      navigator.permissions.query({name: "geolocation"}).then(st => { if (st.state === "granted" && !S.near) toggleNear(); }, () => {});
+    }
+  }
+  // list / map
+  $("view").hidden = false;
+  $("view").addEventListener("click", e => {
+    const b = e.target.closest("button[data-view]"); if (!b || b.dataset.view === S.view) return;
+    S.view = b.dataset.view; S.shown = PAGE; render();
+    if (S.view === "mapa") openMap();
+  });
+  $("place").addEventListener("click", e => { if (e.target.closest("#place-more")) { M.shown += PLACE_PAGE; paintPlace(); } });
+
   // phone filter drawer: changes are staged and only applied with "Aplicar"; closing discards them
   const panel = $("filter-panel"), backdrop = $("backdrop"), opener = $("open-filters");
   let saved = null;
   const openDrawer = () => {
-    saved = {date: S.date, cats: new Set(S.cats), price: S.price, from: S.from, to: S.to};
+    saved = {date: S.date, cats: new Set(S.cats), price: S.price, from: S.from, to: S.to, near: S.near, radius: S.radius};
     S.staging = true;
     panel.classList.add("open"); backdrop.hidden = false; opener.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
@@ -696,7 +976,8 @@ async function boot() {
   const closeDrawer = apply => {
     if (!S.staging) return;
     if (!apply && saved) {
-      Object.assign(S, {date: saved.date, cats: saved.cats, price: saved.price, from: saved.from, to: saved.to});
+      Object.assign(S, {date: saved.date, cats: saved.cats, price: saved.price, from: saved.from, to: saved.to, radius: saved.radius, locating: false});
+      setNear(saved.near); nearMsg("");
       $("from").value = S.from; $("to").value = S.to;
     }
     S.staging = false; S.shown = PAGE;
@@ -711,16 +992,19 @@ async function boot() {
   backdrop.addEventListener("click", () => closeDrawer(false));
   $("apply-filters").addEventListener("click", () => closeDrawer(true));
   $("clear-filters").addEventListener("click", () => {
-    S.date = "tudo"; S.cats.clear(); S.price = ANY_PRICE; S.from = S.to = ""; $("from").value = $("to").value = ""; render();
+    S.date = "tudo"; S.cats.clear(); S.price = ANY_PRICE; S.from = S.to = ""; $("from").value = $("to").value = "";
+    S.locating = false; setNear(null); nearMsg(""); render();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(false); });
   matchMedia("(min-width: 768px)").addEventListener("change", e => { if (e.matches) closeDrawer(true); });
   $("reset").addEventListener("click", () => {
-    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; S.favOnly = false; $("q").value = ""; S.shown = PAGE; render();
+    S.date = "tudo"; S.zone = DEFAULT_ZONE; S.price = ANY_PRICE; S.cats.clear(); S.q = ""; S.from = S.to = ""; S.favOnly = false; $("q").value = "";
+    S.locating = false; setNear(null); nearMsg(""); S.shown = PAGE; render();
   });
 
   document.addEventListener("langchange", () => { relabelChips(); paintFooter(); render(); });
   render();
+  if (S.view === "mapa") openMap();
   // on narrow screens, bring the active chips (e.g. from a shared link) into view
   ["dates", "cats"].forEach(id => {
     const row = $(id), on = row.querySelector(`.chip[aria-pressed="true"]:not([data-id="tudo"]):not([data-id="*"]):not([data-id="${DEFAULT_ZONE}"])`);
@@ -845,14 +1129,16 @@ boot();
   $("logout").addEventListener("click", async () => { $("me-menu").hidden = true; await sb.auth.signOut(); });
 
   // ---- hearts on the cards
-  $("list").addEventListener("click", ev => {
+  const onHeart = ev => {
     const b = ev.target.closest(".fav");
     if (!b) return;
     ev.preventDefault(); ev.stopPropagation();
     const id = b.dataset.id;
     if (!user) { store(PENDING, id); openLogin("login.reasonFav"); return; }
     setFav(id, !FAV.has(id));
-  });
+  };
+  $("list").addEventListener("click", onHeart);
+  $("place").addEventListener("click", onHeart);   // the map's venue panel
 
   sb.auth.onAuthStateChange((_evt, session) => {
     const u = session ? session.user : null;

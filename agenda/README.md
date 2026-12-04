@@ -81,6 +81,8 @@ The ingest reads the service key from `~/.config/agenda-porto/supabase.env` (`SU
 - **"Today" means today.** A source that gives a start→end range gets expanded to its real session days wherever the data allows. Exhibitions and seasons without known days are listed separately as running ("a decorrer"). For a short window (today, tomorrow, a weekend) that list holds only exhibitions.
 - **Area.** A postal code of 4000–4399 means the Porto municipality; otherwise coordinates decide (within 7 km of Aliados counts as Porto, within 22 km as Grande Porto). BOL's "Porto" locality means the district, so it is never trusted on its own. A ticketing site's venue name with no address is matched against what other sources know about the same venue (`place_venues`), which also builds the `venues` table.
 
+- **Where.** Each venue gets coordinates: from its sources when they give them, otherwise from OpenStreetMap (`geocode.py`: Nominatim, one lookup per venue, answers kept in `data/geocode.json`; an answer must be in the venue's town and carry the venue's own words, and `MANUAL` in that file fixes what it gets wrong). A refresh looks up at most 40 new venues; `python3 geocode.py` does all of them. The feed sends each event's venue coordinates, and the page uses them for "Perto de mim" (the visitor's position stays in the browser) and for the map view (MapLibre GL with OpenFreeMap's tiles, loaded only when the map is opened). Events whose venue has no known place are left out of both, with a count.
+
 ## Languages
 
 All of the page's copy is in `../eventos/l10n/pt.js` and `../eventos/l10n/en.js` (same keys; a key missing in English falls back to

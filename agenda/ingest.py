@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 
+import geocode
 from sources.common import NOW, clean, fetch, from_jsonld, jsonld_events, parse_dt  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -587,6 +588,9 @@ def main() -> int:
         write_atomic(RAW_CACHE, json.dumps({"raw": raw, "report": report}, ensure_ascii=False, default=str))
 
     venues = place_venues(raw)
+    # venues the sources don't place get coordinates from OpenStreetMap, a few new ones per run (geocode.py)
+    placed = geocode.fill(venues, budget=0 if "--cached" in sys.argv else 40)
+    print(f"  venues: {len(venues)}, coordinates: {placed}", file=sys.stderr)
     events: list[dict] = []
     by_day: dict[str, list[dict]] = {}
     for r in raw:

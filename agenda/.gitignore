@@ -5,3 +5,4 @@ data/refresh.log
 *.tmp
 supabase/.temp/
 data/events.json
+data/geocode.json
