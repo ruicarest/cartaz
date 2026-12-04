@@ -108,10 +108,11 @@ async function landing(request, env, url) {
   const description = tr("site", lang, "meta.homeDescription");
   const page = await shell(env, url, "/");
   return render(page, {
-    set: "site", lang, title, description, path: LANDING, alternates: true,
+    set: "site", lang, title, description, path: LANDING, alternates: true, explicitEn: url.searchParams.get("lang") === "en",
     jsonld: [{ "@context": "https://schema.org", "@graph": [
       ...SITE_GRAPH,
-      { "@type": "WebPage", "@id": langUrl(LANDING, lang), url: langUrl(LANDING, lang), name: title, description,
+      { "@type": "WebPage", "@id": langUrl(LANDING, url.searchParams.get("lang") === "en" ? "en" : "pt"),
+        url: langUrl(LANDING, url.searchParams.get("lang") === "en" ? "en" : "pt"), name: title, description,
         inLanguage: LOCALE[lang], isPartOf: { "@id": SITE + "/#site" } },
     ] }],
     // the page shows the landing instead of an artist: same as index.html's showLanding()
@@ -126,7 +127,7 @@ async function privacy(request, env, url) {
   const lang = pickLang(request, url);
   const page = await shell(env, url, "/privacy");
   return render(page, {
-    set: "site", lang, path: "/privacy", alternates: true,
+    set: "site", lang, path: "/privacy", alternates: true, explicitEn: url.searchParams.get("lang") === "en",
     title: tr("site", lang, "privacy.docTitle"), description: tr("site", lang, "meta.privacyDescription"),
   });
 }
@@ -142,7 +143,7 @@ async function agenda(request, env, ctx, url) {
   ]);
   const events = Array.isArray(sample) ? sample : [];
   const jsonld = [{ "@context": "https://schema.org", "@graph": SITE_GRAPH }, {
-    "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: langUrl("/eventos/", lang),
+    "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: langUrl("/eventos/", url.searchParams.get("lang") === "en" ? "en" : "pt"),
     inLanguage: LOCALE[lang], isPartOf: { "@id": SITE + "/#site" },
     ...(events.length ? { mainEntity: { "@type": "ItemList", itemListElement: events.map((e, i) => ({
       "@type": "ListItem", position: i + 1, item: {
@@ -154,7 +155,7 @@ async function agenda(request, env, ctx, url) {
   }];
   const html = events.length ? sampleHtml(events, lang) : "";
   return render(page, {
-    set: "agenda", lang, title, description, path: "/eventos/", alternates: true, jsonld,
+    set: "agenda", lang, title, description, path: "/eventos/", alternates: true, explicitEn: url.searchParams.get("lang") === "en", jsonld,
     extra: r => html ? r.on("main#list", { element(e) { e.setInnerContent(html, { html: true }); } }) : r,
   });
 }
@@ -280,7 +281,9 @@ function render(page, o) {
   if (o.title) r = r.on("title", { element(e) { e.setInnerContent(o.title); } });
   if (o.noindex) r = r.on("head", { element(e) { e.append('<meta name="robots" content="noindex" />\n', { html: true }); } });
   if (!o.bare) {
-    const canonical = o.alternates ? langUrl(o.path, o.lang) : SITE + o.path;
+    // The plain address is the default (Portuguese) location, even when a visitor's browser got it in English;
+    // only an address that says lang=en is the English location. Otherwise canonical and hreflang disagree.
+    const canonical = o.alternates && o.explicitEn ? langUrl(o.path, "en") : o.alternates ? langUrl(o.path, "pt") : SITE + o.path;
     const image = o.image || SITE + "/og.png?v=2";      // ?v: link previews cache the image by address
     const head = [
       `<meta name="description" content="${esc(o.description)}" />`,
