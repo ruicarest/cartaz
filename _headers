@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers (copied into dist/ by scripts/build-site.sh)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
