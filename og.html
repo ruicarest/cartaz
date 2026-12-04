@@ -1,6 +1,9 @@
 <!doctype html>
-<!-- The share card (og.png, 1200×630): the Livez brand only. Not published; render it with
-     "Google Chrome" --headless=new --screenshot=og.png --window-size=1200,630 --hide-scrollbars og.html -->
+<!-- The share cards (1200×630). Not published; render each with headless Chrome:
+       "Google Chrome" --headless=new --screenshot=og.png --window-size=1200,630 --hide-scrollbars "og.html"
+       "Google Chrome" --headless=new --screenshot=og-artists.png … "og.html?artistas"
+     og.png is for the public (the Porto agenda); og-artists.png for the artists' landing page and artist
+     pages without a picture. -->
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8" />
@@ -38,15 +41,24 @@
     <div class="mid">
       <div class="dot"><img src="logo-dark.png" alt="" /></div>
       <div>
-        <h1>Livez</h1>
-        <div class="tag">O teu próximo espetáculo, <b>sempre atualizado.</b></div>
+        <h1 id="name">Agenda Porto</h1>
+        <div class="tag" id="tag">Tudo o que acontece no Porto, <b>num só sítio.</b></div>
       </div>
     </div>
 
     <div class="bottom">
       <div class="url">livez.art</div>
-      <div class="kinds">Standup · Improviso · Teatro · Concertos</div>
+      <div class="kinds" id="kinds">Concertos · Teatro · Comédia · Cinema · Exposições</div>
     </div>
   </div>
+  <script>
+    if (location.search.indexOf("artistas") >= 0) {
+      document.getElementById("name").textContent = "Livez";
+      document.getElementById("tag").innerHTML = "O teu próximo espetáculo, <b>sempre atualizado.</b>";
+      document.getElementById("kinds").textContent = "Standup · Improviso · Teatro · Concertos";
+    } else {
+      document.querySelector("h1").style.fontSize = "124px";
+    }
+  </script>
 </body>
 </html>

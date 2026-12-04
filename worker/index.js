@@ -108,7 +108,7 @@ async function landing(request, env, url) {
   const description = tr("site", lang, "meta.homeDescription");
   const page = await shell(env, url, "/");
   return render(page, {
-    set: "site", lang, title, description, path: LANDING, alternates: true, explicitEn: url.searchParams.get("lang") === "en",
+    set: "site", lang, title, description, path: LANDING, artistsCard: true, alternates: true, explicitEn: url.searchParams.get("lang") === "en",
     jsonld: [{ "@context": "https://schema.org", "@graph": [
       ...SITE_GRAPH,
       { "@type": "WebPage", "@id": langUrl(LANDING, url.searchParams.get("lang") === "en" ? "en" : "pt"),
@@ -236,7 +236,7 @@ async function artistPage(request, env, ctx, url, handle) {
   }];
 
   return render(await shell(env, url, "/"), {
-    set: "site", lang, title, description, path: "/" + a.handle, jsonld, ogType: "profile",
+    set: "site", lang, title, description, path: "/" + a.handle, jsonld, ogType: "profile", artistsCard: true,
     noindex: !!a.hidden_from_search,            // demo profiles: open by link, not listed by search engines
     image: a.avatar_url || null,
     extra: r => r
@@ -284,7 +284,8 @@ function render(page, o) {
     // The plain address is the default (Portuguese) location, even when a visitor's browser got it in English;
     // only an address that says lang=en is the English location. Otherwise canonical and hreflang disagree.
     const canonical = o.alternates && o.explicitEn ? langUrl(o.path, "en") : o.alternates ? langUrl(o.path, "pt") : SITE + o.path;
-    const image = o.image || SITE + "/og.png?v=2";      // ?v: link previews cache the image by address
+    // og.png is the agenda's card (for the public); og-artists.png the one for the artists' side.
+    const image = o.image || SITE + (o.artistsCard ? "/og-artists.png" : "/og.png?v=3");   // ?v: previews cache by address
     const head = [
       `<meta name="description" content="${esc(o.description)}" />`,
       `<link rel="canonical" href="${esc(canonical)}" />`,
