@@ -3,7 +3,8 @@
 // that HTML; most of them never run the page's scripts.
 //
 //   /                 → /eventos/ (livez.art opens the Porto agenda); /?artistas is the artists' landing page
-//   /<handle>         artist page: the artist's name, bio, image and upcoming shows in the head; 404 if unknown
+//   /<handle>         artist page: the artist's name, bio, image and upcoming shows in the head; 404 if unknown;
+//                     noindex and out of the sitemap when artists.hidden_from_search
 //   /eventos/         agenda: language, head tags and a small sample of the week (public.agenda_teaser())
 //   /privacy          language and head tags
 //   /robots.txt, /sitemap.xml   generated here
@@ -180,7 +181,7 @@ function sampleHtml(events, lang) {
 async function artistPage(request, env, ctx, url, handle) {
   const found = await cached(ctx, "artist:" + handle, 300, async () => {
     const rows = await supabase("/rest/v1/artists?handle=eq." + encodeURIComponent(handle)
-      + "&select=handle,name,bio,city,avatar_url,is_group,instagram,youtube,tiktok,linkedin,website,"
+      + "&select=handle,name,bio,city,avatar_url,is_group,hidden_from_search,instagram,youtube,tiktok,linkedin,website,"
       + "event_artists(status,event:events(title,kind,venue,city,starts_at,ticket_url,ticket_status,price_cents,currency,image_url))");
     if (!Array.isArray(rows)) return undefined;                     // Supabase unreachable: don't cache, don't 404
     return rows[0] || { missing: true };
@@ -234,6 +235,7 @@ async function artistPage(request, env, ctx, url, handle) {
 
   return render(await shell(env, url, "/"), {
     set: "site", lang, title, description, path: "/" + a.handle, jsonld, ogType: "profile",
+    noindex: !!a.hidden_from_search,            // demo profiles: open by link, not listed by search engines
     image: a.avatar_url || null,
     extra: r => r
       .on("section.profile h1", { element(e) { e.setInnerContent(a.name); } })
@@ -278,7 +280,7 @@ function render(page, o) {
   if (o.noindex) r = r.on("head", { element(e) { e.append('<meta name="robots" content="noindex" />\n', { html: true }); } });
   if (!o.bare) {
     const canonical = o.alternates ? langUrl(o.path, o.lang) : SITE + o.path;
-    const image = o.image || SITE + "/og.png";
+    const image = o.image || SITE + "/og.png?v=2";      // ?v: link previews cache the image by address
     const head = [
       `<meta name="description" content="${esc(o.description)}" />`,
       `<link rel="canonical" href="${esc(canonical)}" />`,
@@ -328,7 +330,7 @@ function robots(production) {
 }
 
 async function sitemap(ctx) {
-  const artists = await cached(ctx, "sitemap-artists", 3600, () => supabase("/rest/v1/artists?select=handle&order=handle"));
+  const artists = await cached(ctx, "sitemap-artists", 3600, () => supabase("/rest/v1/artists?select=handle&hidden_from_search=is.false&order=handle"));
   const alt = path => ["pt", "en"].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(langUrl(path, l))}"/>`).join("")
     + `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(langUrl(path, "pt"))}"/>`;
   const both = path => ["pt", "en"].map(l => `<url><loc>${esc(langUrl(path, l))}</loc>${alt(path)}</url>`).join("\n");
