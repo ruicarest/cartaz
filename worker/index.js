@@ -216,7 +216,8 @@ function windowLabel(slug, lang) {
   return first + (lang === "pt" ? " a " : sameMonth ? "–" : " – ") + fmt(to, { day: "numeric", month: "long" });
 }
 
-/** A sample in the page's own markup (section.day > .grid > article.ev); the page replaces it with the full list. */
+/** A sample in the page's own markup (section.day > .grid > article.ev); the page replaces it with the full list.
+ *  It has no pictures or links: skeletons hold their place (.ev.sample in eventos/index.html), so nothing jumps. */
 function sampleHtml(events, lang) {
   const today = dayInLisbon(0), tomorrow = dayInLisbon(1);
   const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -229,10 +230,11 @@ function sampleHtml(events, lang) {
       : key === today ? tr("agenda", lang, "day.today", { date: fmt(key) })
       : key === tomorrow ? tr("agenda", lang, "day.tomorrow", { date: fmt(key) }) : fmt(key);
     out += `<section class="day"><h2>${esc(label)}</h2><div class="grid">` + evs.map(e => `
-      <article class="ev"><div class="body">
-        <div class="top"><span class="time">${esc(e.until ? tr("agenda", lang, "card.until", { date: short(e.until) }) : e.time || tr("agenda", lang, "card.timeTbc"))}</span><span>${esc(e.category || "")}</span></div>
+      <article class="ev sample"><div class="img"><span class="sk"></span>${e.category ? `<span class="tag">${esc(e.category)}</span>` : ""}</div><div class="body">
+        <div class="top"><span class="time">${esc(e.until ? tr("agenda", lang, "card.until", { date: short(e.until) }) : e.time || tr("agenda", lang, "card.timeTbc"))}</span></div>
         <h3>${esc(e.title)}</h3>
         <div class="where">${esc(e.venue || "")}${e.city && e.city !== "Porto" && !(e.venue || "").includes(e.city) ? " · " + esc(e.city) : ""}</div>
+        <div class="links"><span class="sk" style="width:64px;height:27px"></span></div>
       </div></article>`).join("") + `</div></section>`;
   }
   return out;
