@@ -1,7 +1,7 @@
 // Agenda Porto: English copy. Same keys as pt.js (a missing key falls back to Portuguese).
 (window.L10N = window.L10N || {}).en = {
   "meta.title": "Agenda Porto — what's on in Porto today and this week | Livez",
-  "meta.description": "Every event in Porto in one place: concerts, theatre, comedy, cinema, exhibitions and more.",
+  "meta.description": "What's on in Porto today, tomorrow and this weekend: concerts, theatre, comedy, cinema, exhibitions and markets. Every event in the city in one place.",
 
   // header and account
   "fav.toggle": "Favourites",

@@ -59,9 +59,9 @@ async function route(request, env, ctx, url, path, production) {
     const u = url.searchParams.get("u");            // old links: /?u=handle
     if (u && HANDLE_RE.test(u.toLowerCase())) return Response.redirect(url.origin + "/" + u.toLowerCase(), 301);
     if (url.searchParams.has("artistas")) return landing(request, env, url);
-    // livez.art opens the Porto agenda (index.html does the same in the browser, for hosts without this Worker).
-    // Temporary on purpose: what the front page is may change. The browser keeps the #hash (auth tokens).
-    return Response.redirect(url.origin + "/eventos/" + url.search, 302);
+    // livez.art opens the Porto agenda, the page search traffic should land on (index.html does the same in the
+    // browser, for hosts without this Worker). The browser keeps the #hash (auth tokens).
+    return Response.redirect(url.origin + "/eventos/" + url.search, 301);
   }
   if (path === "/eventos" || path === "/eventos/" || path === "/eventos/index.html") return agenda(request, env, ctx, url);
   if (path === "/privacy" || path === "/privacy.html" || path === "/privacy/") return privacy(request, env, url);
@@ -96,7 +96,8 @@ const langUrl = (path, lang) => SITE + path + (lang === "en" ? (path.includes("?
 const LANDING = "/?artistas";
 const SITE_GRAPH = [
   { "@type": "Organization", "@id": SITE + "/#org", name: "Livez", url: SITE + "/", logo: SITE + "/favicon.png" },
-  { "@type": "WebSite", "@id": SITE + "/#site", name: "Livez", url: SITE + "/", publisher: { "@id": SITE + "/#org" } },
+  { "@type": "WebSite", "@id": SITE + "/#site", name: "Livez", alternateName: "Agenda Porto", url: SITE + "/",
+    publisher: { "@id": SITE + "/#org" } },
 ];
 
 // ------------------------------------------------------------------------------------------------ pages
@@ -179,7 +180,7 @@ function sampleHtml(events, lang) {
 }
 
 async function artistPage(request, env, ctx, url, handle) {
-  const found = await cached(ctx, "artist:" + handle, 300, async () => {
+  const found = await cached(ctx, "artist2:" + handle, 300, async () => {
     const rows = await supabase("/rest/v1/artists?handle=eq." + encodeURIComponent(handle)
       + "&select=handle,name,bio,city,avatar_url,is_group,hidden_from_search,instagram,youtube,tiktok,linkedin,website,"
       + "event_artists(status,event:events(title,kind,venue,city,starts_at,ticket_url,ticket_status,price_cents,currency,image_url))");
@@ -330,7 +331,7 @@ function robots(production) {
 }
 
 async function sitemap(ctx) {
-  const artists = await cached(ctx, "sitemap-artists", 3600, () => supabase("/rest/v1/artists?select=handle&hidden_from_search=is.false&order=handle"));
+  const artists = await cached(ctx, "sitemap-artists2", 3600, () => supabase("/rest/v1/artists?select=handle&hidden_from_search=is.false&order=handle"));
   const alt = path => ["pt", "en"].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(langUrl(path, l))}"/>`).join("")
     + `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(langUrl(path, "pt"))}"/>`;
   const both = path => ["pt", "en"].map(l => `<url><loc>${esc(langUrl(path, l))}</loc>${alt(path)}</url>`).join("\n");

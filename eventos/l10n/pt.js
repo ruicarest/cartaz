@@ -3,7 +3,7 @@
 // Event data (titles, venues, sources, prices as sent by the source) is never translated.
 (window.L10N = window.L10N || {}).pt = {
   "meta.title": "Agenda Porto — eventos no Porto hoje e esta semana | Livez",
-  "meta.description": "Todos os eventos do Porto num só sítio: concertos, teatro, comédia, cinema, exposições e mais.",
+  "meta.description": "O que fazer no Porto hoje, amanhã e no fim de semana: concertos, teatro, comédia, cinema, exposições e mercados. Todos os eventos da cidade num só sítio.",
 
   // header and account
   "fav.toggle": "Favoritos",

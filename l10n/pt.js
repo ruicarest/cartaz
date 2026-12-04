@@ -9,6 +9,7 @@ Object.assign(window.L10N.pt = window.L10N.pt || {}, {
   "livez.create": "Criar o meu Livez →",
   "livez.suggest": "💡 Sugerir uma funcionalidade",
   "livez.privacy": "Privacidade",
+  "livez.agenda": "Agenda Porto",
   "livez.footLine": "🎭 Livez · espetáculos ao vivo, um só link",
 
   // landing (livez.art/?artistas)
@@ -38,7 +39,7 @@ Object.assign(window.L10N.pt = window.L10N.pt || {}, {
   "profile.metaTitle": "{name} — espetáculos, datas e bilhetes | Livez",
   "profile.metaNext": "Próximo espetáculo: {what}.",
   // head tags written by the site's Worker (worker/index.js)
-  "meta.homeTitle": "Livez — todos os teus espetáculos num só link",
+  "meta.homeTitle": "Livez para artistas — todos os teus espetáculos num só link",
   "meta.homeDescription": "Livez: um só link para todos os teus espetáculos. Datas e bilhetes de standup, improviso e teatro num só sítio; os fãs seguem e são avisados.",
   "meta.privacyDescription": "Como o Livez trata os teus dados: o que recolhemos, para quê, com quem partilhamos e os teus direitos.",
   "meta.notFoundTitle": "Página não encontrada · Livez",

@@ -9,6 +9,7 @@ Object.assign(window.L10N.en = window.L10N.en || {}, {
   "livez.create": "Create my Livez →",
   "livez.suggest": "💡 Suggest a feature",
   "livez.privacy": "Privacy",
+  "livez.agenda": "Agenda Porto",
   "livez.footLine": "🎭 Livez · live shows, one link",
 
   // landing (livez.art/?artistas)
@@ -38,7 +39,7 @@ Object.assign(window.L10N.en = window.L10N.en || {}, {
   "profile.metaTitle": "{name} — live shows, dates & tickets | Livez",
   "profile.metaNext": "Next show: {what}.",
   // head tags written by the site's Worker (worker/index.js)
-  "meta.homeTitle": "Livez — live shows, one link",
+  "meta.homeTitle": "Livez for artists — every live show, one link",
   "meta.homeDescription": "Livez — one link for every live show. Standup, improv & theatre dates and tickets in one place; fans follow and get notified.",
   "meta.privacyDescription": "How Livez handles your data: what we collect, why, who we share it with and your rights.",
   "meta.notFoundTitle": "Page not found · Livez",
