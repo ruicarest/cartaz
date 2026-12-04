@@ -80,7 +80,7 @@
   .lang button[aria-pressed="true"]{color:var(--text);font-weight:700}
   .livez-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-strong)}
   .lz-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--text)!important;border:0!important}
-  .lz-brand img{width:22px;height:22px;border-radius:6px}
+  .lz-brand img{width:22px;height:22px;border-radius:6px;padding:3px;box-sizing:border-box;object-fit:contain;background:linear-gradient(140deg,var(--accent),#ff8a5c)}
   @media (max-width:520px){ header{flex-wrap:nowrap} .pill{padding:0 12px} .pill .lbl-hide{display:none} .title .dot{width:34px;height:34px;border-radius:10px} }
   
   h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
@@ -159,6 +159,7 @@
   .ev:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   .ev .links a .p{color:var(--muted);font-weight:500}
   .empty{text-align:center;color:var(--muted);padding:60px 20px}
+  .empty .retry{margin-top:14px}
   .runs{margin-top:40px}
   .runs .note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
   .more{display:block;margin:20px auto 0;background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
@@ -335,15 +336,30 @@ function priceText(i) {
 // There is deliberately no public copy of the data (no events.json): the agenda isn't meant to be easy to copy.
 const SUPABASE_URL = "https://lqwxqrntxlzytizjapzh.supabase.co";
 const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxxd3hxcm50eGx6eXRpemphcHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjg3NDQsImV4cCI6MjEwMTMwNDc0NH0.orqrk_8hksacqzGk5woBmt3C0gDy_Ya6yl-1E6REKtc";
-async function loadAgenda() {
+async function loadAgendaOnce() {
   const token = await window.livezCaptcha();
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/agenda_feed`, {
     method: "POST", body: JSON.stringify({p_token: token}),
     headers: {apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json"}});
-  if (!r.ok) throw new Error(`agenda_feed: HTTP ${r.status}`);
+  if (!r.ok) {
+    const why = await r.json().then(j => j.message, () => "");   // captcha_failed, rate_limited…
+    const err = new Error(`agenda_feed: HTTP ${r.status} ${why || ""} (Turnstile token: ${token ? "yes" : "none"})`);
+    err.final = why === "rate_limited";
+    throw err;
+  }
   const d = await r.json();
   if (!d || !d.events) throw new Error("agenda_feed: empty");
   return d;
+}
+// One more try with a new Turnstile token: a single failed or slow challenge shouldn't leave the page empty.
+async function loadAgenda() {
+  try { return await loadAgendaOnce(); }
+  catch (err) {
+    if (err.final) throw err;
+    console.warn(err.message, "- trying once more");
+    await new Promise(res => setTimeout(res, 1200));
+    return loadAgendaOnce();
+  }
 }
 // No area filter in the UI: this is the Porto agenda, so everything the sources bring in (city, Grande Porto
 // and the rest of the metropolitan area) is shown. ?zona=porto|metro still narrows it, for links.
@@ -574,7 +590,8 @@ async function boot() {
     document.querySelectorAll(".filters .sk, #meta .sk, #count .sk").forEach(el => el.remove());
     // the Worker may have printed a sample of the week in the page (worker/index.js): keep it under the message
     const sample = $("list").querySelector(".ev:not(.sk-card)") ? $("list").innerHTML : "";
-    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}</div>${sample}`;
+    console.error(err.message);
+    $("list").innerHTML = `<div class="empty">${esc(t("error.load"))}<br/><button class="pill retry" type="button" onclick="location.reload()">${esc(t("error.retry"))}</button></div>${sample}`;
     $("list").removeAttribute("aria-busy");
     return;
   }

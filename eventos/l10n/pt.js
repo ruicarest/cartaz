@@ -74,6 +74,7 @@
   "empty.favs": "Ainda não tens favoritos.<br/>Carrega no ♡ de um evento para o guardares aqui.",
   "empty.favsSearch": "Nenhum favorito com esta pesquisa.",
   "error.load": "Não foi possível carregar a agenda.",
+  "error.retry": "Tentar novamente",
   "more": "Mostrar mais",
 
   // footer

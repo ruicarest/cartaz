@@ -72,6 +72,7 @@
   "empty.favs": "No favourites yet.<br/>Tap the ♡ on an event to save it here.",
   "empty.favsSearch": "No favourites match this search.",
   "error.load": "The agenda couldn't be loaded.",
+  "error.retry": "Try again",
   "more": "Show more",
 
   // footer
